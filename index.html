@@ -174,7 +174,7 @@ section.band{padding-block:72px}
 .search input{width:100%;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:11px 16px 11px 40px;font:inherit;font-size:14px;color:var(--text)}
 .search input:focus{outline:none;border-color:var(--gold)}
 .search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted)}
-select.sort{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:10px 14px;font:inherit;font-size:13.5px;color:var(--text)}
+select.sort{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:10px 36px 10px 14px;font:inherit;font-size:13.5px;color:var(--text);appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMxYzJhMjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIxLjUiIGQ9Ik0xOSA5TDEyIDE1TDUgOSIvPjwvc3ZnPg==");background-repeat:no-repeat;background-position:right 14px center;background-size:14px}
 .count{font-size:13px;color:var(--muted)}
 .chips.scroll{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .chips.scroll::-webkit-scrollbar{display:none}
@@ -221,7 +221,7 @@ select.sort{border:1px solid var(--line);background:var(--card);border-radius:99
 .social{display:flex;gap:8px}
 .social a{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line-dark);color:var(--on-dark);transition:background .2s,color .2s,border-color .2s}
 .social a:hover{background:var(--gold-light);border-color:var(--gold-light);color:var(--ink)}
-.social svg{width:17px;height:17px}
+.social svg{width:18px;height:18px}
 .top .social a{width:34px;height:34px}
 
 /* footer with contacts and map */
@@ -266,7 +266,7 @@ footer .bottom{display:flex;justify-content:space-between;gap:16px;flex-wrap:wra
 .buy .perml{font-size:12.5px;color:var(--muted)}
 .buy .grow{flex:1;min-width:120px}
 .qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--paper)}
-.qty button{width:34px;height:36px;border:0;background:transparent;font-size:18px}
+.qty button{width:34px;height:36px;padding:0;border:0;background:transparent;display:grid;place-items:center}
 .qty span{min-width:26px;text-align:center;font-weight:600}
 .noteschips{display:flex;flex-wrap:wrap;gap:6px}
 .noteschips span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:13px}
@@ -286,7 +286,7 @@ dl.meta dd{margin:0}
 .cart.on{transform:none}
 .cart header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
 .cart header h2{font-size:28px}
-.cart .x{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);font-size:18px}
+.cart .x{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);padding:0;display:grid;place-items:center}
 .cart .scroll{flex:1;overflow-y:auto;padding:16px 20px;display:flex;flex-direction:column;gap:12px}
 .line{display:grid;grid-template-columns:56px 1fr auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:10px}
 .line img{width:56px;height:70px;object-fit:cover;border-radius:6px;background:#fff}
@@ -298,6 +298,7 @@ dl.meta dd{margin:0}
 .field{display:flex;flex-direction:column;gap:5px}
 .field label{font-size:12.5px;font-weight:600}
 .field input,.field select,.field textarea{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:10px 12px;font:inherit;font-size:14px;color:var(--text);width:100%}
+.field select{padding-right:34px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMxYzJhMjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIxLjUiIGQ9Ik0xOSA5TDEyIDE1TDUgOSIvPjwvc3ZnPg==");background-repeat:no-repeat;background-position:right 12px center;background-size:14px}
 .field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold)}
 .field .err{color:var(--danger);font-size:12px}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
@@ -351,8 +352,8 @@ dl.meta dd{margin:0}
   .top .social{display:none}
   footer .cols{grid-template-columns:1fr}
   .bnav a,.bnav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 0 10px;font-size:11px;color:var(--on-dark);text-decoration:none;background:none;border:0}
-  .bnav svg{width:20px;height:20px}
-  .bnav .badge{position:absolute;margin-left:18px;margin-top:-4px;height:17px;min-width:17px;font-size:10px}
+  .bnav svg{width:22px;height:22px}
+  .bnav .badge{position:absolute;margin-left:28px;margin-top:-4px;height:17px;min-width:17px;font-size:10px}
 }
 @media (max-width:420px){ .ingchips{grid-template-columns:repeat(3,1fr)} .orig-grid{grid-template-columns:1fr 1fr;gap:10px} .ocard h3{font-size:21px} .ocard .notes{display:none} .ocard .body{padding:12px} }
 
@@ -450,7 +451,7 @@ nav.main .ddm a:hover{background:var(--paper)}
 .slot .n{width:44px;height:44px;border-radius:6px;background:var(--card-bg);display:grid;place-items:center;font-weight:600;color:var(--muted)}
 .slot img{width:44px;height:44px;object-fit:contain;border-radius:6px;background:var(--stage)}
 .slot.filled{border-style:solid;border-color:var(--line);background:var(--card);color:var(--text)}
-.slot .x{border:0;background:none;font-size:18px;color:var(--muted);width:32px;height:32px}
+.slot .x{border:0;padding:0;background:none;display:grid;place-items:center;color:var(--muted);width:32px;height:32px}
 .psearch{width:100%;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:11px 16px;font:inherit;font-size:14px;color:var(--text)}
 .psearch:focus{outline:none;border-color:var(--gold)}
 .plist{display:flex;flex-direction:column;gap:6px}
@@ -463,7 +464,7 @@ nav.main .ddm a:hover{background:var(--paper)}
 .pitem span{font-size:12.5px;color:var(--muted)}
 .pitem .r{font-size:13px;font-weight:600;white-space:nowrap}
 .pitem[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.pitem[aria-pressed="true"] .r::before{content:"✓ ";color:var(--ok)}
+.pitem[aria-pressed="true"] .r::before{content:"";display:inline-block;width:16px;height:16px;margin-right:4px;vertical-align:-3px;background:var(--ok);-webkit-mask:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIxLjUiIGQ9Ik01IDEzTDkgMTdMMTkgNyIvPjwvc3ZnPg==") center/contain no-repeat;mask:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyNCIgaGVpZ2h0PSIyNCIgdmlld0JveD0iMCAwIDI0IDI0Ij48cGF0aCBmaWxsPSJub25lIiBzdHJva2U9IiMwMDAiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLXdpZHRoPSIxLjUiIGQ9Ik01IDEzTDkgMTdMMTkgNyIvPjwvc3ZnPg==") center/contain no-repeat}
 .pitem[disabled]{opacity:.4;cursor:not-allowed}
 .gbar{position:sticky;bottom:0;z-index:5;background:var(--paper);border-top:1px solid var(--line);padding-block:14px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .gbar .cnt{font-size:13.5px;color:var(--muted)}
@@ -522,7 +523,7 @@ nav.main .ddm a:hover{background:var(--paper)}
     <a class="logo" href="#bosh" aria-label="Maleton parfums bosh sahifa"><img src="sayt/img/mark.png" alt="" width="39" height="30"><span><b>Maleton</b><small>parfums</small></span></a>
     <nav class="main" aria-label="Asosiy menyu">
       <div class="dd">
-        <a href="#klassika" class="ddt" aria-haspopup="true">Katalog <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+        <a href="#klassika" class="ddt" aria-haspopup="true">Katalog <svg width="14" height="14" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9L12 15L5 9"/></svg></a>
         <div class="ddm">
           <a href="#mualliflik"><b>Mualliflik kolleksiyasi</b><span>Faqat Maleton'da</span></a>
           <a href="#klassika"><b>Klassika</b><span>Dunyo atirlari talqinlari</span></a>
@@ -533,9 +534,9 @@ nav.main .ddm a:hover{background:var(--paper)}
       <a href="#sovgalar">Sovg'alar <span class="newtag">Yangi</span></a>
     </nav>
     <div class="sp"></div>
-    <div class="social"><a href="https://t.me/maletonparfum" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 4.3 18.4 19c-.2 1-.8 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.2.2-.5.4-1 .4l.3-4.7 8.6-7.8c.4-.3-.1-.5-.6-.2L6.6 12.9l-4.6-1.4c-1-.3-1-1 .2-1.5L20.2 3c.8-.3 1.6.2 1.3 1.3Z"/></svg></a><a href="https://www.instagram.com/maleton.parfum/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://yandex.uz/maps/-/CXC7MJk9" target="_blank" rel="noopener" aria-label="Yandex Xarita"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.4"/></svg></a></div>
+    <div class="social"><a href="https://t.me/maletonparfum" target="_blank" rel="noopener" aria-label="Telegram"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M18.6357 15.6701L20.3521 10.5208C21.8516 6.02242 22.6013 3.77322 21.414 2.58595C20.2268 1.39869 17.9776 2.14842 13.4792 3.64788L8.32987 5.36432C4.69923 6.57453 2.88392 7.17964 2.36806 8.06698C1.87731 8.91112 1.87731 9.95369 2.36806 10.7978C2.88392 11.6852 4.69923 12.2903 8.32986 13.5005C8.91282 13.6948 9.2043 13.792 9.44793 13.9551C9.68404 14.1131 9.88687 14.316 10.0449 14.5521C10.208 14.7957 10.3052 15.0872 10.4995 15.6701C11.7097 19.3008 12.3148 21.1161 13.2022 21.6319C14.0463 22.1227 15.0889 22.1227 15.933 21.6319C16.8204 21.1161 17.4255 19.3008 18.6357 15.6701Z"/><path d="M10.1357 13.803L15.6847 8.31521"/></g></svg></a><a href="https://www.instagram.com/maleton.parfum/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M12 22C7.28595 22 4.92893 22 3.46447 20.5355C2 19.0711 2 16.714 2 12C2 7.28595 2 4.92893 3.46447 3.46447C4.92893 2 7.28595 2 12 2C16.714 2 19.0711 2 20.5355 3.46447C22 4.92893 22 7.28595 22 12C22 16.714 22 19.0711 20.5355 20.5355C19.0711 22 16.714 22 12 22Z"/><circle cx="12" cy="12" r="4"/></g></svg></a><a href="https://yandex.uz/maps/-/CXC7MJk9" target="_blank" rel="noopener" aria-label="Yandex Xarita"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M13.4629 21.6744C12.5343 22.1085 11.4657 22.1085 10.5371 21.6744C6.55332 19.8124 4 14.6055 4 10.1433C4 5.64588 7.58172 2 12 2C16.4183 2 20 5.64588 20 10.1433C20 14.6055 17.4467 19.8124 13.4629 21.6744Z"/><circle cx="12" cy="10" r="3"/></g></svg></a></div>
     <button class="cartbtn" id="openCart" type="button" aria-label="Savatni ochish">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path stroke-linejoin="round" d="M9 9.5H9.0001"/><path stroke-linejoin="round" d="M15 9.5H15.0001"/><path d="M11.1481 21.5H12.851C16.7834 21.5 18.7496 21.5 19.9152 20.3616C20.1262 20.1555 20.3138 19.9267 20.4745 19.6793C21.3622 18.3131 20.9766 16.3851 20.2054 12.5291C19.6682 9.84329 19.3996 8.50036 18.5122 7.63543C18.3482 7.47557 18.1707 7.3301 17.9818 7.20061C16.9596 6.5 15.5901 6.5 12.851 6.5H11.1481C8.40907 6.5 7.03956 6.5 6.01737 7.20061C5.82845 7.3301 5.651 7.47557 5.48697 7.63543C4.5995 8.50036 4.33092 9.84329 3.79375 12.5291C3.02255 16.3851 2.63695 18.3131 3.52461 19.6793C3.68534 19.9267 3.87293 20.1555 4.08398 20.3616C5.24955 21.5 7.21574 21.5 11.1481 21.5Z"/><path d="M9 6.51973V5.5C9 3.84315 10.3431 2.5 12 2.5C13.6569 2.5 15 3.84315 15 5.5V6.51973"/></g></svg>
       <span class="lbl">Savat</span><span class="badge num" id="cartCount" data-n="0">0</span>
     </button>
   </div>
@@ -625,7 +626,7 @@ nav.main .ddm a:hover{background:var(--paper)}
       <div class="toolbar">
         <div class="row1">
           <label class="search" for="q">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="11.5" cy="11.5" r="9.5"/><path d="M18.2168 18.2178L21.9994 22.0004"/></g></svg>
             <input id="q" type="search" placeholder="Atir, brend yoki nota: masalan, vanil" autocomplete="off">
           </label>
           <select class="sort" id="sort" aria-label="Saralash">
@@ -703,7 +704,7 @@ nav.main .ddm a:hover{background:var(--paper)}
       <div>
         <a class="logo" href="#bosh"><img src="sayt/img/mark.png" alt="" width="39" height="30"><span><b>Maleton</b><small>parfums</small></span></a>
         <p style="margin:16px 0 18px;max-width:22em">Sifat, nafislik va ishonch birlashgan manzil. Butun O'zbekiston bo'ylab yetkazib beramiz.</p>
-        <div class="social"><a href="https://t.me/maletonparfum" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.5 4.3 18.4 19c-.2 1-.8 1.3-1.7.8l-4.6-3.4-2.2 2.1c-.2.2-.5.4-1 .4l.3-4.7 8.6-7.8c.4-.3-.1-.5-.6-.2L6.6 12.9l-4.6-1.4c-1-.3-1-1 .2-1.5L20.2 3c.8-.3 1.6.2 1.3 1.3Z"/></svg></a><a href="https://www.instagram.com/maleton.parfum/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://yandex.uz/maps/-/CXC7MJk9" target="_blank" rel="noopener" aria-label="Yandex Xarita"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21Z"/><circle cx="12" cy="9.8" r="2.4"/></svg></a></div>
+        <div class="social"><a href="https://t.me/maletonparfum" target="_blank" rel="noopener" aria-label="Telegram"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M18.6357 15.6701L20.3521 10.5208C21.8516 6.02242 22.6013 3.77322 21.414 2.58595C20.2268 1.39869 17.9776 2.14842 13.4792 3.64788L8.32987 5.36432C4.69923 6.57453 2.88392 7.17964 2.36806 8.06698C1.87731 8.91112 1.87731 9.95369 2.36806 10.7978C2.88392 11.6852 4.69923 12.2903 8.32986 13.5005C8.91282 13.6948 9.2043 13.792 9.44793 13.9551C9.68404 14.1131 9.88687 14.316 10.0449 14.5521C10.208 14.7957 10.3052 15.0872 10.4995 15.6701C11.7097 19.3008 12.3148 21.1161 13.2022 21.6319C14.0463 22.1227 15.0889 22.1227 15.933 21.6319C16.8204 21.1161 17.4255 19.3008 18.6357 15.6701Z"/><path d="M10.1357 13.803L15.6847 8.31521"/></g></svg></a><a href="https://www.instagram.com/maleton.parfum/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M12 22C7.28595 22 4.92893 22 3.46447 20.5355C2 19.0711 2 16.714 2 12C2 7.28595 2 4.92893 3.46447 3.46447C4.92893 2 7.28595 2 12 2C16.714 2 19.0711 2 20.5355 3.46447C22 4.92893 22 7.28595 22 12C22 16.714 22 19.0711 20.5355 20.5355C19.0711 22 16.714 22 12 22Z"/><circle cx="12" cy="12" r="4"/></g></svg></a><a href="https://yandex.uz/maps/-/CXC7MJk9" target="_blank" rel="noopener" aria-label="Yandex Xarita"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M13.4629 21.6744C12.5343 22.1085 11.4657 22.1085 10.5371 21.6744C6.55332 19.8124 4 14.6055 4 10.1433C4 5.64588 7.58172 2 12 2C16.4183 2 20 5.64588 20 10.1433C20 14.6055 17.4467 19.8124 13.4629 21.6744Z"/><circle cx="12" cy="10" r="3"/></g></svg></a></div>
       </div>
       <div>
         <h4>Aloqa</h4>
@@ -720,21 +721,21 @@ nav.main .ddm a:hover{background:var(--paper)}
         <a class="map" href="https://yandex.uz/maps/-/CXC7MJk9" target="_blank" rel="noopener" aria-label="Maleton do'konini Yandex Xaritada ochish"><img src="sayt/img/map.webp" alt="Maleton do'koni xaritada, Usta Olim ko'chasi 90" loading="lazy" width="650" height="400"><span>Yandex Xaritada ochish</span></a>
       </div>
     </div>
-    <div class="bottom"><span>© 2026 Maleton Parfum · Toshkent</span><span>Exclusive scents for unique people</span></div>
+    <div class="bottom"><span>© 2026 Maleton Parfum · Toshkent</span><span>Exclusive scents for unique people</span><span>Ikonkalar: <a class="lnk" href="https://www.figma.com/community/file/1166831539721848736" target="_blank" rel="noopener">Solar, 480 Design</a> (<a class="lnk" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>)</span></div>
   </div>
 </footer>
 
 <nav class="bnav" aria-label="Pastki menyu">
-  <a href="#bosh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 11 12 4l8 7v9H4z"/></svg>Bosh</a>
-  <a href="#klassika"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="7" height="7"/><rect x="13" y="4" width="7" height="7"/><rect x="4" y="13" width="7" height="7"/><rect x="13" y="13" width="7" height="7"/></svg>Katalog</a>
-  <a href="#sovgalar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="8" width="17" height="12.5" rx="1"/><path d="M3.5 12h17M12 8v12.5M12 8c-1.5-3.5-6-3.5-5 0M12 8c1.5-3.5 6-3.5 5 0"/></svg>Sovg'alar</a>
-  <button type="button" id="openCart2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Savat<span class="badge num" id="cartCount2" data-n="0">0</span></button>
+  <a href="#bosh"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M7.88403 3.86687L5.88403 5.10813C3.98695 6.28551 3.0384 6.87421 2.5192 7.82274C2 8.77128 2 9.91549 2 12.2039V13.725C2 17.6258 2 19.5763 3.17157 20.7881C4.34315 22 6.22876 22 10 22H14C17.7712 22 19.6569 22 20.8284 20.7881C22 19.5763 22 17.6258 22 13.725V12.2039C22 9.91549 22 8.77128 21.4808 7.82274C20.9616 6.87421 20.0131 6.28551 18.116 5.10812L16.116 3.86687C14.1106 2.62229 13.1079 2 12 2C10.8921 2 9.88939 2.62229 7.88403 3.86687Z"/><path d="M12 15L12 18"/></g></svg>Bosh</a>
+  <a href="#klassika"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M6.5 10.5C4.61438 10.5 3.67157 10.5 3.08579 9.91421C2.5 9.32843 2.5 8.38562 2.5 6.5C2.5 4.61438 2.5 3.67157 3.08579 3.08579C3.67157 2.5 4.61438 2.5 6.5 2.5C8.38562 2.5 9.32843 2.5 9.91421 3.08579C10.5 3.67157 10.5 4.61438 10.5 6.5C10.5 8.38562 10.5 9.32843 9.91421 9.91421C9.32843 10.5 8.38562 10.5 6.5 10.5Z"/><path d="M17.5 21.5C15.6144 21.5 14.6716 21.5 14.0858 20.9142C13.5 20.3284 13.5 19.3856 13.5 17.5C13.5 15.6144 13.5 14.6716 14.0858 14.0858C14.6716 13.5 15.6144 13.5 17.5 13.5C19.3856 13.5 20.3284 13.5 20.9142 14.0858C21.5 14.6716 21.5 15.6144 21.5 17.5C21.5 19.3856 21.5 20.3284 20.9142 20.9142C20.3284 21.5 19.3856 21.5 17.5 21.5Z"/><path d="M6.5 21.5C4.61438 21.5 3.67157 21.5 3.08579 20.9142C2.5 20.3284 2.5 19.3856 2.5 17.5C2.5 15.6144 2.5 14.6716 3.08579 14.0858C3.67157 13.5 4.61438 13.5 6.5 13.5C8.38562 13.5 9.32843 13.5 9.91421 14.0858C10.5 14.6716 10.5 15.6144 10.5 17.5C10.5 19.3856 10.5 20.3284 9.91421 20.9142C9.32843 21.5 8.38562 21.5 6.5 21.5Z"/><path d="M17.5 10.5C15.6144 10.5 14.6716 10.5 14.0858 9.91421C13.5 9.32843 13.5 8.38562 13.5 6.5C13.5 4.61438 13.5 3.67157 14.0858 3.08579C14.6716 2.5 15.6144 2.5 17.5 2.5C19.3856 2.5 20.3284 2.5 20.9142 3.08579C21.5 3.67157 21.5 4.61438 21.5 6.5C21.5 8.38562 21.5 9.32843 20.9142 9.91421C20.3284 10.5 19.3856 10.5 17.5 10.5Z"/></g></svg>Katalog</a>
+  <a href="#sovgalar"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M22 12H2"/><path d="M12 2V22"/><path d="M13 12C13 14.2091 14.7909 16 17 16"/><path d="M11 12C11 14.2091 9.20914 16 7 16"/><path d="M12 12.0001H13.9649C15.4548 12.0001 16.7535 10.9861 17.1148 9.5407C17.5158 7.93697 16.0631 6.48431 14.4594 6.88524C13.014 7.24659 12 8.54529 12 10.0352V12.0001Z"/><path d="M12.0001 12.0001H10.0352C8.54529 12.0001 7.24659 10.9861 6.88524 9.5407C6.48431 7.93697 7.93698 6.48431 9.5407 6.88524C10.9861 7.24659 12.0001 8.54529 12.0001 10.0352V12.0001Z"/><path d="M12 22C7.28595 22 4.92893 22 3.46447 20.5355C2 19.0711 2 16.714 2 12C2 7.28595 2 4.92893 3.46447 3.46447C4.92893 2 7.28595 2 12 2C16.714 2 19.0711 2 20.5355 3.46447C22 4.92893 22 7.28595 22 12C22 16.714 22 19.0711 20.5355 20.5355C19.0711 22 16.714 22 12 22Z"/></g></svg>Sovg'alar</a>
+  <button type="button" id="openCart2"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path stroke-linejoin="round" d="M9 9.5H9.0001"/><path stroke-linejoin="round" d="M15 9.5H15.0001"/><path d="M11.1481 21.5H12.851C16.7834 21.5 18.7496 21.5 19.9152 20.3616C20.1262 20.1555 20.3138 19.9267 20.4745 19.6793C21.3622 18.3131 20.9766 16.3851 20.2054 12.5291C19.6682 9.84329 19.3996 8.50036 18.5122 7.63543C18.3482 7.47557 18.1707 7.3301 17.9818 7.20061C16.9596 6.5 15.5901 6.5 12.851 6.5H11.1481C8.40907 6.5 7.03956 6.5 6.01737 7.20061C5.82845 7.3301 5.651 7.47557 5.48697 7.63543C4.5995 8.50036 4.33092 9.84329 3.79375 12.5291C3.02255 16.3851 2.63695 18.3131 3.52461 19.6793C3.68534 19.9267 3.87293 20.1555 4.08398 20.3616C5.24955 21.5 7.21574 21.5 11.1481 21.5Z"/><path d="M9 6.51973V5.5C9 3.84315 10.3431 2.5 12 2.5C13.6569 2.5 15 3.84315 15 5.5V6.51973"/></g></svg>Savat<span class="badge num" id="cartCount2" data-n="0">0</span></button>
 </nav>
 
 <div class="scrim" id="scrim"></div>
 
 <aside class="cart" id="cart" role="dialog" aria-modal="true" aria-label="Savat">
-  <header><h2>Savat</h2><button class="x" id="closeCart" type="button" aria-label="Yopish">×</button></header>
+  <header><h2>Savat</h2><button class="x" id="closeCart" type="button" aria-label="Yopish"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M19.0068 5L5.00684 19"/><path d="M19 19L5 5"/></g></svg></button></header>
   <div class="scroll" id="cartBody"></div>
   <div class="sum" id="cartSum"></div>
 </aside>
@@ -768,7 +769,7 @@ const P = [];
 D.originals.forEach(o => P.push({...o, kind:'orig', brand:'Maleton', img:'sayt/img/originals/'+o.id+'.webp', order:999}));
 const ING = n => 'sayt/img/notes/'+n+'.webp';
 const stage = (p, open) => `<div class="stage${open?' open':''}">${(p.ing||[]).map((n,i)=>`<img class="ing" src="${ING(n)}" alt="" loading="lazy">`).join('')}<img class="bottle" src="${p.img}" alt="Maleton ${esc(p.name)} idishi"></div>`;
-const qadd = p => `<button class="qadd" type="button" data-add="${p.id}" aria-label="${esc(p.name)}, 20 ml savatga"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 4h2l2.2 10.4a1.5 1.5 0 0 0 1.5 1.1h8.6a1.5 1.5 0 0 0 1.5-1.1L20.5 8H6.2"/><circle cx="9.5" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/><path d="M13 9.5v4M11 11.5h4"/></svg></button>`;
+const qadd = p => `<button class="qadd" type="button" data-add="${p.id}" aria-label="${esc(p.name)}, 20 ml savatga"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M7.5 18C8.32843 18 9 18.6716 9 19.5C9 20.3284 8.32843 21 7.5 21C6.67157 21 6 20.3284 6 19.5C6 18.6716 6.67157 18 7.5 18Z"/><path d="M16.5 18.0001C17.3284 18.0001 18 18.6716 18 19.5001C18 20.3285 17.3284 21.0001 16.5 21.0001C15.6716 21.0001 15 20.3285 15 19.5001C15 18.6716 15.6716 18.0001 16.5 18.0001Z"/><path d="M2 3L2.26121 3.09184C3.5628 3.54945 4.2136 3.77826 4.58584 4.32298C4.95808 4.86771 4.95808 5.59126 4.95808 7.03836V9.76C4.95808 12.7016 5.02132 13.6723 5.88772 14.5862C6.75412 15.5 8.14857 15.5 10.9375 15.5H16.2404C17.8014 15.5 18.5819 15.5 19.1336 15.0504C19.6853 14.6008 19.8429 13.8364 20.158 12.3075L20.6578 9.88275C21.0049 8.14369 21.1784 7.27417 20.7345 6.69708C20.2906 6.12 18.7738 6.12 17.0888 6.12H4.95808"/><path d="M13 13V11M13 11V9M13 11H15M13 11H11"/></g></svg></button>`;
 const thumb = p => p.kind==='orig' ? ' class="thumbbg"' : '';
 D.klassika.forEach((k,i) => P.push({...k, kind:'klas', order:i}));
 P.forEach(p => {
@@ -813,7 +814,7 @@ const REELS = [
   {name:'Islom Qoraboyev', role:'Teleboshlovchi', video:'sayt/img/reels/islom.mp4', poster:'sayt/img/reels/islom.webp'},
   {name:'Shaxzod Sutonov', role:'Aktyor', video:'sayt/img/reels/shaxzod.mp4', poster:'sayt/img/reels/shaxzod.webp'}
 ];
-const PLAY = '<svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
+const PLAY = '<svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M20.4086 9.35258C22.5305 10.5065 22.5305 13.4935 20.4086 14.6474L7.59662 21.6145C5.53435 22.736 3 21.2763 3 18.9671L3 5.0329C3 2.72368 5.53435 1.26402 7.59661 2.38548L20.4086 9.35258Z"/></svg>';
 $('#reels').innerHTML = REELS.map((r,i) => `<button class="reel" type="button" data-reel="${i}" aria-label="${esc(r.name)} videosini ko'rish">
   <span class="lab">Mehmonimiz</span>
   <img class="pb" src="${r.poster}" alt="" loading="lazy">
@@ -949,7 +950,7 @@ function renderGift(){
     <div class="bigprice num">${g.fixed?fmt(g.fixed):'Quti bepul'}</div>
     <div class="notice">${esc(g.note)} Bitta atirni ikki marta tanlab bo'lmaydi. Qaysini tanlashni bilmaysizmi? <a href="#maslahat">Maslahatchidan foydalaning</a>.</div>
     <div><h4>Siz tanlagan atirlar · <span class="num">${gs.picks.length}/${g.pick}</span></h4><div class="slots">${Array.from({length:g.pick},(_,i)=>{ const p=chosen[i];
-      return p ? `<div class="slot filled"><img src="${p.img}" alt=""><div><b>${esc(p.name)}</b><div style="font-size:12.5px;color:var(--muted)">${g.ml} ml${g.fixed?'':' · '+fmt(p.prices[g.ml])}</div></div><button class="x" type="button" data-unpick="${p.id}" aria-label="${esc(p.name)} ni olib tashlash">×</button></div>`
+      return p ? `<div class="slot filled"><img src="${p.img}" alt=""><div><b>${esc(p.name)}</b><div style="font-size:12.5px;color:var(--muted)">${g.ml} ml${g.fixed?'':' · '+fmt(p.prices[g.ml])}</div></div><button class="x" type="button" data-unpick="${p.id}" aria-label="${esc(p.name)} ni olib tashlash"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M19.0068 5L5.00684 19"/><path d="M19 19L5 5"/></g></svg></button></div>`
                : `<div class="slot"><span class="n">${i+1}</span><span>${i+1}-atir: ro'yxatdan tanlang</span><span></span></div>`; }).join('')}</div></div>
     <input class="psearch" id="gq" type="search" placeholder="Atir, brend yoki nota bo'yicha qidirish" value="${esc(gs.q)}" autocomplete="off">
     <div class="plist">
@@ -1013,7 +1014,7 @@ function renderPD(){
         return `<button class="bottle-opt" type="button" data-b="${b.id}" aria-pressed="${b.id===curBottle}"${off?' disabled':''}><b>${esc(b.name)}</b><span>${off?b.min+' ml dan boshlab':esc(b.note)}</span><i class="num">${b.price?'+'+fmt(b.price):'Bepul'}</i></button>`; }).join('')}</div></div>` : ''}
       <div class="buy">
         <div class="grow"><div class="total num">${fmt(price*curQty)}</div><div class="perml num">1 ml = ${fmt(p.prices[curSize]/(+curSize))}${curSize==='100'?' · eng foydali':''}</div></div>
-        <div class="qty"><button type="button" data-q="-1" aria-label="Kamaytirish">−</button><span class="num">${curQty}</span><button type="button" data-q="1" aria-label="Ko'paytirish">+</button></div>
+        <div class="qty"><button type="button" data-q="-1" aria-label="Kamaytirish"><svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M20 12L4 12"/></svg></button><span class="num">${curQty}</span><button type="button" data-q="1" aria-label="Ko'paytirish"><svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M4 12L20 12"/><path d="M12.0204 4L12.0205 20.0003"/></g></svg></button></div>
         <button class="btn dark" type="button" id="addCart">Savatga qo'shish</button>
       </div>
       <ul class="perks">
@@ -1102,7 +1103,7 @@ function drawCart(){
   body.innerHTML = cart.map((l,i) => { const p = l.kit ? {img:l.img, name:l.title} : byId[l.id]; return `<div class="line">
       <img src="${p.img}" alt=""${l.kit?'':thumb(p)}>
       <div><b>${esc(p.name)}</b><div class="s">${l.kit ? esc(l.sub) : l.ml+' ml · '+(p.kind==='orig'?'Maleton':esc(p.brand))+esc(bLabel(l))}</div>
-        <div class="qty" style="margin-top:6px"><button type="button" data-i="${i}" data-d="-1" aria-label="Kamaytirish">−</button><span class="num">${l.qty}</span><button type="button" data-i="${i}" data-d="1" aria-label="Ko'paytirish">+</button></div></div>
+        <div class="qty" style="margin-top:6px"><button type="button" data-i="${i}" data-d="-1" aria-label="Kamaytirish"><svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M20 12L4 12"/></svg></button><span class="num">${l.qty}</span><button type="button" data-i="${i}" data-d="1" aria-label="Ko'paytirish"><svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M4 12L20 12"/><path d="M12.0204 4L12.0205 20.0003"/></g></svg></button></div></div>
       <div class="r"><b class="num">${fmt(lineTotal(l))}</b><button class="rm" type="button" data-rm="${i}">O'chirish</button></div></div>`; }).join('') + `
     <form class="form" id="orderForm" novalidate>
       <div class="field"><label for="fName">Ismingiz</label><input id="fName" autocomplete="name" placeholder="Masalan, Dilshod"><span class="err" id="eName"></span></div>
