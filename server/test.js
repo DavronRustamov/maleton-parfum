@@ -2,7 +2,7 @@
 'use strict';
 const test = require('node:test'), assert = require('node:assert'), http = require('http'), fs = require('fs'), os = require('os'), path = require('path'), { spawn } = require('child_process');
 const DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'maleton-')), PORT = 3917, TGPORT = 3918, U = `http://127.0.0.1:${PORT}`, TOKEN = '123456:' + 'A'.repeat(30);
-let srv, tgs, updates = [], uid = 1, slow = 0; const sent = [];
+let hook = '', srv, tgs, updates = [], uid = 1, slow = 0; const sent = [];
 const jar = () => { const c = {}; const f = async (p, body, raw) => {
   const r = await fetch(U + p, { method: body !== undefined ? 'POST' : 'GET', headers: { cookie: Object.entries(c).map(([k, v]) => `${k}=${v}`).join('; ') }, body: raw ? body : body !== undefined ? JSON.stringify(body) : undefined });
   for (const s of r.headers.getSetCookie()) { const [k, v] = s.split(';')[0].split('='); c[k] = v; }
@@ -18,7 +18,7 @@ test.before(async () => {
   tgs = http.createServer((q, r) => { let b = ''; q.on('data', c => b += c).on('end', async () => { const m = q.url.split('/').pop(); let p; try { p = JSON.parse(b || '{}'); } catch (e) { p = { multipart: b, chat_id: +/name="chat_id"\r\n\r\n(\d+)/.exec(b)[1] }; } let result = true, ok = q.url.includes(TOKEN);
     if (p.chat_id === 13) return r.end(JSON.stringify({ ok: false, error_code: 403, description: 'blocked' }));
     if (p.chat_id === 14 && !slow++) return r.end(JSON.stringify({ ok: false, error_code: 429, parameters: { retry_after: 0.1 } }));
-    if (m === 'getMe') result = { username: 'maleton_test_bot' }; else if (m === 'getUpdates') { for (let i = 0; i < 20 && !updates.length; i++) await new Promise(x => setTimeout(x, 25)); if (r.destroyed) return; result = updates.splice(0); } else { sent.push({ m, ...p }); if (m === 'sendMessage') result = { message_id: sent.length }; if (m === 'sendPhoto') result = { photo: [{ file_id: 'kichik' }, { file_id: 'katta' }] }; }
+    if (m === 'getWebhookInfo') result = { url: hook }; else if (m === 'getMe') result = { username: 'maleton_test_bot' }; else if (m === 'getUpdates') { for (let i = 0; i < 20 && !updates.length; i++) await new Promise(x => setTimeout(x, 25)); if (r.destroyed) return; result = updates.splice(0); } else { sent.push({ m, ...p }); if (m === 'sendMessage') result = { message_id: sent.length }; if (m === 'sendPhoto') result = { photo: [{ file_id: 'kichik' }, { file_id: 'katta' }] }; }
     r.end(JSON.stringify({ ok, result })); }); }).listen(TGPORT);
   await boot();
 });
@@ -114,6 +114,32 @@ test('xabar: filtr, yuborish, /stop, bloklash', async () => {
   const up = (await admin('/api/admin/upload', Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(40)]), true)).j.path;
   await admin('/api/admin/xabar', { ...x, img: up }); await wait(async () => (await state()).xabarlar[0].status === 'tugadi'); const ph = sent.filter(m => m.m === 'sendPhoto'); assert.equal(ph.length, 3); assert.ok(ph[0].multipart); assert.equal(ph[1].photo, 'katta');
 });
+test('mini app: imzo, avtomatik kirish, panel, bot tugmalari', async () => {
+  const crypto = require('crypto'), hmac = (k, v) => crypto.createHmac('sha256', k).update(v).digest();
+  const init = (user, age = 0, token = TOKEN) => { const q = { auth_date: String(Math.floor(Date.now() / 1000) - age), query_id: 'q', user: JSON.stringify(user) }; q.hash = hmac(hmac('WebAppData', token), Object.keys(q).sort().map(k => k + '=' + q[k]).join('\n')).toString('hex'); return new URLSearchParams(q).toString(); };
+  const env = path.join(DIR, '.env'), old = fs.readFileSync(env, 'utf8'); await stop(); fs.writeFileSync(env, old.replace(/^SITE_URL=.*$/m, '') + '\nSITE_URL=https://maleton.uz\n'); const at = sent.length; await boot();
+  await wait(() => sent.slice(at).some(m => m.m === 'setMyCommands')); assert.equal(sent.slice(at).find(m => m.m === 'setChatMenuButton').menu_button.web_app.url, 'https://maleton.uz/');
+  const ali = { id: 501, first_name: 'Ali' }, c = jar();
+  for (const bad of [init(ali, 0, '1:B'), init(ali, 90000), init(ali).replace('Ali', 'Vali'), '']) assert.equal((await c('/api/auth/telegram', { tg: bad })).s, 400);
+  assert.equal((await c('/api/me')).s, 401); assert.equal((await c('/api/auth/telegram', { tg: init(ali) })).s, 200); assert.equal((await c('/api/me')).j.user.name, 'Ali');
+  const me = h => fetch(U + '/api/me', { headers: { 'x-tg-init': h } }).then(r => r.status); assert.equal(await me(init(ali)), 200); assert.equal(await me(init(ali, 0, '1:B')), 401);
+  assert.equal((await c('/api/auth/telegram', { tg: init(ali), panel: true })).s, 403); await admin('/api/admin/login', { password: (/^ADMIN_PASSWORD=(.*)$/m.exec(old) || [])[1] });
+  assert.equal((await admin('/api/admin/role', { tgId: 501, role: 'sotuvchi' })).s, 200);
+  assert.equal((await c('/api/auth/telegram', { tg: init(ali, 7200), panel: true })).s, 400); assert.equal((await c('/api/admin/state')).s, 401);
+  assert.equal((await c('/api/auth/telegram', { tg: init(ali), panel: true })).s, 200); assert.equal((await c('/api/admin/state')).j.who.role, 'sotuvchi');
+  const o = (await jar()('/api/order', order({ phone: '+998907654321', tg: init(ali) }))).j; const m = await wait(() => sent.find(x => x.chat_id === 501 && /qabul qilindi/.test(x.text || '')));
+  assert.match(m.text, new RegExp(o.no)); assert.equal(m.reply_markup.inline_keyboard[0][0].web_app.url, 'https://maleton.uz/?sahifa=buyurtmalar');
+  updates.push({ update_id: uid++, message: { chat: { id: 501, type: 'private' }, from: ali, text: '/buyurtmalarim' } }); assert.match((await wait(() => sent.find(x => x.chat_id === 501 && /^Oxirgi/.test(x.text || '')))).text, new RegExp(o.no));
+  await admin('/api/admin/role', { tgId: 501, role: 'ega' }); const n = sent.length;
+  for (const [url, want] of [['https://maleton.uz/#atir-olmazor', { web_app: { url: 'https://maleton.uz/?utm_source=telegram&sahifa=atir-olmazor' } }], ['https://t.me/x', { url: 'https://t.me/x' }]]) { assert.equal((await c('/api/admin/xabar-sinov', { text: 'S', btn: 'B', url })).s, 200); const b = sent.at(-1).reply_markup.inline_keyboard[0][0]; assert.deepEqual(b, { text: 'B', ...want }); }
+  assert.ok(sent.length > n); await stop(); fs.writeFileSync(env, old); await boot();
+});
+test("bot boshqa tizimga ulangan bo'lsa unga tegilmaydi", async () => {
+  hook = 'https://boshqa.uz/hook/maxfiy'; await stop(); const at = sent.length; await boot(); const bot = async () => (await admin('/api/admin/state')).j.bot;
+  await wait(async () => (await bot()).busy === 'boshqa.uz'); assert.equal((await bot()).on, false); assert.equal(sent.length, at);
+  const r = await admin('/api/admin/bot', { token: TOKEN, chat: '' }); assert.equal(r.s, 400); assert.match(r.j.error, /boshqa\.uz/); assert.doesNotMatch(r.j.error, /maxfiy/);
+  hook = ''; await stop(); await boot(); await wait(async () => (await bot()).on);
+});
 test('tashriflar hisobi', async () => {
   const c = jar(), h = b => c('/api/hit', b), days = async () => Object.values((await admin('/api/admin/stats')).j);
   await h({ e: 'visit', u: true, src: 'telegram', m: true }); await h({ e: 'visit', u: false }); await h({ e: 'view', u: true, id: 'k1' }); await h({ e: 'cart', u: true, id: 'k1' });
@@ -123,8 +149,8 @@ test('tashriflar hisobi', async () => {
   assert.equal((await jar()('/api/admin/stats')).s, 401);
 });
 test("qayta ishga tushirish, parol, buzilgan fayl", async () => {
-  await stop(); await boot(); assert.equal((await admin('/api/admin/state')).j.orders.length, 2);
+  await stop(); await boot(); assert.equal((await admin('/api/admin/state')).j.orders.length, 3);
   assert.equal((await admin('/api/admin/password', { old: 'sinov-parol-1', password: 'yangi-parol-2' })).s, 200); assert.equal((await admin('/api/admin/state')).s, 200); assert.match(fs.readFileSync(path.join(DIR, '.env'), 'utf8'), /^ADMIN_PASSWORD=yangi-parol-2$/m);
-  assert.equal((await admin('/api/admin/backup')).j.orders.length, 2); assert.equal(fs.readdirSync(path.join(DIR, 'data', 'zaxira')).length, 1);
+  assert.equal((await admin('/api/admin/backup')).j.orders.length, 3); assert.equal(fs.readdirSync(path.join(DIR, 'data', 'zaxira')).length, 1);
   const f = path.join(DIR, 'data', 'orders.json'); fs.writeFileSync(f, '[{"no":'); assert.equal((await jar()('/api/order', order())).s, 500); assert.equal(fs.readFileSync(f, 'utf8'), '[{"no":');
 });

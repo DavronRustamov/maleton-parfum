@@ -24,7 +24,7 @@ if (!env.ADMIN_PASSWORD) {            // birinchi ishga tushirishda parol yarati
   console.log('Boshqaruv paneli uchun parol yaratildi va server/.env fayliga yozildi.');
 }
 const PORT = +(env.PORT || process.env.PORT || 3000);
-let BOT_TOKEN = env.BOT_TOKEN || '', BOT_NAME = '';
+let BOT_TOKEN = env.BOT_TOKEN || '', BOT_NAME = '', BOT_BUSY = '';   // BOT_BUSY: bot boshqa tizimga ulangan bo'lsa, uning manzili
 let ADMIN_CHAT_ID = env.ADMIN_CHAT_ID || '';
 const SITE_URL = (env.SITE_URL || '').replace(/\/$/, '');
 const HTTPS = SITE_URL.startsWith('https://');
@@ -132,7 +132,7 @@ async function tgRaw(method, params, form, token = BOT_TOKEN) {   // Telegram ja
 }
 const tg = async (method, params, token) => { const j = await tgRaw(method, params, null, token); return j && j.ok ? j.result : null; };
 const Xabar = require('./xabar')({ tg: tgRaw, ready: () => !!BOT_NAME, siteUrl: SITE_URL });
-function verifyInitData(initData) {       // Mini App'dan kelgan foydalanuvchini imzo bo'yicha tekshirish
+function verifyInitData(initData, maxAge = 86400) {       // Mini App'dan kelgan foydalanuvchini imzo bo'yicha tekshirish
   if (!BOT_TOKEN || !initData) return null;
   try {
     const q = new URLSearchParams(initData); const hash = q.get('hash'); q.delete('hash');
@@ -140,7 +140,7 @@ function verifyInitData(initData) {       // Mini App'dan kelgan foydalanuvchini
     const secret = crypto.createHmac('sha256', 'WebAppData').update(BOT_TOKEN).digest();
     const sig = crypto.createHmac('sha256', secret).update(check).digest('hex');
     if (!hash || hash.length !== sig.length || !crypto.timingSafeEqual(Buffer.from(hash), Buffer.from(sig))) return null;
-    if (Date.now() / 1000 - (+q.get('auth_date') || 0) > 86400) return null;
+    if (Date.now() / 1000 - (+q.get('auth_date') || 0) > maxAge) return null;
     return JSON.parse(q.get('user') || 'null');
   } catch (e) { return null; }
 }
@@ -161,12 +161,23 @@ async function setStatus(no, status, who) {
   refreshAdminMsg(o);
   if (o.tg && o.tg.id) {
     const msg = { tasdiqlandi: `Buyurtmangiz ${o.no} tasdiqlandi. Tez orada yetkazamiz.`, yetkazildi: `Buyurtmangiz ${o.no} yetkazildi. Xaridingiz uchun rahmat!`, bekor: `Buyurtmangiz ${o.no} bekor qilindi. Savol bo'lsa @${seller()} ga yozing.` }[status];
-    if (msg) tg('sendMessage', { chat_id: o.tg.id, text: msg });
+    if (msg) tg('sendMessage', { chat_id: o.tg.id, text: msg, ...ordersButton() });
   }
   return o;
 }
+// Bot tugmasi: HTTPS bo'lsa sayt Telegram ichida (mini app) ochiladi, aks holda oddiy havola
+const appButton = (text, sahifa = '') => { if (!SITE_URL) return null; const url = SITE_URL + '/' + (sahifa ? '?sahifa=' + sahifa : ''); return HTTPS ? { text, web_app: { url } } : { text, url }; };
+const ordersButton = () => { const b = appButton('Buyurtmalarim', 'buyurtmalar'); return b ? { reply_markup: { inline_keyboard: [[b]] } } : {}; };
+async function setupApp(token) {           // chat pastidagi menyu tugmasi va buyruqlar ro'yxati
+  if (HTTPS) await tg('setChatMenuButton', { menu_button: { type: 'web_app', text: 'Katalog', web_app: { url: SITE_URL + '/' } } }, token);
+  await tg('setMyCommands', { scope: { type: 'all_private_chats' }, commands: [{ command: 'start', description: 'Katalogni ochish' }, { command: 'buyurtmalarim', description: 'Buyurtmalarim va holati' }, { command: 'stop', description: "Yangilik xabarlarini to'xtatish" }] }, token);
+}
+async function busyHost(token) {           // webhook bor bo'lsa bot boshqa tizimda ishlayapti: unga tegmaymiz
+  const w = await tg('getWebhookInfo', {}, token); if (!w || !w.url) return '';
+  try { return new URL(w.url).host; } catch (e) { return "boshqa tizim"; }
+}
 function startKeyboard() {
-  const open = SITE_URL.startsWith('https://') ? { text: '🛍 Katalogni ochish', web_app: { url: SITE_URL + '/' } } : SITE_URL ? { text: '🛍 Katalogni ochish', url: SITE_URL + '/' } : null;
+  const open = appButton('🛍 Katalogni ochish');
   return { inline_keyboard: [open ? [open] : [], [{ text: '💬 Sotuvchi bilan bog\'lanish', url: `https://t.me/${seller()}` }], [{ text: '📍 Do\'kon manzili', url: catalog().kontent.aloqa.map }]].filter(r => r.length) };
 }
 // Buyurtmani tahrirlash (sotuvchi yakuniy tafsilotlarni kelishadi)
@@ -237,6 +248,7 @@ async function handleLogin(u) {            // true: xabar kirish jarayoniga tegi
   return true;
 }
 const setUser = (id, patch) => { const list = users(), u = list.find(x => x.tgId === id); if (u) { Object.assign(u, patch); write('users', list); } return u; };
+const ordersOf = u => orders().filter(o => (o.tg && o.tg.id === u.tgId) || (u.phone && o.phone === u.phone)).reverse();
 const roleOf = id => (users().find(x => x.tgId === id) || {}).role || '';
 async function handleUpdate(u) {
   if (await handleLogin(u)) return;
@@ -247,6 +259,10 @@ async function handleUpdate(u) {
       if (t.startsWith('/start')) { upsertUser(u.message.from, { login: false }); setUser(chat, { stop: undefined }); }
     }
     if (t.startsWith('/start')) return tg('sendMessage', { chat_id: chat, text: "Assalomu alaykum! Maleton Parfum botiga xush kelibsiz.\n\nMualliflik atirlari va 500 dan ortiq dunyo atirlari talqinlari. Katalogni oching, buyurtma bering yoki sotuvchiga yozing.", reply_markup: startKeyboard() });
+    if (/^\/buyurtmalarim\b/.test(t) && u.message.chat.type === 'private') {
+      const me = users().find(x => x.tgId === chat), mine = me ? ordersOf(me).slice(0, 5) : [];
+      return tg('sendMessage', { chat_id: chat, text: mine.length ? 'Oxirgi buyurtmalaringiz:\n\n' + mine.map(o => `${o.no} · ${STATUS[o.status]} · ${fmt(o.total)}`).join('\n') : "Hali buyurtmangiz yo'q.", ...(mine.length ? ordersButton() : { reply_markup: startKeyboard() }) });
+    }
     if (t.startsWith('/id')) return tg('sendMessage', { chat_id: chat, text: `Bu chat ID: ${chat}\nBuyurtmalar shu chatga kelishi uchun panel → Telegram bo'limida shu raqamni yozing.` });
     if (t.startsWith('/buyurtmalar') && String(chat) === String(ADMIN_CHAT_ID)) {
       const fresh = orders().filter(o => o.status === 'yangi' || o.status === 'tasdiqlandi').slice(-10);
@@ -264,14 +280,17 @@ async function handleUpdate(u) {
 let pollRun = 0;                           // token almashsa eski sikl to'xtaydi
 async function poll() {
   const run = ++pollRun, token = BOT_TOKEN; let offset = 0;
-  BOT_NAME = ''; if (!token) return;
+  BOT_NAME = BOT_BUSY = ''; if (!token) return;
   while (run === pollRun && !BOT_NAME) {
     const me = await tg('getMe', {}, token);
     if (run !== pollRun) return;
+    const busy = me && await busyHost(token); if (run !== pollRun) return;
+    if (busy) { if (BOT_BUSY !== busy) console.log(`Bot @${me.username} ${busy} ga ulangan, shuning uchun bu yerda ishlatilmaydi.`); BOT_BUSY = busy; await new Promise(r => setTimeout(r, 30000)); if (run !== pollRun) return; continue; }
+    BOT_BUSY = '';
     if (me) { BOT_NAME = me.username; console.log(`Telegram bot ishlayapti: @${me.username}` + (ADMIN_CHAT_ID ? '' : "  (chat ko'rsatilmagan: botga /id deb yozing)")); }
     else { console.log('Bot javob bermadi, 30 soniyadan keyin qayta uriniladi.'); await new Promise(r => setTimeout(r, 30000)); }
   }
-  Xabar.pump();
+  await setupApp(token); Xabar.pump();
   while (run === pollRun) {
     const ups = await tg('getUpdates', { offset, timeout: 25, allowed_updates: ['message', 'callback_query'] }, token);
     if (run !== pollRun) return;
@@ -323,6 +342,7 @@ async function saveBot(b) {
   if (token) {
     if (!/^\d+:[\w-]{20,}$/.test(token)) throw new Bad("Token noto'g'ri ko'rinishda.");
     if (!await tg('getMe', {}, token)) throw new Bad("Telegram bu tokenni qabul qilmadi yoki internet yo'q.");
+    const busy = await busyHost(token); if (busy) throw new Bad(`Bu bot ${busy} ga ulangan. Do'kon uchun @BotFather'da alohida bot oching yoki avval botni u yerdan uzing.`);
     BOT_TOKEN = token; setEnv({ BOT_TOKEN: token }); poll();
   }
   ADMIN_CHAT_ID = chat; setEnv({ ADMIN_CHAT_ID: chat });
@@ -375,7 +395,7 @@ function serveStatic(req, res, urlPath) {
   res.writeHead(200, { ...head, 'Content-Length': size }); fs.createReadStream(file).pipe(res);
 }
 const STAFF_API = {
-  'GET state': (req, who) => { const c = catalog(), base = { who, orders: orders(), users: users(), notes: read('notes', {}), bot: { on: !!BOT_NAME, set: !!BOT_TOKEN, name: BOT_NAME, chat: ADMIN_CHAT_ID } };
+  'GET state': (req, who) => { const c = catalog(), base = { who, orders: orders(), users: users(), notes: read('notes', {}), bot: { on: !!BOT_NAME, set: !!BOT_TOKEN, busy: BOT_BUSY, name: BOT_NAME, chat: ADMIN_CHAT_ID } };
     return who.role === 'ega' ? { ...base, ...c, noteImages: K.noteImages(), siteUrl: SITE_URL, xabarlar: Xabar.history() } : base; },
   'POST order-status': async (req, who) => { const b = await readBody(req, 2000), o = await setStatus(b.no, b.status, who.name); if (!o) throw new Bad("Buyurtma yoki holat noto'g'ri."); return o; },
   'POST order-edit': async (req, who) => editOrder(await readBody(req, 5000), who.name),
@@ -420,15 +440,21 @@ async function customerApi(req, res, p, url) {
     return send(res, 200, { status: l.status });
   }
   if (route === 'POST /api/auth/telegram') {
-    const u = verifyInitData((await readBody(req, 10000)).tg); if (!u) throw new Bad('Telegram tasdiqlanmadi.');
+    const b = await readBody(req, 10000), u = verifyInitData(b.tg); if (!u) throw new Bad('Telegram tasdiqlanmadi. Oynani yopib, bot orqali qayta oching.');
+    if (b.panel) {                          // mini app ichidan panelga: ma'lumot yangi (1 soat) va odamning roli bo'lishi shart
+      if (!verifyInitData(b.tg, 3600)) throw new Bad('Vaqt o\'tib ketdi. Oynani yopib, bot orqali qayta oching.');
+      if (!roleOf(u.id)) return send(res, 403, { error: "Sizda panelga ruxsat yo'q." });
+      openSession(res, 'mt_admin', 'tg:' + u.id, 7, 'Strict'); return send(res, 200, { ok: true });
+    }
     upsertUser(u, { fromBot: false }); openSession(res, 'mt_user', u.id, 30, 'Lax'); return send(res, 200, { ok: true });
   }
   if (route === 'POST /api/auth/logout') { const t = cookie(req).mt_user; if (t) { const h = sha(t); closeSessions((s, k) => k === h); } setCookie(res, 'mt_user', '', 0, 'Lax'); return send(res, 200, { ok: true }); }
   if (p === '/api/me') {
-    const id = session(req, 'mt_user'), list = users(), u = id && list.find(x => x.tgId === id);
+    // Telegram Web'da sahifa iframe ichida, cookie kelmaydi: u yerda imzolangan initData'ning o'zi yetarli
+    const id = session(req, 'mt_user') || (verifyInitData(req.headers['x-tg-init']) || {}).id, list = users(), u = id && list.find(x => x.tgId === id);
     if (!u) return send(res, 401, { error: 'Kirish kerak.' });
     if (req.method === 'POST') { const b = await readBody(req, 5000), name = clean(b.name, 60); if (name.length < 2) throw new Bad('Ismingizni yozing.'); u.name = name; u.address = clean(b.address, 160); write('users', list); return send(res, 200, { ok: true }); }
-    const mine = orders().filter(o => (o.tg && o.tg.id === u.tgId) || (u.phone && o.phone === u.phone)).reverse().slice(0, 50)
+    const mine = ordersOf(u).slice(0, 50)
       .map(o => ({ no: o.no, ts: o.ts, status: STATUS[o.status], total: o.total, items: o.items.map(i => ({ title: i.title, detail: i.detail, qty: i.qty })), again: o.items.filter(i => i.id).map(i => ({ id: i.id, ml: i.ml, qty: i.qty, b: i.b })) }));
     return send(res, 200, { user: { name: u.name, phone: u.phone, address: u.address, panel: !!u.role, orders: mine } });
   }
@@ -448,6 +474,7 @@ const server = http.createServer(async (req, res) => {
       const body = await readBody(req, 100000), acc = session(req, 'mt_user');
       const order = buildOrder(body, verifyInitData(body.tg) || (acc && users().find(u => u.tgId === acc) && { id: acc, username: users().find(u => u.tgId === acc).username }));
       notifyAdmin(order);
+      if (order.tg && order.tg.id) tg('sendMessage', { chat_id: order.tg.id, text: `Buyurtmangiz qabul qilindi.\n\n${orderText(order)}\n\nHolat o'zgarsa, shu yerga yozamiz.`, ...ordersButton() });
       return send(res, 200, { no: order.no, text: orderText(order) });
     }
     if (req.method === 'POST' && p === '/api/hit') {

@@ -42,7 +42,10 @@ function messageOf(b) {
 module.exports = ({ tg, ready, siteUrl }) => {
   async function deliver(b, u) {
     const p = { chat_id: u.tgId }, text = b.text.replace(/\{ism\}/g, () => u.name || 'mijoz') + STOP;
-    if (b.btn) { let url = b.url; if (siteUrl && url.startsWith(siteUrl)) { const x = new URL(url); x.searchParams.set('utm_source', 'telegram'); url = x.href; } p.reply_markup = { inline_keyboard: [[{ text: b.btn, url }]] }; }
+    if (b.btn) { let url = b.url, app = false; if (siteUrl && url.startsWith(siteUrl)) { const x = new URL(url); x.searchParams.set('utm_source', 'telegram');
+        if (x.origin === new URL(siteUrl).origin && x.pathname === '/') { if (x.hash) { x.searchParams.set('sahifa', x.hash.slice(1)); x.hash = ''; } app = true; }   // o'z saytimiz mini app bo'lib ochiladi
+        url = x.href; }
+      p.reply_markup = { inline_keyboard: [[app ? { text: b.btn, web_app: { url } } : { text: b.btn, url }]] }; }
     if (!b.img) return tg('sendMessage', { ...p, text });
     if (b.file) return tg('sendPhoto', { ...p, photo: b.file, caption: text });
     const form = new FormData(); form.set('chat_id', String(u.tgId)); form.set('caption', text); if (p.reply_markup) form.set('reply_markup', JSON.stringify(p.reply_markup));

@@ -47,6 +47,7 @@ Natija: matn, kontakt, sovg'a va videolar paneldan o'zgaradi.
 - [x] Mijoz saytga Telegram orqali kiradi, buyurtmalari va ma'lumotlarini ko'radi
 - [x] Panelga ham Telegram orqali kirish (raqamni tanlab tasdiqlash), parol faqat zaxira yo'l
 - [x] Foydalanuvchilarni filtrlab bot orqali xabar yuborish: rasm, tugma, sinov, to'xtatish, natija; /stop bilan rad etish
+- [x] Mini app: menyu tugmasi, avtomatik kirish, raqamni bir bosishda qo'yish, ortga tugmasi, buyurtma tasdig'i, panelga o'tish
 - [x] Soxta Telegram serveri bilan sinov
 - [ ] Haqiqiy bot bilan sinov (token kerak)
 

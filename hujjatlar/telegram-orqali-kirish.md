@@ -35,7 +35,15 @@ shuning uchun bitta qurilmada bu qadamlar oyiga bir marta bo'ladi.
 ### Bot ichida (Mini App)
 
 Mijoz saytni botdagi "Katalog" tugmasi orqali ochsa, hech narsa bosmaydi: darhol akkauntida bo'ladi.
-Agar hali telefon raqami berilmagan bo'lsa, birinchi buyurtma paytida bir marta so'raladi.
+Telefon raqamini savatda "Telegram raqamimni qo'yish" tugmasi bilan yuboradi yoki qo'lda yozadi.
+
+- Chat pastidagi **Katalog** menyu tugmasi, `/start`, `/buyurtmalarim` va holat xabarlaridagi tugmalar mini app'ni ochadi.
+  Menyu tugmasi va buyruqlarni server bot ulanganda o'zi sozlaydi.
+- Buyurtma berilgach bot tasdiq xabarini yuboradi, holat o'zgarsa yana yozadi.
+- Rol berilgan odam akkauntidan **Boshqaruv paneli** ga parolsiz o'tadi (Telegram ma'lumoti 1 soatdan eski bo'lmasa).
+- Kerakli joyni ochadigan havola: `/?sahifa=atir-olmazor`, `/?sahifa=sovgalar`, `/?sahifa=buyurtmalar`.
+- Telegram Web'da sayt iframe ichida ochiladi va cookie bormaydi, shuning uchun `X-Tg-Init` sarlavhasidagi imzolangan ma'lumot ishlatiladi.
+- Ixtiyoriy: @BotFather → Bot Settings → Configure Mini App ga sayt manzilini yozsangiz, bot profilida "Ochish" tugmasi chiqadi.
 
 ## Akkauntda nima bo'ladi
 
