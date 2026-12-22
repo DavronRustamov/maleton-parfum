@@ -1,0 +1,19 @@
+[Unit]
+Description=Maleton Parfum sayti
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=maleton
+WorkingDirectory=/opt/maleton/server
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=strict
+ReadWritePaths=/opt/maleton/server
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,8 +1,7 @@
 # Mijoz akkaunti: Telegram bot orqali ro'yxatdan o'tish va kirish
 
-**Holat:** loyihalangan, hali kodga yozilmagan. Bu hujjat nima qurilishini belgilaydi.
-Hozir ishlayotgani faqat bitta qism: mijoz saytni bot ichida (Mini App) ochsa, ismi avtomatik to'ldiriladi
-va buyurtmasi Telegram akkauntiga bog'lanadi.
+**Holat:** kodga yozilgan (`server/server.js`) va soxta Telegram serveri bilan sinalgan. Haqiqiy bot bilan sinov qolgan.
+Farqi: kompyuterda QR kod yo'q, o'rniga bot havolasi yangi oynada ochiladi. Sayt "Kirish" tugmasini faqat bot ulangan bo'lsa ko'rsatadi.
 
 ## Qisqacha
 

@@ -1111,7 +1111,8 @@
   },
   "desc": "Ambre Levant — sharqona nafislik va hashamatni o‘zida mujassam etgan, iliq va jozibali iforga ega atir. Bergamotning tetikligi lavandaning mayinligi bilan uyg‘unlashib, amber, vanil va sandal daraxtining iliq, boy ifori bilan davom etadi.",
   "id": "k41",
-  "img": "img/klassika/41.jpg"
+  "img": "img/klassika/41.jpg",
+  "yangi": true
  },
  {
   "name": "Aventus for Her",
@@ -1140,7 +1141,8 @@
   },
   "desc": "Creed Aventus for Her — nafislik, joziba va o‘ziga ishonchni ifodalovchi hashamatli ayollar atiri. Mevali va gulli notalarning uyg‘unligi unga yorqin, zamonaviy va esda qolarli xarakter bag‘ishlaydi. Qora smorodinaning shirali ifori, atirgulning nozikligi va yog‘ochsimon notalarning iliq ohangi o‘ziga xos kompozitsiyani yaratadi.",
   "id": "k42",
-  "img": "img/klassika/42.jpg"
+  "img": "img/klassika/42.jpg",
+  "yangi": true
  },
  {
   "name": "1872 Masculine",
@@ -1168,7 +1170,8 @@
   },
   "desc": "Clive Christian 1872 Masculine — erkaklar uchun yaratilgan hashamatli, nafis va o‘ziga xos atir. Bergamotning tetik sitrus ifori lavandaning mayinligi va yashil akordlarning tabiiyligi bilan uyg‘unlashadi. Qora murch kompozitsiyaga ega",
   "id": "k43",
-  "img": "img/klassika/43.jpg"
+  "img": "img/klassika/43.jpg",
+  "yangi": true
  },
  {
   "name": "Sea My Love",
@@ -1194,7 +1197,8 @@
   },
   "desc": "Sea My Love — dengiz shabadasining tetikligi va nafislikni o‘zida mujassam etgan jozibali atir. Bergamotning sitrusli ifori yasminning nozik gulli ohanglari bilan uyg‘unlashadi. Dengiz notalari yangilik va yengillik hissini uyg‘otsa, amber, sandal daraxti va vanil kompozitsiyaga iliqlik bagishlaydi",
   "id": "k44",
-  "img": "img/klassika/44.jpg"
+  "img": "img/klassika/44.jpg",
+  "yangi": true
  },
  {
   "name": "Tobacco Carnival",
@@ -1221,6 +1225,7 @@
   },
   "desc": "Tobacco Carnival — o‘ziga xos, chuqur va jozibali iforga ega hashamatli atir. Bergamotning tetikligi tamakining boy va iliq ifori bilan uyg‘unlashib, yasminning nafisligi hamda qora murchning ziravorli ohangi bilan yanada ochiladi.",
   "id": "k45",
-  "img": "img/klassika/45.jpg"
+  "img": "img/klassika/45.jpg",
+  "yangi": true
  }
 ]

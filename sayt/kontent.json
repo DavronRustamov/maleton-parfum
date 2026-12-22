@@ -1,0 +1,55 @@
+{
+ "hero": {
+  "eyebrow": "Exclusive scents for unique people",
+  "title": "Noyob insonlar uchun *noyob* iforlar",
+  "lead": "Maleton mualliflik atirlari va 500 dan ortiq dunyo klassikasining kuchaytirilgan talqinlari. Fransiya va Shveytsariya xomashyosi, istalgan hajmda quyib beramiz.",
+  "shelf": ["olmazor", "taxtapul", "samarqand_oud"]
+ },
+ "facts": [
+  { "b": "500+", "t": "atir tanlovi" },
+  { "b": "10–100 ml", "t": "istalgan hajmda quyamiz" },
+  { "b": "Butun O'zbekiston", "t": "bo'ylab yetkazish" },
+  { "b": "Refil", "t": "bo'sh flakonni to'ldiramiz" }
+ ],
+ "mualliflik": { "eyebrow": "Maleton Originals", "title": "Mualliflik kolleksiyasi", "text": "Faqat Maleton'da. Har bir atir shahar va yo'llar nomi bilan atalgan. Idish ustiga olib boring: orqasida atir tarkibidagi xomashyolar paydo bo'ladi." },
+ "sovga": { "eyebrow": "Sovg'alar", "title": "Yaqiningizga ifor sovg'a qiling", "text": "Namuna to'plami, Maleton qutisi, juftlik to'plami va sovg'a sertifikati.", "page": "To'rt xil sovg'a: o'zingiz tanlagan uchta atirdan namuna to'plami, uchta 30 ml atir uchun bepul Maleton qutisi, ikki kishilik juftlik to'plami va istalgan atirga almashtiriladigan sertifikat." },
+ "maslahat": { "eyebrow": "Atir maslahatchisi", "title": "Uchta savol, bir zumda tavsiya" },
+ "klassika": { "eyebrow": "Klassika", "title": "Dunyo atirlari, kuchaytirilgan formulada", "text": "Mashhur brendlardan ilhomlangan, asl hidiga maksimal yaqin talqinlar. Kartadagi narx 20 ml uchun." },
+ "refil": {
+  "eyebrow": "Refil xizmati",
+  "title": "Bo'sh flakonni tashlamang, *to'ldirib beramiz*",
+  "text": "Sevimli idishingiz qolsin. Biz uni siz tanlagan hid bilan, originalidan ham kuchliroq formulada qayta to'ldiramiz. Viloyatdan pochta orqali ham jo'natishingiz mumkin.",
+  "steps": [
+   { "b": "Flakonni olib keling yoki jo'nating", "t": "Taxtapuldagi do'konga yoki BTS orqali." },
+   { "b": "Hidni tanlang", "t": "Katalogdan istalgan atir, istalgan hajm." },
+   { "b": "To'ldirib qaytaramiz", "t": "Narx faqat atir uchun, idish puli olinmaydi." }
+  ]
+ },
+ "fikrlar": { "eyebrow": "Mijozlarimiz fikri", "title": "Ular Maleton'ni tanladi", "text": "Taniqli mehmonlarimiz Maleton do'konida atir tanlab, o'z fikrlarini aytishdi." },
+ "aloqa": {
+  "about": "Sifat, nafislik va ishonch birlashgan manzil. Butun O'zbekiston bo'ylab yetkazib beramiz.",
+  "phone1": "+998 94 359 09 99",
+  "phone2": "+998 93 979 09 99",
+  "telegram": "maletonparfum",
+  "instagram": "https://www.instagram.com/maleton.parfum/",
+  "map": "https://yandex.uz/maps/-/CXC7MJk9",
+  "address": "Shimoliy Olmazor, Kichik Halqa yo'li, Usta Olim ko'chasi, 90-uy",
+  "landmark": "Taxtapul masjidi yonida",
+  "hours": "Har kuni, buyurtmalar Telegram orqali",
+  "pay": "To'lov usulini sotuvchi bilan kelishasiz."
+ },
+ "yashirin": [],
+ "toifalar": [],
+ "sovgalar": [
+  { "id": "namuna", "name": "Namuna to'plami", "meta": "3 × 2 ml · o'zingiz tanlaysiz", "sub": "3 × 2 ml, istalgan atirdan", "cta": "3 ta atir tanlash", "note": "Qaysi uchtasini tanlasangiz ham narx bir xil.", "how": ["Mualliflik yoki klassikadan uchta turli atir tanlang.", "Har biridan 2 ml keladi, bir necha kun sinab ko'ring.", "Yoqqanini katta hajmda xarid qiling."], "img": "img/gifts/namuna.webp" },
+  { "id": "quti", "name": "Maleton qutisi", "meta": "Sovg'a qutisi · 3 × 30 ml", "sub": "Uchta 30 ml atir, yashil Maleton qutisida", "cta": "To'plam yig'ish", "note": "Narx tanlangan atirlar narxidan iborat, quti bepul.", "how": ["Uchta atir tanlang, har biri 30 ml.", "Atirlarni oltin lentali Maleton qutisiga joylaymiz.", "Quti va tabrik kartochkasi bepul."], "img": "img/gifts/quti.webp" },
+  { "id": "juftlik", "name": "Juftlik to'plami", "meta": "2 × 50 ml · siz va u uchun", "sub": "Ikki kishi uchun ikki atir, bitta qutida", "cta": "Ikkita atir tanlash", "note": "Narx tanlangan atirlar narxidan iborat, quti bepul.", "how": ["O'zingizga va yaqiningizga bittadan atir tanlang.", "Ikkalasi 50 ml, bitta qutida keladi.", "“Siz va u” yorlig'i bilan qadoqlaymiz."], "img": "img/gifts/juftlik.webp" },
+  { "id": "sertifikat", "name": "Sovg'a sertifikati", "meta": "Istalgan atirga almashtiriladi", "sub": "Atirni u o'zi tanlasin", "cta": "Summani tanlash", "note": "", "how": ["Summani tanlang va kimga ekanini yozing.", "Sertifikatni konvertda yoki Telegram orqali yuboramiz.", "Egasi do'konda yoki saytda istalgan atirga almashtiradi."], "img": "img/gifts/sertifikat.webp" }
+ ],
+ "reels": [
+  { "name": "Yigitali Mamajonov", "role": "Aktyor", "video": "img/reels/yigitali.mp4", "poster": "img/reels/yigitali.webp" },
+  { "name": "Doniyor Go'ipov", "role": "Xonanda, prodyuser", "video": "img/reels/doniyor.mp4", "poster": "img/reels/doniyor.webp" },
+  { "name": "Islom Qoraboyev", "role": "Teleboshlovchi", "video": "img/reels/islom.mp4", "poster": "img/reels/islom.webp" },
+  { "name": "Shaxzod Sutonov", "role": "Aktyor", "video": "img/reels/shaxzod.mp4", "poster": "img/reels/shaxzod.webp" }
+ ]
+}

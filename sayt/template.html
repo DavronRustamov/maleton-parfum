@@ -490,6 +490,11 @@ nav.main .ddm a:hover{background:var(--paper)}
 .bottle-opt[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .bottle-opt[disabled]{opacity:.45;cursor:not-allowed}
 .sending{opacity:.6;pointer-events:none}
+@media (min-width:721px){ .hero .facts .wrap{grid-template-columns:repeat(4,1fr);gap:0} }
+.sold{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+#accBody{padding:20px}
+#accLbl{max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (max-width:980px){ .orig-grid,.gift-grid{grid-template-columns:repeat(2,minmax(0,1fr))} .grid{grid-template-columns:repeat(3,minmax(0,1fr))} .hero .wrap{grid-template-columns:1fr} }
 @media (max-width:720px){
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -522,7 +527,11 @@ nav.main .ddm a:hover{background:var(--paper)}
       <a href="#sovgalar">Sovg'alar <span class="newtag">Yangi</span></a>
     </nav>
     <div class="sp"></div>
-    <div class="social"><a href="https://t.me/maletonparfum" target="_blank" rel="noopener" aria-label="Telegram"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M18.6357 15.6701L20.3521 10.5208C21.8516 6.02242 22.6013 3.77322 21.414 2.58595C20.2268 1.39869 17.9776 2.14842 13.4792 3.64788L8.32987 5.36432C4.69923 6.57453 2.88392 7.17964 2.36806 8.06698C1.87731 8.91112 1.87731 9.95369 2.36806 10.7978C2.88392 11.6852 4.69923 12.2903 8.32986 13.5005C8.91282 13.6948 9.2043 13.792 9.44793 13.9551C9.68404 14.1131 9.88687 14.316 10.0449 14.5521C10.208 14.7957 10.3052 15.0872 10.4995 15.6701C11.7097 19.3008 12.3148 21.1161 13.2022 21.6319C14.0463 22.1227 15.0889 22.1227 15.933 21.6319C16.8204 21.1161 17.4255 19.3008 18.6357 15.6701Z"/><path d="M10.1357 13.803L15.6847 8.31521"/></g></svg></a><a href="https://www.instagram.com/maleton.parfum/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M12 22C7.28595 22 4.92893 22 3.46447 20.5355C2 19.0711 2 16.714 2 12C2 7.28595 2 4.92893 3.46447 3.46447C4.92893 2 7.28595 2 12 2C16.714 2 19.0711 2 20.5355 3.46447C22 4.92893 22 7.28595 22 12C22 16.714 22 19.0711 20.5355 20.5355C19.0711 22 16.714 22 12 22Z"/><circle cx="12" cy="12" r="4"/></g></svg></a><a href="https://yandex.uz/maps/-/CXC7MJk9" target="_blank" rel="noopener" aria-label="Yandex Xarita"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M13.4629 21.6744C12.5343 22.1085 11.4657 22.1085 10.5371 21.6744C6.55332 19.8124 4 14.6055 4 10.1433C4 5.64588 7.58172 2 12 2C16.4183 2 20 5.64588 20 10.1433C20 14.6055 17.4467 19.8124 13.4629 21.6744Z"/><circle cx="12" cy="10" r="3"/></g></svg></a></div>
+    <div class="social"><a href="https://t.me/{{aloqa.telegram}}" target="_blank" rel="noopener" aria-label="Telegram"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M18.6357 15.6701L20.3521 10.5208C21.8516 6.02242 22.6013 3.77322 21.414 2.58595C20.2268 1.39869 17.9776 2.14842 13.4792 3.64788L8.32987 5.36432C4.69923 6.57453 2.88392 7.17964 2.36806 8.06698C1.87731 8.91112 1.87731 9.95369 2.36806 10.7978C2.88392 11.6852 4.69923 12.2903 8.32986 13.5005C8.91282 13.6948 9.2043 13.792 9.44793 13.9551C9.68404 14.1131 9.88687 14.316 10.0449 14.5521C10.208 14.7957 10.3052 15.0872 10.4995 15.6701C11.7097 19.3008 12.3148 21.1161 13.2022 21.6319C14.0463 22.1227 15.0889 22.1227 15.933 21.6319C16.8204 21.1161 17.4255 19.3008 18.6357 15.6701Z"/><path d="M10.1357 13.803L15.6847 8.31521"/></g></svg></a><a href="{{aloqa.instagram}}" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M12 22C7.28595 22 4.92893 22 3.46447 20.5355C2 19.0711 2 16.714 2 12C2 7.28595 2 4.92893 3.46447 3.46447C4.92893 2 7.28595 2 12 2C16.714 2 19.0711 2 20.5355 3.46447C22 4.92893 22 7.28595 22 12C22 16.714 22 19.0711 20.5355 20.5355C19.0711 22 16.714 22 12 22Z"/><circle cx="12" cy="12" r="4"/></g></svg></a><a href="{{aloqa.map}}" target="_blank" rel="noopener" aria-label="Yandex Xarita"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M13.4629 21.6744C12.5343 22.1085 11.4657 22.1085 10.5371 21.6744C6.55332 19.8124 4 14.6055 4 10.1433C4 5.64588 7.58172 2 12 2C16.4183 2 20 5.64588 20 10.1433C20 14.6055 17.4467 19.8124 13.4629 21.6744Z"/><circle cx="12" cy="10" r="3"/></g></svg></a></div>
+    <button class="cartbtn" id="openAcc" type="button" aria-label="Akkaunt" hidden>
+      <svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="6" r="4"/><ellipse cx="12" cy="17" rx="7" ry="4"/></g></svg>
+      <span class="lbl" id="accLbl">Kirish</span>
+    </button>
     <button class="cartbtn" id="openCart" type="button" aria-label="Savatni ochish">
       <svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path stroke-linejoin="round" d="M9 9.5H9.0001"/><path stroke-linejoin="round" d="M15 9.5H15.0001"/><path d="M11.1481 21.5H12.851C16.7834 21.5 18.7496 21.5 19.9152 20.3616C20.1262 20.1555 20.3138 19.9267 20.4745 19.6793C21.3622 18.3131 20.9766 16.3851 20.2054 12.5291C19.6682 9.84329 19.3996 8.50036 18.5122 7.63543C18.3482 7.47557 18.1707 7.3301 17.9818 7.20061C16.9596 6.5 15.5901 6.5 12.851 6.5H11.1481C8.40907 6.5 7.03956 6.5 6.01737 7.20061C5.82845 7.3301 5.651 7.47557 5.48697 7.63543C4.5995 8.50036 4.33092 9.84329 3.79375 12.5291C3.02255 16.3851 2.63695 18.3131 3.52461 19.6793C3.68534 19.9267 3.87293 20.1555 4.08398 20.3616C5.24955 21.5 7.21574 21.5 11.1481 21.5Z"/><path d="M9 6.51973V5.5C9 3.84315 10.3431 2.5 12 2.5C13.6569 2.5 15 3.84315 15 5.5V6.51973"/></g></svg>
       <span class="lbl">Savat</span><span class="badge num" id="cartCount" data-n="0">0</span>
@@ -534,27 +543,18 @@ nav.main .ddm a:hover{background:var(--paper)}
   <section class="hero">
     <div class="wrap">
       <div>
-        <div class="eyebrow">Exclusive scents for unique people</div>
-        <h1 style="margin-top:14px">Noyob insonlar uchun <em>noyob</em> iforlar</h1>
-        <p class="lead">Maleton mualliflik atirlari va 500 dan ortiq dunyo klassikasining kuchaytirilgan talqinlari. Fransiya va Shveytsariya xomashyosi, istalgan hajmda quyib beramiz.</p>
+        <div class="eyebrow">{{hero.eyebrow}}</div>
+        <h1 style="margin-top:14px">{{hero.title}}</h1>
+        <p class="lead">{{hero.lead}}</p>
         <div class="btns">
           <a class="btn gold" href="#mualliflik">Mualliflik kolleksiyasi</a>
           <a class="btn ghost" href="#maslahat">Menga atir tanlang</a>
         </div>
       </div>
-      <div class="shelf" aria-label="Maleton mualliflik idishlari">
-        <a href="#atir-olmazor"><img src="img/originals/olmazor.webp" alt="Maleton Olmazor idishi"></a>
-        <a href="#atir-taxtapul"><img src="img/originals/taxtapul.webp" alt="Maleton Taxtapul idishi"></a>
-        <a href="#atir-samarqand_oud"><img src="img/originals/samarqand_oud.webp" alt="Maleton Samarqand Oud idishi"></a>
-      </div>
+      <div class="shelf" id="shelf" aria-label="Maleton mualliflik idishlari"></div>
     </div>
     <div class="facts">
-      <div class="wrap">
-        <div><b class="num">500+</b>atir tanlovi</div>
-        <div><b>10–100 ml</b>istalgan hajmda quyamiz</div>
-        <div><b>Butun O'zbekiston</b>bo'ylab yetkazish</div>
-        <div><b>Refil</b>bo'sh flakonni to'ldiramiz</div>
-      </div>
+      <div class="wrap" id="facts"></div>
     </div>
   </section>
 
@@ -562,9 +562,9 @@ nav.main .ddm a:hover{background:var(--paper)}
     <div class="wrap">
       <div class="sechead">
         <div>
-          <div class="eyebrow">Maleton Originals</div>
-          <h2 style="margin-top:8px">Mualliflik kolleksiyasi</h2>
-          <p>Faqat Maleton'da. Har bir atir shahar va yo'llar nomi bilan atalgan. Idish ustiga olib boring: orqasida atir tarkibidagi xomashyolar paydo bo'ladi.</p>
+          <div class="eyebrow">{{mualliflik.eyebrow}}</div>
+          <h2 style="margin-top:8px">{{mualliflik.title}}</h2>
+          <p>{{mualliflik.text}}</p>
         </div>
       </div>
       <div class="orig-grid" id="origGrid"></div>
@@ -575,7 +575,7 @@ nav.main .ddm a:hover{background:var(--paper)}
   <section class="band" id="sovga-teaser" style="padding-top:0">
     <div class="wrap">
       <div class="sechead">
-        <div><div class="eyebrow">Sovg'alar</div><h2>Yaqiningizga ifor sovg'a qiling</h2><p>Namuna to'plami, Maleton qutisi, juftlik to'plami va sovg'a sertifikati.</p></div>
+        <div><div class="eyebrow">{{sovga.eyebrow}}</div><h2>{{sovga.title}}</h2><p>{{sovga.text}}</p></div>
         <a class="btn outline" href="#sovgalar">Barcha sovg'alar</a>
       </div>
       <div class="gift-grid" id="giftTeaser"></div>
@@ -587,8 +587,8 @@ nav.main .ddm a:hover{background:var(--paper)}
       <div class="advisor">
         <div class="q">
           <div>
-            <div class="eyebrow">Atir maslahatchisi</div>
-            <h2 style="margin-top:8px">Uchta savol, bir zumda tavsiya</h2>
+            <div class="eyebrow">{{maslahat.eyebrow}}</div>
+            <h2 style="margin-top:8px">{{maslahat.title}}</h2>
           </div>
           <div class="qgroup"><span>Kim uchun?</span><div class="chips" data-q="gender"></div></div>
           <div class="qgroup"><span>Qanday hid yoqadi?</span><div class="chips" data-q="family"></div></div>
@@ -606,9 +606,9 @@ nav.main .ddm a:hover{background:var(--paper)}
     <div class="wrap">
       <div class="sechead">
         <div>
-          <div class="eyebrow">Klassika</div>
-          <h2 style="margin-top:8px">Dunyo atirlari, kuchaytirilgan formulada</h2>
-          <p>Mashhur brendlardan ilhomlangan, asl hidiga maksimal yaqin talqinlar. Kartadagi narx 20 ml uchun.</p>
+          <div class="eyebrow">{{klassika.eyebrow}}</div>
+          <h2 style="margin-top:8px">{{klassika.title}}</h2>
+          <p>{{klassika.text}}</p>
         </div>
       </div>
       <div class="toolbar">
@@ -625,6 +625,7 @@ nav.main .ddm a:hover{background:var(--paper)}
           </select>
           <span class="count num" id="count"></span>
         </div>
+        <div class="chips scroll" id="fToifa" hidden></div>
         <div class="chips scroll" id="fGender"></div>
         <div class="chips scroll" id="fFamily"></div>
       </div>
@@ -636,16 +637,12 @@ nav.main .ddm a:hover{background:var(--paper)}
   <section class="band refil" id="refil">
     <div class="wrap">
       <div>
-        <div class="eyebrow" style="color:var(--gold-light)">Refil xizmati</div>
-        <h2 style="margin-top:10px">Bo'sh flakonni tashlamang, <em>to'ldirib beramiz</em></h2>
-        <p style="margin:16px 0 24px;max-width:32em">Sevimli idishingiz qolsin. Biz uni siz tanlagan hid bilan, originalidan ham kuchliroq formulada qayta to'ldiramiz. Viloyatdan pochta orqali ham jo'natishingiz mumkin.</p>
-        <a class="btn gold" href="https://t.me/maletonparfum" target="_blank" rel="noopener">Telegramda refil buyurtma qilish</a>
+        <div class="eyebrow" style="color:var(--gold-light)">{{refil.eyebrow}}</div>
+        <h2 style="margin-top:10px">{{refil.title}}</h2>
+        <p style="margin:16px 0 24px;max-width:32em">{{refil.text}}</p>
+        <a class="btn gold" href="https://t.me/{{aloqa.telegram}}" target="_blank" rel="noopener">Telegramda refil buyurtma qilish</a>
       </div>
-      <ol class="steps">
-        <li><div><b>Flakonni olib keling yoki jo'nating</b><span>Taxtapuldagi do'konga yoki BTS orqali.</span></div></li>
-        <li><div><b>Hidni tanlang</b><span>Katalogdan istalgan atir, istalgan hajm.</span></div></li>
-        <li><div><b>To'ldirib qaytaramiz</b><span>Narx faqat atir uchun, idish puli olinmaydi.</span></div></li>
-      </ol>
+      <ol class="steps" id="refSteps"></ol>
     </div>
   </section>
 
@@ -653,9 +650,9 @@ nav.main .ddm a:hover{background:var(--paper)}
     <div class="wrap">
       <div class="sechead">
         <div>
-          <div class="eyebrow">Mijozlarimiz fikri</div>
-          <h2>Ular Maleton'ni tanladi</h2>
-          <p>Taniqli mehmonlarimiz Maleton do'konida atir tanlab, o'z fikrlarini aytishdi.</p>
+          <div class="eyebrow">{{fikrlar.eyebrow}}</div>
+          <h2>{{fikrlar.title}}</h2>
+          <p>{{fikrlar.text}}</p>
         </div>
       </div>
       <div class="reelrow" id="reels"></div>
@@ -668,7 +665,7 @@ nav.main .ddm a:hover{background:var(--paper)}
   <div class="wrap">
     <nav class="crumbs" aria-label="Yo'l"><a href="#bosh">Bosh sahifa</a><span>/</span><span>Sovg'alar</span></nav>
     <div class="sechead" style="margin-bottom:36px"><div><h2 style="font-size:clamp(40px,5.4vw,68px)">Sovg'alar</h2>
-      <p>To'rt xil sovg'a: o'zingiz tanlagan uchta atirdan namuna to'plami, uchta 30 ml atir uchun bepul Maleton qutisi, ikki kishilik juftlik to'plami va istalgan atirga almashtiriladigan sertifikat.</p></div></div>
+      <p>{{sovga.page}}</p></div></div>
     <div class="gift-grid" id="giftGrid"></div>
     <ul class="gnotes">
       <li><b>Bepul qadoqlash</b><span>Har bir sovg'a Maleton qutisida, tabrik kartochkasi bilan.</span></li>
@@ -691,22 +688,22 @@ nav.main .ddm a:hover{background:var(--paper)}
     <div class="cols">
       <div>
         <a class="logo" href="#bosh"><img src="img/mark.png" alt="" width="39" height="30"><span><b>Maleton</b><small>parfums</small></span></a>
-        <p style="margin:16px 0 18px;max-width:22em">Sifat, nafislik va ishonch birlashgan manzil. Butun O'zbekiston bo'ylab yetkazib beramiz.</p>
-        <div class="social"><a href="https://t.me/maletonparfum" target="_blank" rel="noopener" aria-label="Telegram"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M18.6357 15.6701L20.3521 10.5208C21.8516 6.02242 22.6013 3.77322 21.414 2.58595C20.2268 1.39869 17.9776 2.14842 13.4792 3.64788L8.32987 5.36432C4.69923 6.57453 2.88392 7.17964 2.36806 8.06698C1.87731 8.91112 1.87731 9.95369 2.36806 10.7978C2.88392 11.6852 4.69923 12.2903 8.32986 13.5005C8.91282 13.6948 9.2043 13.792 9.44793 13.9551C9.68404 14.1131 9.88687 14.316 10.0449 14.5521C10.208 14.7957 10.3052 15.0872 10.4995 15.6701C11.7097 19.3008 12.3148 21.1161 13.2022 21.6319C14.0463 22.1227 15.0889 22.1227 15.933 21.6319C16.8204 21.1161 17.4255 19.3008 18.6357 15.6701Z"/><path d="M10.1357 13.803L15.6847 8.31521"/></g></svg></a><a href="https://www.instagram.com/maleton.parfum/" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M12 22C7.28595 22 4.92893 22 3.46447 20.5355C2 19.0711 2 16.714 2 12C2 7.28595 2 4.92893 3.46447 3.46447C4.92893 2 7.28595 2 12 2C16.714 2 19.0711 2 20.5355 3.46447C22 4.92893 22 7.28595 22 12C22 16.714 22 19.0711 20.5355 20.5355C19.0711 22 16.714 22 12 22Z"/><circle cx="12" cy="12" r="4"/></g></svg></a><a href="https://yandex.uz/maps/-/CXC7MJk9" target="_blank" rel="noopener" aria-label="Yandex Xarita"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M13.4629 21.6744C12.5343 22.1085 11.4657 22.1085 10.5371 21.6744C6.55332 19.8124 4 14.6055 4 10.1433C4 5.64588 7.58172 2 12 2C16.4183 2 20 5.64588 20 10.1433C20 14.6055 17.4467 19.8124 13.4629 21.6744Z"/><circle cx="12" cy="10" r="3"/></g></svg></a></div>
+        <p style="margin:16px 0 18px;max-width:22em">{{aloqa.about}}</p>
+        <div class="social"><a href="https://t.me/{{aloqa.telegram}}" target="_blank" rel="noopener" aria-label="Telegram"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M18.6357 15.6701L20.3521 10.5208C21.8516 6.02242 22.6013 3.77322 21.414 2.58595C20.2268 1.39869 17.9776 2.14842 13.4792 3.64788L8.32987 5.36432C4.69923 6.57453 2.88392 7.17964 2.36806 8.06698C1.87731 8.91112 1.87731 9.95369 2.36806 10.7978C2.88392 11.6852 4.69923 12.2903 8.32986 13.5005C8.91282 13.6948 9.2043 13.792 9.44793 13.9551C9.68404 14.1131 9.88687 14.316 10.0449 14.5521C10.208 14.7957 10.3052 15.0872 10.4995 15.6701C11.7097 19.3008 12.3148 21.1161 13.2022 21.6319C14.0463 22.1227 15.0889 22.1227 15.933 21.6319C16.8204 21.1161 17.4255 19.3008 18.6357 15.6701Z"/><path d="M10.1357 13.803L15.6847 8.31521"/></g></svg></a><a href="{{aloqa.instagram}}" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M12 22C7.28595 22 4.92893 22 3.46447 20.5355C2 19.0711 2 16.714 2 12C2 7.28595 2 4.92893 3.46447 3.46447C4.92893 2 7.28595 2 12 2C16.714 2 19.0711 2 20.5355 3.46447C22 4.92893 22 7.28595 22 12C22 16.714 22 19.0711 20.5355 20.5355C19.0711 22 16.714 22 12 22Z"/><circle cx="12" cy="12" r="4"/></g></svg></a><a href="{{aloqa.map}}" target="_blank" rel="noopener" aria-label="Yandex Xarita"><svg aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M13.4629 21.6744C12.5343 22.1085 11.4657 22.1085 10.5371 21.6744C6.55332 19.8124 4 14.6055 4 10.1433C4 5.64588 7.58172 2 12 2C16.4183 2 20 5.64588 20 10.1433C20 14.6055 17.4467 19.8124 13.4629 21.6744Z"/><circle cx="12" cy="10" r="3"/></g></svg></a></div>
       </div>
       <div>
         <h4>Aloqa</h4>
-        <p class="big num">+998 94 359 09 99</p>
-        <p class="big num">+998 93 979 09 99</p>
-        <p style="margin-top:10px">Telegram: <a class="lnk" href="https://t.me/maletonparfum" target="_blank" rel="noopener">@maletonparfum</a></p>
-        <p>Har kuni, buyurtmalar Telegram orqali</p>
+        <p class="big num">{{aloqa.phone1}}</p>
+        <p class="big num">{{aloqa.phone2}}</p>
+        <p style="margin-top:10px">Telegram: <a class="lnk" href="https://t.me/{{aloqa.telegram}}" target="_blank" rel="noopener">@{{aloqa.telegram}}</a></p>
+        <p>{{aloqa.hours}}</p>
       </div>
       <div>
         <h4>Do'kon manzili</h4>
-        <p style="color:#fff">Shimoliy Olmazor, Kichik Halqa yo'li, Usta Olim ko'chasi, 90-uy</p>
-        <p style="margin-bottom:12px">Taxtapul masjidi yonida</p>
+        <p style="color:#fff">{{aloqa.address}}</p>
+        <p style="margin-bottom:12px">{{aloqa.landmark}}</p>
         <!-- Haqiqiy saytda bu rasm o'rniga jonli xarita: <iframe src="https://yandex.uz/map-widget/v1/?ll=69.257549%2C41.347923&z=16&oid=227327773209" loading="lazy"></iframe> -->
-        <a class="map" href="https://yandex.uz/maps/-/CXC7MJk9" target="_blank" rel="noopener" aria-label="Maleton do'konini Yandex Xaritada ochish"><img src="img/map.webp" alt="Maleton do'koni xaritada, Usta Olim ko'chasi 90" loading="lazy" width="650" height="400"><span>Yandex Xaritada ochish</span></a>
+        <a class="map" href="{{aloqa.map}}" target="_blank" rel="noopener" aria-label="Maleton do'konini Yandex Xaritada ochish"><img src="img/map.webp" alt="Maleton do'koni xaritada" loading="lazy" width="650" height="400"><span>Yandex Xaritada ochish</span></a>
       </div>
     </div>
     <div class="bottom"><span>© 2026 Maleton Parfum · Toshkent</span><span>Exclusive scents for unique people</span><span>Ikonkalar: <a class="lnk" href="https://www.figma.com/community/file/1166831539721848736" target="_blank" rel="noopener">Solar, 480 Design</a> (<a class="lnk" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>)</span></div>
@@ -728,15 +725,21 @@ nav.main .ddm a:hover{background:var(--paper)}
   <div class="sum" id="cartSum"></div>
 </aside>
 
+<aside class="cart" id="acc" role="dialog" aria-modal="true" aria-label="Akkaunt">
+  <header><h2>Akkaunt</h2><button class="x" id="closeAcc" type="button" aria-label="Yopish"><svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M19.0068 5L5.00684 19"/><path d="M19 19L5 5"/></g></svg></button></header>
+  <div class="scroll" id="accBody"></div>
+</aside>
+
 <div class="toast" id="toast" role="status"></div>
 
 <script id="data" type="application/json">/*DATA*/</script>
 <script>
 (function(){
 const D = JSON.parse(document.getElementById('data').textContent);
-const SIZES = ['10','20','30','50','100'];
+const SIZES = ((D.settings||{}).sizes || [10,20,30,50,100]).map(String);
 // Yetkazish narxlari (vaqtinchalik, keyin tahrirlanadi)
 const S = D.settings || {};
+const C = D.kontent || {};
 // Yetkazish narxlari sozlamalar.json dan olinadi
 const DELIVERY = S.delivery || { pickup:{label:"Do'kondan olib ketish", price:0}, city:{label:'Toshkent bo\u02bbylab kuryer', price:30000}, region:{label:'Viloyatga (BTS)', price:35000} };
 const BOTTLES = S.bottles || [{id:'standart', name:'Standart flakon', note:'Narxga kiradi', price:0, min:0}];
@@ -754,23 +757,23 @@ const GENDERS = [['all','Hammasi'],['erkak','Erkaklar'],['ayol','Ayollar'],['uni
 
 // ---- normalise products
 const P = [];
-D.originals.forEach(o => P.push({...o, kind:'orig', brand:'Maleton', img:'img/originals/'+o.id+'.webp', order:999}));
-const ING = n => 'img/notes/'+n+'.webp';
-const stage = (p, open) => `<div class="stage${open?' open':''}">${(p.ing||[]).map((n,i)=>`<img class="ing" src="${ING(n)}" alt="" loading="lazy">`).join('')}<img class="bottle" src="${p.img}" alt="Maleton ${esc(p.name)} idishi"></div>`;
-const qadd = p => `<button class="qadd" type="button" data-add="${p.id}" aria-label="${esc(p.name)}, 20 ml savatga"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M7.5 18C8.32843 18 9 18.6716 9 19.5C9 20.3284 8.32843 21 7.5 21C6.67157 21 6 20.3284 6 19.5C6 18.6716 6.67157 18 7.5 18Z"/><path d="M16.5 18.0001C17.3284 18.0001 18 18.6716 18 19.5001C18 20.3285 17.3284 21.0001 16.5 21.0001C15.6716 21.0001 15 20.3285 15 19.5001C15 18.6716 15.6716 18.0001 16.5 18.0001Z"/><path d="M2 3L2.26121 3.09184C3.5628 3.54945 4.2136 3.77826 4.58584 4.32298C4.95808 4.86771 4.95808 5.59126 4.95808 7.03836V9.76C4.95808 12.7016 5.02132 13.6723 5.88772 14.5862C6.75412 15.5 8.14857 15.5 10.9375 15.5H16.2404C17.8014 15.5 18.5819 15.5 19.1336 15.0504C19.6853 14.6008 19.8429 13.8364 20.158 12.3075L20.6578 9.88275C21.0049 8.14369 21.1784 7.27417 20.7345 6.69708C20.2906 6.12 18.7738 6.12 17.0888 6.12H4.95808"/><path d="M13 13V11M13 11V9M13 11H15M13 11H11"/></g></svg></button>`;
+D.originals.forEach(o => P.push({...o, kind:'orig', brand:'Maleton', img:o.img||'img/originals/'+o.id+'.webp', order:999}));
+const ING = n => n.startsWith('img/') ? n : 'img/notes/'+n+'.webp';
+const stage = (p, open) => `<div class="stage${open?' open':''}">${(p.ing||[]).filter(Boolean).slice(0,5).map(n=>`<img class="ing" src="${ING(n)}" alt="" loading="lazy">`).join('')}<img class="bottle" src="${p.img}" alt="Maleton ${esc(p.name)} idishi"></div>`;
+const qadd = p => p.tugagan ? '<span class="sold">Tugagan</span>' : `<button class="qadd" type="button" data-add="${p.id}" aria-label="${esc(p.name)}, ${p.fromMl} ml savatga"><svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M7.5 18C8.32843 18 9 18.6716 9 19.5C9 20.3284 8.32843 21 7.5 21C6.67157 21 6 20.3284 6 19.5C6 18.6716 6.67157 18 7.5 18Z"/><path d="M16.5 18.0001C17.3284 18.0001 18 18.6716 18 19.5001C18 20.3285 17.3284 21.0001 16.5 21.0001C15.6716 21.0001 15 20.3285 15 19.5001C15 18.6716 15.6716 18.0001 16.5 18.0001Z"/><path d="M2 3L2.26121 3.09184C3.5628 3.54945 4.2136 3.77826 4.58584 4.32298C4.95808 4.86771 4.95808 5.59126 4.95808 7.03836V9.76C4.95808 12.7016 5.02132 13.6723 5.88772 14.5862C6.75412 15.5 8.14857 15.5 10.9375 15.5H16.2404C17.8014 15.5 18.5819 15.5 19.1336 15.0504C19.6853 14.6008 19.8429 13.8364 20.158 12.3075L20.6578 9.88275C21.0049 8.14369 21.1784 7.27417 20.7345 6.69708C20.2906 6.12 18.7738 6.12 17.0888 6.12H4.95808"/><path d="M13 13V11M13 11V9M13 11H15M13 11H11"/></g></svg></button>`;
 const thumb = p => p.kind==='orig' ? ' class="thumbbg"' : '';
 D.klassika.forEach((k,i) => P.push({...k, kind:'klas', order:i}));
 P.forEach(p => {
   const txt = (p.notes||[]).join(' ') + ' ' + (p.desc||'');
   const nt = (p.notes||[]).join(' ');
-  p.fam = FAM.filter(f => f[2].test(nt) || f[2].test(txt)).map(f => f[0]);
+  p.fam = FAM.filter(f => p.oila===f[0] || f[2].test(nt) || f[2].test(txt)).map(f => f[0]);
   // primary family = strongest match on notes only
   const score = FAM.map(f => ({k:f[0], n:(p.notes||[]).filter(x => f[2].test(x)).length}));
-  score.sort((a,b)=>b.n-a.n); p.main = score[0].n ? score[0].k : (p.fam[0]||'');
-  p.from = p.prices['20'] || p.prices['10']*2;
+  score.sort((a,b)=>b.n-a.n); p.main = p.oila || (score[0].n ? score[0].k : (p.fam[0]||''));
+  p.fromMl = p.prices['20'] ? '20' : (SIZES.find(s=>p.prices[s]) || Object.keys(p.prices)[0]);
+  p.from = p.prices[p.fromMl];
 });
 const KL = P.filter(p => p.kind==='klas');
-const maxOrder = Math.max(...KL.map(p=>p.order));
 const byId = Object.fromEntries(P.map(p => [p.id, p]));
 
 // ---- helpers
@@ -783,25 +786,31 @@ const store = { get(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.pa
 let toastT; function toast(m){ const t=$('#toast'); t.textContent=m; t.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>t.classList.remove('on'),2200); }
 function copyText(txt, btn){ const done=()=>{ if(btn){ const o=btn.textContent; btn.textContent='Nusxalandi'; setTimeout(()=>btn.textContent=o,1500);} }; try{ navigator.clipboard.writeText(txt).then(done,()=>{ toast(txt); }); }catch(e){ toast(txt); } }
 
+// ---- bosh sahifa ro'yxatlari (panel → Sayt mazmuni)
+const BL = l => (l||[]).filter(x=>x.b||x.t);
+$('#facts').innerHTML = BL(C.facts).map(f=>`<div><b class="num">${esc(f.b)}</b>${esc(f.t)}</div>`).join('');
+$('#refSteps').innerHTML = BL((C.refil||{}).steps).map(f=>`<li><div><b>${esc(f.b)}</b><span>${esc(f.t)}</span></div></li>`).join('');
+{ const O = P.filter(p=>p.kind==='orig'), pick = ((C.hero||{}).shelf||[]).map(id=>O.find(p=>p.id===id)).filter(Boolean);
+  O.forEach(p => { if (pick.length<3 && !pick.includes(p)) pick.push(p); });
+  $('#shelf').innerHTML = pick.slice(0,3).map(p=>`<a href="#atir-${p.id}"><img src="${p.img}" alt="Maleton ${esc(p.name)} idishi"></a>`).join(''); }
+const HIDE = C.yashirin || [];
+HIDE.forEach(id => { const el = document.getElementById(id==='sovgalar' ? 'sovga-teaser' : id); if (el) el.hidden = true; document.querySelectorAll(`a[href="#${id}"]`).forEach(a => a.hidden = true); });
+
 // ---- originals
 $('#origGrid').innerHTML = P.filter(p=>p.kind==='orig').map(p => `
   <div class="ocard">
-    <a href="#atir-${p.id}" style="position:relative">${stage(p,false)}<span class="tag">Faqat Maleton</span></a>
+    <a href="#atir-${p.id}" style="position:relative">${stage(p,false)}<span class="tag">${p.yangi?'Yangi':'Faqat Maleton'}</span></a>
     <div class="body">
       <a href="#atir-${p.id}"><h3>${esc(p.name)}</h3></a>
       <div class="notes">${esc(p.notes.slice(0,3).join(' · '))}</div>
-      <div class="foot"><span class="price num">${fmt(p.from)} <small>20 ml dan</small></span>${qadd(p)}</div>
+      <div class="foot"><span class="price num">${fmt(p.from)} <small>${p.fromMl} ml</small></span>${qadd(p)}</div>
     </div>
   </div>`).join('');
 
 
 // ---- reels: video fayllar img/reels/ papkasiga qo'yiladi va shu ro'yxatga yoziladi
-const REELS = [
-  {name:'Yigitali Mamajonov', role:'Aktyor', video:'img/reels/yigitali.mp4', poster:'img/reels/yigitali.webp'},
-  {name:'Doniyor Go\u02bbipov', role:'Xonanda, prodyuser', video:'img/reels/doniyor.mp4', poster:'img/reels/doniyor.webp'},
-  {name:'Islom Qoraboyev', role:'Teleboshlovchi', video:'img/reels/islom.mp4', poster:'img/reels/islom.webp'},
-  {name:'Shaxzod Sutonov', role:'Aktyor', video:'img/reels/shaxzod.mp4', poster:'img/reels/shaxzod.webp'}
-];
+const REELS = C.reels || [];
+if (!REELS.length) $('#fikrlar').hidden = true;
 const PLAY = '<svg width="20" height="20" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M20.4086 9.35258C22.5305 10.5065 22.5305 13.4935 20.4086 14.6474L7.59662 21.6145C5.53435 22.736 3 21.2763 3 18.9671L3 5.0329C3 2.72368 5.53435 1.26402 7.59661 2.38548L20.4086 9.35258Z"/></svg>';
 $('#reels').innerHTML = REELS.map((r,i) => `<button class="reel" type="button" data-reel="${i}" aria-label="${esc(r.name)} videosini ko'rish">
   <span class="lab">Mehmonimiz</span>
@@ -819,23 +828,26 @@ $('#reels').addEventListener('click', e => {
 
 // ---- catalog
 const PAGE = 8;
-const st = { q:'', g:'all', f:'', sort:'new', limit:PAGE };
+const st = { q:'', g:'all', f:'', t:'', sort:'new', limit:PAGE };
 function chipRow(el, items, key){
-  el.innerHTML = items.map(([v,l]) => `<button class="chip" type="button" data-v="${v}" aria-pressed="${st[key]===v}">${l}</button>`).join('');
-  el.onclick = e => { const b=e.target.closest('.chip'); if(!b) return; st[key] = (key==='f' && st.f===b.dataset.v) ? '' : b.dataset.v; st.limit = PAGE; chipRow(el, items, key); renderGrid(); };
+  el.innerHTML = items.map(([v,l]) => `<button class="chip" type="button" data-v="${v}" aria-pressed="${st[key]===v}">${esc(l)}</button>`).join('');
+  el.onclick = e => { const b=e.target.closest('.chip'); if(!b) return; st[key] = (key!=='g' && st[key]===b.dataset.v) ? '' : b.dataset.v; st.limit = PAGE; chipRow(el, items, key); renderGrid(); };
 }
 chipRow($('#fGender'), GENDERS, 'g');
 chipRow($('#fFamily'), FAM.map(f=>[f[0],f[1]]), 'f');
+const TOIFA = (C.toifalar||[]).filter(t => KL.some(p => (p.toifa||[]).includes(t.id)));
+$('#fToifa').hidden = !TOIFA.length;
+if (TOIFA.length) chipRow($('#fToifa'), TOIFA.map(t=>[t.id,t.name]), 't');
 $('#q').addEventListener('input', e => { st.q = e.target.value.trim().toLowerCase(); st.limit = PAGE; renderGrid(); });
 $('#sort').addEventListener('change', e => { st.sort = e.target.value; renderGrid(); });
 function card(p){
   return `<div class="pcard">
-    <a class="ph" href="#atir-${p.id}"><img src="${p.img}" alt="${esc(p.name)}" loading="lazy" width="720" height="900">${p.kind==='klas' && maxOrder-p.order<5?'<span class="new">Yangi</span>':''}</a>
+    <a class="ph" href="#atir-${p.id}"><img src="${p.img}" alt="${esc(p.name)}" loading="lazy" width="720" height="900">${p.yangi?'<span class="new">Yangi</span>':''}</a>
     <div class="body"><a href="#atir-${p.id}"><h3>${esc(p.name)}</h3></a><div class="brand">${esc(p.brand)} ilhomida · ${esc({erkak:'Erkak',ayol:'Ayol',uniseks:'Uniseks'}[p.gender])}</div>
-    <div class="foot"><span class="price num">${fmt(p.from)} <small>20 ml dan</small></span>${qadd(p)}</div></div></div>`;
+    <div class="foot"><span class="price num">${fmt(p.from)} <small>${p.fromMl} ml</small></span>${qadd(p)}</div></div></div>`;
 }
 function renderGrid(){
-  let L = KL.filter(p => (st.g==='all' || p.gender===st.g) && (!st.f || p.fam.includes(st.f)));
+  let L = KL.filter(p => (st.g==='all' || p.gender===st.g) && (!st.f || p.fam.includes(st.f)) && (!st.t || (p.toifa||[]).includes(st.t)));
   if (st.q) L = L.filter(p => (p.name+' '+p.brand+' '+p.notes.join(' ')).toLowerCase().includes(st.q));
   const s = {new:(a,b)=>b.order-a.order, asc:(a,b)=>a.from-b.from, desc:(a,b)=>b.from-a.from, az:(a,b)=>a.name.localeCompare(b.name)}[st.sort];
   L.sort(s);
@@ -862,7 +874,7 @@ document.querySelectorAll('[data-q]').forEach(el => {
   el.onclick = e => { const b=e.target.closest('.chip'); if(!b) return; aq[k]=b.dataset.v; draw(); advise(); };
 });
 function advise(){
-  const res = P.map(p => {
+  const res = P.filter(p=>!p.tugagan).map(p => {
     let s = 0, why = [];
     if (aq.gender==='any') s+=1; else if (p.gender===aq.gender) { s+=3; } else if (p.gender==='uniseks') { s+=2; why.push('uniseks'); } else s-=10;
     if (p.main===aq.family) { s+=4; why.unshift(famLabel(aq.family).toLowerCase()+' asosli'); } else if (p.fam.includes(aq.family)) { s+=2; why.unshift(famLabel(aq.family).toLowerCase()+' notalar bor'); } else s-=6;
@@ -880,20 +892,8 @@ advise();
 
 
 // ---- gifts (narxlar vaqtinchalik)
-const GIFTS = [
-  {id:'namuna', name:"Namuna toʻplami", meta:"3 × 2 ml · oʻzingiz tanlaysiz", pick:3, ml:'2', fixed:(S.gifts&&S.gifts.namuna)||150000, cta:"3 ta atir tanlash",
-   sub:"3 × 2 ml, istalgan atirdan", how:["Mualliflik yoki klassikadan uchta turli atir tanlang.","Har biridan 2 ml keladi, bir necha kun sinab koʻring.","Yoqqanini katta hajmda xarid qiling."],
-   note:"Qaysi uchtasini tanlasangiz ham narx bir xil."},
-  {id:'quti', name:"Maleton qutisi", meta:"Sovgʻa qutisi · 3 × 30 ml", pick:3, ml:'30', cta:"Toʻplam yigʻish",
-   sub:"Uchta 30 ml atir, yashil Maleton qutisida", how:["Uchta atir tanlang, har biri 30 ml.","Atirlarni oltin lentali Maleton qutisiga joylaymiz.","Quti va tabrik kartochkasi bepul."],
-   note:"Narx tanlangan atirlar narxidan iborat, quti bepul."},
-  {id:'juftlik', name:"Juftlik toʻplami", meta:"2 × 50 ml · siz va u uchun", pick:2, ml:'50', cta:"Ikkita atir tanlash",
-   sub:"Ikki kishi uchun ikki atir, bitta qutida", how:["Oʻzingizga va yaqiningizga bittadan atir tanlang.","Ikkalasi 50 ml, bitta qutida keladi.","“Siz va u” yorligʻi bilan qadoqlaymiz."],
-   note:"Narx tanlangan atirlar narxidan iborat, quti bepul."},
-  {id:'sertifikat', name:"Sovgʻa sertifikati", meta:"Istalgan atirga almashtiriladi", cert:true, amounts:(S.gifts&&S.gifts.sertifikat)||[300000,500000,1000000,2000000], cta:"Summani tanlash",
-   sub:"Atirni u oʻzi tanlasin", how:["Summani tanlang va kimga ekanini yozing.","Sertifikatni konvertda yoki Telegram orqali yuboramiz.","Egasi doʻkonda yoki saytda istalgan atirga almashtiradi."]}
-];
-GIFTS.forEach(g => g.img = 'img/gifts/' + g.id + '.webp');
+const GTYPE = { namuna:{pick:3, ml:'2', fixed:(S.gifts&&S.gifts.namuna)||0}, quti:{pick:3, ml:'30'}, juftlik:{pick:2, ml:'50'}, sertifikat:{cert:true, amounts:(S.gifts&&S.gifts.sertifikat)||[]} };
+const GIFTS = (C.sovgalar||[]).filter(g => GTYPE[g.id] && !g.hidden).map(g => ({...g, ...GTYPE[g.id]}));
 const gById = Object.fromEntries(GIFTS.map(g=>[g.id,g]));
 const gPriceLabel = g => g.fixed ? fmt(g.fixed) : g.cert ? fmt(g.amounts[0]) + ' dan' : 'Quti bepul';
 const giftCard = g => `<div class="gcard">
@@ -909,7 +909,7 @@ function renderGift(){
   const g = gById[gs.id]; if (!g) return;
   const left = `<div class="media"><div class="pic"><img src="${g.img}" alt="${esc(g.name)}"></div><ol class="howto">${g.how.map(h=>`<li>${esc(h)}</li>`).join('')}</ol></div>`;
   if (g.cert) {
-    const amt = gs.amount || g.amounts[1];
+    const amt = gs.amount || g.amounts[1] || g.amounts[0];
     $('#gp').innerHTML = `<div class="gp">${left}<div class="info">
       <div><div class="eyebrow">Sovg'alar</div><h2 style="margin-top:12px">${esc(g.name)}</h2><div class="sub">${esc(g.sub)}</div></div>
       <div class="certcard"><div class="t"><img src="img/mark.png" alt=""><span style="font-size:11px;letter-spacing:.2em">SOVG'A SERTIFIKATI</span></div>
@@ -925,7 +925,7 @@ function renderGift(){
   const total = g.fixed || chosen.reduce((a,p)=>a+(p.prices[g.ml]||0),0);
   const q = gs.q.toLowerCase();
   const match = p => !q || (p.name+' '+p.brand+' '+p.notes.join(' ')).toLowerCase().includes(q);
-  const avail = p => g.fixed || p.prices[g.ml];
+  const avail = p => !p.tugagan && (g.fixed || p.prices[g.ml]);
   const item = p => { const on = gs.picks.includes(p.id); const full = gs.picks.length>=g.pick && !on;
     return `<button class="pitem" type="button" data-pick="${p.id}" aria-pressed="${on}"${full?' disabled':''}>
       <img src="${p.img}" alt=""${p.kind==='orig'?' class="c"':''}><div><b>${esc(p.name)}</b><span>${esc(p.notes.slice(0,3).join(' · '))}</span></div>
@@ -958,7 +958,7 @@ $('#gp').addEventListener('click', e => {
   if (e.target.closest('#showKlas')) { gs.showKlas = true; keepScroll(renderGift); return; }
   const am = e.target.closest('[data-amt]'); if (am) { gs.amount = +am.dataset.amt; keepScroll(renderGift); return; }
   if (e.target.closest('#gAdd')) {
-    if (g.cert) { const amt = gs.amount || g.amounts[1];
+    if (g.cert) { const amt = gs.amount || g.amounts[1] || g.amounts[0];
       addKit({kit:g.id, title:g.name, img:g.img, price:amt, qty:1, sub:fmt(amt) + (gs.to?', '+gs.to:'') + (gs.msg?' · "'+gs.msg+'"':'')});
     } else { if (gs.picks.length < g.pick) return;
       const total = g.fixed || gs.picks.reduce((a,id)=>a+(byId[id].prices[g.ml]||0),0);
@@ -1001,15 +1001,15 @@ function renderPD(){
       ${BOTTLES.length>1 ? `<div><h4>Idish</h4><div class="bottles">${BOTTLES.map(b=>{ const off = +curSize < (b.min||0);
         return `<button class="bottle-opt" type="button" data-b="${b.id}" aria-pressed="${b.id===curBottle}"${off?' disabled':''}><b>${esc(b.name)}</b><span>${off?b.min+' ml dan boshlab':esc(b.note)}</span><i class="num">${b.price?'+'+fmt(b.price):'Bepul'}</i></button>`; }).join('')}</div></div>` : ''}
       <div class="buy">
-        <div class="grow"><div class="total num">${fmt(price*curQty)}</div><div class="perml num">1 ml = ${fmt(p.prices[curSize]/(+curSize))}${curSize==='100'?' · eng foydali':''}</div></div>
+        <div class="grow"><div class="total num">${fmt(price*curQty)}</div><div class="perml num">1 ml = ${fmt(p.prices[curSize]/(+curSize))}${curSize===SIZES[SIZES.length-1]?' · eng foydali':''}</div></div>
         <div class="qty"><button type="button" data-q="-1" aria-label="Kamaytirish"><svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M20 12L4 12"/></svg></button><span class="num">${curQty}</span><button type="button" data-q="1" aria-label="Ko'paytirish"><svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M4 12L20 12"/><path d="M12.0204 4L12.0205 20.0003"/></g></svg></button></div>
-        <button class="btn dark" type="button" id="addCart">Savatga qo'shish</button>
+        <button class="btn dark" type="button" id="addCart"${p.tugagan?' disabled':''}>${p.tugagan?'Hozircha tugagan':"Savatga qo'shish"}</button>
       </div>
       <ul class="perks">
         <li>Butun O'zbekiston bo'ylab yetkazamiz, Toshkentda kuryer orqali.</li>
         <li>O'z flakoningiz bo'lsa, refil xizmati bilan to'ldirib beramiz.</li>
       </ul>
-      ${p.ing ? `<div><h4>Tarkibi</h4><div class="ingchips">${p.notes.map((n,i)=>`<div><img src="${ING(p.ing[i])}" alt="" loading="lazy">${esc(n)}</div>`).join('')}</div></div>`
+      ${p.ing && p.ing.some(Boolean) ? `<div><h4>Tarkibi</h4><div class="ingchips">${p.notes.map((n,i)=>`<div>${p.ing[i]?`<img src="${ING(p.ing[i])}" alt="" loading="lazy">`:''}${esc(n)}</div>`).join('')}</div></div>`
         : p.notes&&p.notes.length?`<div><h4>Notalar va akkordlar</h4><div class="noteschips">${p.notes.map(n=>`<span>${esc(n)}</span>`).join('')}</div></div>`:''}
       ${p.desc?`<div><h4>Tavsif</h4><p style="margin:0">${esc(p.desc)}</p></div>`:''}
       <div><h4>Tafsilotlar</h4><dl class="meta">${meta.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl></div>
@@ -1024,7 +1024,8 @@ $('#pd').addEventListener('click', e => {
 });
 function showProduct(id){
   const p = byId[id]; if(!p) { location.hash = 'klassika'; return; }
-  if (cur !== p) { curSize = p.prices['20'] ? '20' : SIZES.find(s=>p.prices[s]); curQty = 1; curBottle = 'standart'; }
+  if (cur !== p) { curSize = p.fromMl; curQty = 1; curBottle = 'standart'; }
+  if (cur !== p) hit('view', id);
   cur = p; renderPD();
   const sec = p.kind==='orig' ? ['mualliflik','Mualliflik kolleksiyasi'] : ['klassika','Klassika'];
   $('#crumbs').innerHTML = `<a href="#bosh">Bosh sahifa</a><span>/</span><a href="#${sec[0]}">${sec[1]}</a><span>/</span><span>${esc(p.name)}</span>`;
@@ -1037,7 +1038,7 @@ const VIEWS = ['bosh','atirPage','giftsPage','giftPage'];
 function showView(v){ VIEWS.forEach(x => $('#'+x).hidden = x!==v); }
 function route(){
   const h = location.hash.slice(1);
-  if ($('#cart').classList.contains('on')) closeCart();
+  if ($('#scrim').classList.contains('on')) { closeCart(); closeAcc(); }
   if (h.startsWith('atir-')) { showView('atirPage'); showProduct(h.slice(5)); return; }
   if (h === 'sovgalar') { showView('giftsPage'); document.title = "Sovg\u02bbalar · Maleton Parfum"; window.scrollTo(0,0); return; }
   if (h.startsWith('sovga-') && gById[h.slice(6)]) {
@@ -1053,18 +1054,27 @@ function route(){
 window.addEventListener('hashchange', route);
 
 // ---- cart
-document.addEventListener('click', e => { const b = e.target.closest('[data-add]'); if (!b) return; e.preventDefault(); const p = byId[b.dataset.add]; const ml = p.prices['20'] ? '20' : SIZES.find(s=>p.prices[s]); addToCart(p.id, ml, 1); toast(`${p.name}, ${ml} ml savatga qo'shildi`); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-add]'); if (!b) return; e.preventDefault(); const p = byId[b.dataset.add]; const ml = p.fromMl; addToCart(p.id, ml, 1); toast(`${p.name}, ${ml} ml savatga qo'shildi`); });
 const TG = window.Telegram && window.Telegram.WebApp;
 const TG_INIT = TG && TG.initData ? TG.initData : '';
 if (TG) { try { TG.ready(); TG.expand(); } catch(e){} }
 let cart = store.get('maleton_cart', []);
-const ship = { mode:'city', region:'' };
+const ship = { mode: DELIVERY.city ? 'city' : Object.keys(DELIVERY)[0], region:'' };
 let ordered = null;
+// Tashriflar hisobi (faqat serverda ishlaganda). Shaxsiy ma'lumot yuborilmaydi, bir kunda birinchi marta ekani shu qurilmada eslab qolinadi.
+function hit(e, id){
+  if (!D.server) return;
+  const day = new Date().toDateString(); let s = store.get('maleton_kun', {}); if (s.d !== day) s = {d:day};
+  const u = !s[e]; if (u) { s[e] = 1; store.set('maleton_kun', s); }
+  const r = document.referrer, utm = new URLSearchParams(location.search).get('utm_source') || '', from = utm + ' ' + (r.startsWith(location.origin) ? '' : r);
+  const src = TG_INIT || /telegram|t\.me/i.test(from) ? 'telegram' : /instagram/i.test(from) ? 'instagram' : /google/i.test(from) ? 'google' : from.trim() ? 'boshqa' : 'togridan';
+  fetch('api/hit', {method:'POST', keepalive:true, body:JSON.stringify({e, id, u, src, m: innerWidth < 720})}).catch(()=>{});
+}
 function saveCart(){ store.set('maleton_cart', cart); const n = cart.reduce((a,l)=>a+l.qty,0); ['#cartCount','#cartCount2'].forEach(s=>{ const b=$(s); b.textContent=n; b.dataset.n=n; }); }
-function addToCart(id, ml, qty, b){ b = b || 'standart'; const l = cart.find(x=>!x.kit && x.id===id && x.ml===ml && (x.b||'standart')===b); if (l) l.qty = Math.min(20, l.qty+qty); else cart.push({id, ml, qty, b}); saveCart(); if($('#cart').classList.contains('on')) renderCart(); }
+function addToCart(id, ml, qty, b){ hit('cart', id); ordered = null; b = b || 'standart'; const l = cart.find(x=>!x.kit && x.id===id && x.ml===ml && (x.b||'standart')===b); if (l) l.qty = Math.min(20, l.qty+qty); else cart.push({id, ml, qty, b}); saveCart(); if($('#cart').classList.contains('on')) renderCart(); }
 const lineTotal = l => l.kit ? l.price * l.qty : ((byId[l.id]?.prices[l.ml]||0) + bPrice(l.b, l.ml)) * l.qty;
 const bLabel = l => l.b && l.b!=='standart' && bById[l.b] ? ' · ' + bById[l.b].name : '';
-function addKit(line){ cart.push(line); saveCart(); if($('#cart').classList.contains('on')) renderCart(); }
+function addKit(line){ hit('cart'); ordered = null; cart.push(line); saveCart(); if($('#cart').classList.contains('on')) renderCart(); }
 const lineName = l => l.kit ? l.title : (byId[l.id]||{}).name;
 function renderCart(){ keepForm(); drawCart(); restoreForm(); }
 function drawCart(){
@@ -1073,11 +1083,11 @@ function drawCart(){
     body.innerHTML = `<div class="done"><div class="ok">Buyurtma qabul qilindi</div>
       <p style="margin:0">Raqami <b class="num">${ordered.no}</b>. ${ordered.sent ? "Buyurtmangiz sotuvchiga yetib bordi. Tez orada siz bilan bog'lanamiz." : "Bu demo sahifa: haqiqiy saytda buyurtma shu zahoti Maleton Telegram botiga tushadi."}</p>
       <pre id="orderText">${esc(ordered.text)}</pre>
-      <div class="btns"><button class="btn outline" type="button" id="copyOrder">Matnni nusxalash</button><a class="btn dark" href="https://t.me/maletonparfum" target="_blank" rel="noopener">Telegramda yozish</a></div></div>`;
+      <div class="btns"><button class="btn outline" type="button" id="copyOrder">Matnni nusxalash</button><a class="btn dark" href="https://t.me/{{aloqa.telegram}}" target="_blank" rel="noopener">Telegramda yozish</a></div></div>`;
     sum.innerHTML = `<button class="btn gold" type="button" id="newOrder">Xaridni davom ettirish</button>`;
     return;
   }
-  cart = cart.filter(l => l.kit || (byId[l.id] && byId[l.id].prices[l.ml]));
+  cart = cart.filter(l => l.kit ? gById[l.kit] : (byId[l.id] && !byId[l.id].tugagan && byId[l.id].prices[l.ml]));
   if (!cart.length) {
     const last = store.get('maleton_last', null);
     body.innerHTML = `<div class="empty">Savat bo'sh. Katalogdan atir tanlang yoki maslahatchidan foydalaning.</div>
@@ -1096,7 +1106,7 @@ function drawCart(){
     <form class="form" id="orderForm" novalidate>
       <div class="field"><label for="fName">Ismingiz</label><input id="fName" autocomplete="name" placeholder="Masalan, Dilshod"><span class="err" id="eName"></span></div>
       <div class="field"><label for="fPhone">Telefon</label><input id="fPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+998 90 123 45 67"><span class="err" id="ePhone"></span></div>
-      <div class="field"><label>Qabul qilish</label><div class="seg">${Object.entries(DELIVERY).map(([k,d])=>`<button type="button" data-ship="${k}" aria-pressed="${ship.mode===k}">${d.label}</button>`).join('')}</div></div>
+      <div class="field"><label>Qabul qilish</label><div class="seg">${Object.entries(DELIVERY).map(([k,d])=>`<button type="button" data-ship="${k}" aria-pressed="${ship.mode===k}">${esc(d.label)}</button>`).join('')}</div></div>
       ${ship.mode==='region'?`<div class="field"><label for="fRegion">Viloyat</label><select id="fRegion"><option value="">Tanlang</option>${REGIONS.map(r=>`<option${ship.region===r?' selected':''}>${r}</option>`).join('')}</select><span class="err" id="eRegion"></span></div>`:''}
       ${ship.mode!=='pickup'?`<div class="field"><label for="fAddr">Manzil yoki BTS punkti</label><input id="fAddr" autocomplete="street-address" placeholder="Ko'cha, uy yoki BTS filiali"></div>`:''}
       <div class="field"><label for="fNote">Izoh (ixtiyoriy)</label><textarea id="fNote" rows="2" placeholder="Sovg'a uchun qadoqlang, va hokazo"></textarea></div>
@@ -1106,7 +1116,7 @@ function drawCart(){
     <div class="r"><span>Yetkazish</span><span>${del?fmt(del):'Bepul'}</span></div>
     <div class="r t"><span>Jami</span><span>${fmt(sub+del)}</span></div>
     <button class="btn gold" type="submit" form="orderForm" style="margin-top:8px">Buyurtma berish</button>
-    <span class="hint">To'lov: Click, Payme yoki naqd. Yetkazish narxlari vaqtinchalik.</span>`;
+    <span class="hint">${esc((C.aloqa||{}).pay||'')}</span>`;
 }
 $('#cartBody').addEventListener('click', e => {
   const d = e.target.closest('[data-d]'); if (d) { const l=cart[+d.dataset.i]; l.qty=Math.max(1,Math.min(20,l.qty+(+d.dataset.d))); saveCart(); renderCart(); return; }
@@ -1147,18 +1157,61 @@ $('#cartBody').addEventListener('submit', async e => {
     const r = await fetch('api/order', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)});
     if (r.ok) { const j = await r.json(); if (j && j.no) { sent = true; no = j.no; textOut = j.text || text.replace(/^Buyurtma \S+/, 'Buyurtma ' + no); } }
     else if (r.status === 400) { const j = await r.json().catch(()=>null); $('#cartSum').classList.remove('sending'); toast((j && j.error) || "Buyurtmada xato bor, qayta urinib ko'ring"); return; }
-  } catch (err) { /* server yo'q: demo rejimi */ }
+      else if (D.server) { $('#cartSum').classList.remove('sending'); toast(r.status===429 ? "Juda ko'p urinish. Birozdan keyin qayta urining." : "Buyurtma yuborilmadi. Qayta urinib ko'ring yoki Telegramda yozing."); return; }
+  } catch (err) { if (D.server) { $('#cartSum').classList.remove('sending'); toast("Internet aloqasi yo'q. Buyurtma yuborilmadi."); return; } /* aks holda demo rejimi */ }
   $('#cartSum').classList.remove('sending');
   store.set('maleton_last', {items: cart.map(l=>({...l}))});
-  ordered = {no, text:textOut, sent}; cart = []; saveCart(); formMem = {}; drawCart();
+  ordered = {no, text:textOut, sent}; cart = []; saveCart(); formMem = {}; fillMe(); drawCart(); loadMe();
 });
 function openCart(){ renderCart(); $('#cart').classList.add('on'); $('#scrim').classList.add('on'); document.body.style.overflow='hidden'; }
 function closeCart(){ keepForm(); $('#cart').classList.remove('on'); $('#scrim').classList.remove('on'); document.body.style.overflow=''; }
 $('#openCart').onclick = openCart; $('#openCart2').onclick = openCart; $('#closeCart').onclick = closeCart;
-$('#scrim').onclick = closeCart;
-document.addEventListener('keydown', e => { if (e.key==='Escape' && $('#cart').classList.contains('on')) closeCart(); });
+$('#scrim').onclick = () => { closeCart(); closeAcc(); };
+document.addEventListener('keydown', e => { if (e.key==='Escape' && $('#scrim').classList.contains('on')) { closeCart(); closeAcc(); } });
 document.querySelectorAll('[data-copy]').forEach(b => b.onclick = () => copyText(b.dataset.copy, b));
 
+// ---- akkaunt: Telegram bot orqali kirish (faqat server va bot ulangan bo'lsa)
+let me = null, authT = null;
+const jpost = (u, b) => fetch(u, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(b||{})}).then(async r => { const j = await r.json().catch(()=>({})); if (!r.ok) throw new Error(j.error||'Xato yuz berdi'); return j; });
+function fillMe(){ if (!me) return; const f = {fName:me.name, fPhone:me.phone, fAddr:me.address}; for (const k in f) if (f[k] && !formMem[k]) formMem[k] = f[k]; }
+async function loadMe(){
+  if (!D.server || !D.bot) return;
+  try { const r = await fetch('api/me'); me = r.ok ? (await r.json()).user : null; } catch(e){ me = null; }
+  $('#openAcc').hidden = false; $('#accLbl').textContent = me ? me.name : 'Kirish'; fillMe();
+  if ($('#acc').classList.contains('on')) drawAcc();
+}
+function drawAcc(){
+  if (!me) { $('#accBody').innerHTML = `<div class="cbox"><div class="eyebrow">Telegram orqali kirish</div><p>Parol va SMS kod yo'q. Botda bitta tugma bilan tasdiqlaysiz, buyurtmalaringiz shu yerda ko'rinadi.</p><button class="btn dark" type="button" id="tgLogin">Telegram orqali kirish</button><p id="authMsg" aria-live="polite"></p></div>`; return; }
+  $('#accBody').innerHTML = `<form class="form" id="meForm"><div class="field"><label for="mName">Ism</label><input id="mName" maxlength="60" value="${esc(me.name)}"></div>
+    <div class="field"><label>Telefon</label><div class="num">${esc(me.phone||'')}</div></div>
+    <div class="field"><label for="mAddr">Yetkazish manzili</label><input id="mAddr" maxlength="160" value="${esc(me.address||'')}"></div><button class="btn dark" type="submit">Saqlash</button></form>
+    <h3 style="margin:26px 0 10px">Buyurtmalarim</h3>
+    ${me.orders.length ? me.orders.map(o=>`<div class="cbox" style="margin-bottom:10px"><b>${o.no} · ${esc(o.status)}</b><p>${o.items.map(i=>esc(i.title)+' ('+esc(i.detail)+') × '+i.qty).join('<br>')}</p><b class="num">${fmt(o.total)}</b>${o.again.length?`<button class="btn outline" type="button" data-again="${o.no}">Qayta buyurtma</button>`:''}</div>`).join('') : `<div class="empty">Hali buyurtma yo'q.</div>`}
+    ${me.panel ? '<a class="btn dark" href="/admin" style="margin-top:14px">Boshqaruv paneli</a> ' : ''}<button class="btn outline" type="button" id="accOut" style="margin-top:14px">Chiqish</button>`;
+}
+function openAcc(){ closeCart(); drawAcc(); $('#acc').classList.add('on'); $('#scrim').classList.add('on'); document.body.style.overflow='hidden'; }
+function closeAcc(){ clearInterval(authT); $('#acc').classList.remove('on'); $('#scrim').classList.remove('on'); document.body.style.overflow=''; }
+$('#openAcc').onclick = openAcc; $('#closeAcc').onclick = closeAcc;
+$('#accBody').addEventListener('click', async e => {
+  if (e.target.closest('#tgLogin')) {
+    const w = window.open('', '_blank');           // oyna bosish paytida ochiladi, aks holda brauzer to'sadi
+    try { const a = await jpost('api/auth/start'); if (w) w.location = a.link;
+      $('#authMsg').innerHTML = `Telegramda <b>Start</b> ni bosing va tasdiqlang. Ochilmadimi? <a href="${esc(a.link)}" target="_blank" rel="noopener">Botni ochish</a>`;
+      clearInterval(authT);
+      authT = setInterval(async () => { try { const s = await (await fetch('api/auth/status?code='+a.code)).json();
+        if (s.status==='pending') return; clearInterval(authT);
+        if (s.status==='ok') { await loadMe(); toast('Xush kelibsiz!'); } else $('#authMsg').textContent = s.status==='denied' ? 'Kirish bekor qilindi.' : 'Vaqt tugadi. Qayta urinib ko\'ring.'; } catch(_){} }, 2000);
+    } catch (err) { if (w) w.close(); $('#authMsg').textContent = err.message; }
+    return;
+  }
+  const ag = e.target.closest('[data-again]');
+  if (ag) { me.orders.find(o=>o.no===ag.dataset.again).again.forEach(i => { const p = byId[i.id]; if (p && !p.tugagan && p.prices[i.ml]) addToCart(i.id, i.ml, i.qty, i.b); }); closeAcc(); openCart(); return; }
+  if (e.target.closest('#accOut')) { await jpost('api/auth/logout').catch(()=>{}); me = null; formMem = {}; $('#accLbl').textContent = 'Kirish'; drawAcc(); }
+});
+$('#accBody').addEventListener('submit', async e => { e.preventDefault(); try { await jpost('api/me', {name:$('#mName').value, address:$('#mAddr').value}); formMem = {}; await loadMe(); toast('Saqlandi'); } catch (err) { toast(err.message); } });
+if (D.server && D.bot && TG_INIT) jpost('api/auth/telegram', {tg:TG_INIT}).then(loadMe, loadMe); else loadMe();
+
+hit('visit');
 saveCart();
 route();
 })();

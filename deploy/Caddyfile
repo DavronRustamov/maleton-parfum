@@ -1,0 +1,7 @@
+maleton.uz {
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:3000
+}
+www.maleton.uz {
+	redir https://maleton.uz{uri} permanent
+}

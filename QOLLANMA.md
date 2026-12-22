@@ -4,16 +4,13 @@
 
 | Papka / fayl | Nima |
 |---|---|
-| `sayt/template.html` | Saytning o'zi (dizayn va mantiq) |
-| `sayt/klassika.json` | Klassika atirlari: nom, brend, notalar, narxlar |
-| `sayt/originals.json` | Mualliflik atirlari |
-| `sayt/sozlamalar.json` | Yetkazish, idish va sovg'a narxlari |
-| `sayt/img/` | Barcha rasmlar va videolar |
-| `server/server.js` | Server: sayt, buyurtmalar, panel, Telegram bot |
-| `server/admin.html` | Boshqaruv paneli |
+| `server/data/` | **Jonli baza**: katalog, narxlar, matnlar, buyurtmalar, mijozlar, yuklangan rasmlar. Kunlik nusxalar `zaxira/` ichida |
 | `server/.env` | Maxfiy sozlamalar (parol, bot tokeni). Hech kimga bermang |
-| `server/data/orders.json` | Barcha buyurtmalar. Zaxira nusxasini olib turing |
-| `idishlar/`, `tarkib/`, `sovgalar/` | Codex bilan yaratilgan asl rasmlar |
+| `server/server.js`, `katalog.js`, `baza.js` | Server |
+| `server/admin.html` | Boshqaruv paneli |
+| `sayt/template.html` | Saytning dizayni va mantig'i |
+| `sayt/*.json` | Boshlang'ich ma'lumot. Faqat `server/data/` bo'sh bo'lganda o'qiladi, keyin panel ishlatiladi |
+| `sayt/img/` | Dastlabki rasmlar va videolar |
 
 ## Kompyuterda ishga tushirish
 
@@ -24,10 +21,10 @@
 
 ## Telegram botni ulash
 
-1. Telegramda @BotFather ga `/newbot` deb yozing, bot nomini bering. U token beradi.
-2. `server/.env` fayliga `BOT_TOKEN=...` deb yozing va serverni qayta ishga tushiring.
-3. Buyurtmalar keladigan odam (yoki guruh) botga `/id` deb yozadi. Bot chat raqamini aytadi.
-4. Shu raqamni `.env` ga `ADMIN_CHAT_ID=...` deb yozing va serverni qayta ishga tushiring.
+1. Telegramda @BotFather ga `/newbot` deb yozing. U token beradi.
+2. Panel → **Telegram** bo'limiga tokenni qo'yib saqlang.
+3. Buyurtmalar keladigan odam (yoki bot qo'shilgan guruh) botga `/id` deb yozadi.
+4. Bot aytgan raqamni o'sha bo'limdagi "Chat raqami" ga yozing. Bot sinov xabarini yuboradi.
 
 Shundan keyin har bir yangi buyurtma Telegramga keladi. Xabar ostidagi tugmalar bilan
 "Tasdiqlash", "Yetkazildi" yoki "Bekor qilish" mumkin. Mijoz saytni bot ichidan ochgan bo'lsa,
@@ -37,22 +34,30 @@ Bot buyruqlari: `/start` (xush kelibsiz va tugmalar), `/id` (chat raqami), `/buy
 
 ## Internetga chiqarish
 
-Kerak bo'ladi: domen (masalan, maleton.uz) va Node.js 20+ o'rnatilgan server (VPS).
+`deploy/VPSga-chiqarish.md` da.
 
-1. `sayt/` va `server/` papkalarini serverga ko'chiring.
-2. `server/.env` ni to'ldiring: `SITE_URL=https://maleton.uz`, `BOT_TOKEN`, `ADMIN_CHAT_ID`, kuchli `ADMIN_PASSWORD`.
-3. `node server.js` ni doimiy ishlaydigan qilib qo'ying (pm2 yoki systemd).
-4. Oldiga HTTPS qo'ying (Caddy yoki nginx + Let's Encrypt). HTTPS bo'lmasa, sayt Telegram ichida (Mini App) ochilmaydi.
-5. @BotFather da botga "Menu Button" qilib sayt manzilini bering.
+## Kundalik ishlar (hammasi panelda)
 
-## Kundalik ishlar
+| Ish | Bo'lim |
+|---|---|
+| Buyurtma holati, to'lov, chegirma, ichki izoh | Buyurtmalar |
+| Xarid tarixi, mijoz haqida izoh, CSV | Mijozlar |
+| Bugungi holat va kutayotgan ishlar | Bosh sahifa |
+| Savdo, mahsulot, mijoz va sayt tashriflari | Analitika |
+| Atir qo'shish, tahrirlash, tartib, yashirish, "Tugagan", narxni foizga o'zgartirish | Katalog |
+| Qo'shimcha filtrlar | Toifalar |
+| Yetkazish, idishlar, hajmlar, sertifikat summalari | Narx va yetkazish |
+| Bosh sahifa matnlari, bo'limni yashirish, telefon va manzil | Sayt mazmuni |
+| Sovg'a matni va rasmi | Sovg'alar |
+| Mijozlar videolari | Videolar |
+| Rol berish (Admin, Sotuvchi), zaxira parol, zaxira nusxa | Foydalanuvchilar |
+| Mijozlarni filtrlab bot orqali xabar yuborish | Xabar yuborish |
 
-- **Narxni o'zgartirish, atir qo'shish yoki yashirish**: panel → Mahsulotlar.
-- **Yetkazish va sovg'a narxlari**: panel → Sozlamalar.
-- **Buyurtma holati**: panel → Buyurtmalar yoki Telegramdagi tugmalar.
-- **Mijozlar bazasi**: panel → Mijozlar (buyurtmalardan avtomatik yig'iladi).
-- **Yangi reels**: videoni `sayt/img/reels/` ga qo'yib, `template.html` dagi `REELS` ro'yxatiga qo'shish kerak.
-- **Mualliflik atiri qo'shish**: idish va tarkib rasmlari kerak, shuning uchun hozircha panel orqali emas.
+**Birinchi admin:** panelga zaxira parol bilan kiring (`server/.env`, `ADMIN_PASSWORD`), Telegram bo'limida botni ulang. Keyin bo'lajak admin botda **Start** ni bosadi, siz unga Foydalanuvchilar bo'limida rol berasiz. Shundan keyin u panelga "Telegram orqali kirish" bilan kiradi: sahifadagi raqamni botda tanlaydi.
+
+Xabarlar har birining tagida "/stop" eslatmasi bilan boradi. /stop yozganlarga va botni bloklaganlarga xabar ketmaydi, buyurtma holati haqidagi xabarlar esa boraveradi.
+
+Parol faqat bot ishlamay qolganda kerak. Unutilsa, shu fayldagi `ADMIN_PASSWORD` ni o'zgartirib, serverni qayta ishga tushiring.
 
 ## Namoyish sahifasi va GitHub
 
@@ -65,6 +70,4 @@ faqat ekranda ko'rsatiladi.
 
 Repoga tushmaydigan narsalar (`.gitignore`): `server/.env`, `server/data/`, IT taklif PDF, Telegram eksporti, xom rasmlar.
 
-## Mijoz akkaunti (Telegram orqali kirish)
-
-Loyihasi `hujjatlar/telegram-orqali-kirish.md` da. Hali kodga yozilmagan.
+Namoyish sahifasi `sayt/*.json` dan yig'iladi: panelda qilingan o'zgarishlar unga o'tmaydi.

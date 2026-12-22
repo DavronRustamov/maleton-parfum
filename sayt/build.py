@@ -2,14 +2,18 @@
 #   sayt/index.html  -> claude.ai artifact uchun (fragment)
 #   ../index.html    -> GitHub Pages uchun (to'liq sahifa, rasmlar sayt/img/ dan olinadi)
 # Haqiqiy sayt server/server.js orqali ishlaydi va shu fayllarni o'zi o'qiydi.
-import json, pathlib, re
+import html, json, pathlib, re
 h = pathlib.Path(__file__).parent
 load = lambda n: json.loads((h / n).read_text(encoding='utf-8'))
 data = {"originals": [p for p in load('originals.json') if not p.get('hidden')],
         "klassika": [p for p in load('klassika.json') if not p.get('hidden')],
-        "settings": load('sozlamalar.json')}
+        "settings": load('sozlamalar.json'), "kontent": load('kontent.json')}
 js = json.dumps(data, ensure_ascii=False).replace('</', r'<\/')
-page = (h / 'template.html').read_text(encoding='utf-8').replace('/*DATA*/', js)
+def token(m):                         # {{hero.title}} -> kontent.json dagi matn, *so'z* -> <em>
+    v = data['kontent']
+    for k in m[1].split('.'): v = v[k]
+    return re.sub(r'\*(.+?)\*', r'<em>\1</em>', html.escape(v))
+page = re.sub(r'\{\{([\w.]+)\}\}', token, (h / 'template.html').read_text(encoding='utf-8')).replace('/*DATA*/', js)
 (h / 'index.html').write_text(page, encoding='utf-8')
 print('sayt/index.html tayyor')
 

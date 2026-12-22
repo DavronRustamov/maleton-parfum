@@ -16,7 +16,8 @@ Haqiqiy buyurtmalar uchun serverni ishga tushirish kerak (pastda).
 - 3 savollik atir tanlash yordamchisi
 - Savat va buyurtma (narxlar serverda qayta hisoblanadi)
 - Telegram bot: yangi buyurtma xabari, holatni tugma bilan o'zgartirish, mijozga xabar
-- Boshqaruv paneli: buyurtmalar, mijozlar, mahsulotlar, narx sozlamalari
+- Mijoz akkaunti: Telegram orqali kirish, buyurtmalar tarixi, qayta buyurtma
+- Boshqaruv paneli: buyurtmalar, mijozlar, analitika, katalog, toifalar, narxlar, sayt matnlari, sovg'alar, videolar, bot, foydalanuvchilar va rollar, filtrli xabar yuborish
 
 ## Ishga tushirish
 
@@ -34,16 +35,22 @@ va panel paroli o'zi yaratiladi.
 ## Hujjatlar
 
 - [QOLLANMA.md](QOLLANMA.md): papkalar, botni ulash, internetga chiqarish, kundalik ishlar
-- [hujjatlar/telegram-orqali-kirish.md](hujjatlar/telegram-orqali-kirish.md): mijoz akkaunti, Telegram bot orqali ro'yxatdan o'tish va kirish (loyiha, hali yozilmagan)
+- [hujjatlar/telegram-orqali-kirish.md](hujjatlar/telegram-orqali-kirish.md): mijoz akkaunti, Telegram bot orqali kirish
+- [hujjatlar/SPRINTLAR.md](hujjatlar/SPRINTLAR.md): bosqichlar va holati
+- [deploy/VPSga-chiqarish.md](deploy/VPSga-chiqarish.md): serverga joylash
 
 ## Tuzilishi
 
 | Yo'l | Nima |
 |---|---|
 | `sayt/template.html` | Saytning yagona manbasi (dizayn va mantiq) |
-| `sayt/*.json` | Katalog va narx sozlamalari |
+| `sayt/*.json` | Boshlang'ich katalog, narx va matnlar (jonlisi `server/data/` da) |
 | `sayt/build.py` | Namoyish sahifalarini yig'adi (`index.html`) |
-| `server/server.js` | Server, buyurtma API, panel, Telegram bot |
+| `server/server.js` | Server, buyurtma API, Telegram bot |
+| `server/xabar.js` | Foydalanuvchilarni filtrlash va bot orqali xabar yuborish navbati |
+| `server/statistika.js` | Saytga tashriflar hisobi (shaxsiy ma'lumotsiz, faqat kunlik sonlar) |
+| `server/katalog.js`, `server/baza.js` | Panel o'zgarishlari, fayllar va zaxira nusxa |
+| `server/test.js` | Sinovlar: `node --test server/test.js` |
 | `index.html` | GitHub Pages uchun yig'ilgan nusxa. Qo'lda tahrirlanmaydi |
 
 Mualliflik atirlarining nomi, tarkibi va barcha narxlar hozircha taxminiy.

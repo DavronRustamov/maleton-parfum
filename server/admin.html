@@ -1,228 +1,604 @@
 <!doctype html>
 <html lang="uz"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>Maleton boshqaruv paneli</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="icon" type="image/png" href="/img/favicon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Cormorant+Garamond:wght@600&display=swap">
 <style>
-:root{--ink:#0f3d30;--paper:#f4f3ec;--card:#fffffb;--line:#dde3da;--text:#1c2a25;--muted:#5f6d67;--gold:#b8955a;--ok:#2f6b47;--warn:#9a6a12;--bad:#9b3426}
+/* Qiymatlar Maleton dizayn tizimidan (tokens.json) */
+:root{--ink:#0f3d30;--ink-2:#0b2f25;--ink-glow:#1d5a48;--paper:#f4f3ec;--card:#fffffb;--card-bg:#efeee8;--stage:#e3eae3;--stage-2:#cfdccf;--gold:#b8955a;--gold-text:#7a5c2b;--gold-light:#dcc493;--on-dark:#d7e5dd;--on-dark-2:#a6c1b5;--text:#1c2a25;--muted:#5f6d67;--line:#dde3da;--line-dark:#24584a;--danger:#9b3426;--ok:#2f6b47;--ok-bg:#dcefe3;--warn:#9a6a12;--warn-bg:#fdf1d6;--neutral-bg:#e6ebe7;--danger-bg:#f6dfda;--scrim:rgba(10,25,20,.5);--r:10px;--pill:999px;--prev:#a3b3aa;--sans:"Geist",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--logo:"Cormorant Garamond","Times New Roman",Georgia,serif}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--text);font:14.5px/1.5 "Geist",system-ui,sans-serif}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--text);font:14px/1.55 var(--sans)}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-header{background:var(--ink);color:#fff;padding:14px max(16px,calc((100% - 1180px)/2));display:flex;align-items:center;gap:20px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
-header b{font-size:17px;font-weight:600}
-nav{display:flex;gap:4px;flex-wrap:wrap}
-nav button{background:none;border:0;color:#cfe0d8;padding:8px 14px;border-radius:999px}
-nav button[aria-pressed="true"]{background:#fff;color:var(--ink);font-weight:600}
-.sp{flex:1}
-main{max-width:1180px;margin:0 auto;padding:24px 16px 80px}
-h1{font-size:28px;font-weight:500;letter-spacing:-.03em;margin:0 0 6px}
-.sub{color:var(--muted);margin:0 0 20px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
-.stat b{display:block;font-size:24px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.stat span{color:var(--muted);font-size:13px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:12px}
-.row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start}
-.pill{display:inline-block;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:600}
-.pill.yangi{background:#fdf1d6;color:var(--warn)}.pill.tasdiqlandi{background:#dcefe3;color:var(--ok)}.pill.yetkazildi{background:#e6ebe7;color:var(--muted)}.pill.bekor{background:#f6dfda;color:var(--bad)}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.ic{flex:none;display:block}
 .muted{color:var(--muted);font-size:13px}
-ul.items{margin:10px 0;padding-left:18px}
-.btn{border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:999px;padding:8px 16px;font-weight:500}
-.btn.ghost{background:transparent;color:var(--ink)}
-.btn.danger{background:transparent;border-color:var(--bad);color:var(--bad)}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-.filters button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px}
-.filters button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
-input,select,textarea{border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 11px;width:100%}
-input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
-label{display:flex;flex-direction:column;gap:4px;font-size:13px;font-weight:500}
-.tbl{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden}
-.tbl th,.tbl td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
-.tbl th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
-.tbl tr:last-child td{border-bottom:0}
-.tbl td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
-.tbl img{width:40px;height:48px;object-fit:cover;border-radius:5px;background:#e3eae3;display:block}
+.n,.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* qobiq */
+#app{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.side{background:var(--ink);color:var(--on-dark);position:sticky;top:0;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:22px 14px 14px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line-dark) transparent}
+.side :focus-visible,.top :focus-visible,.bnav :focus-visible{outline-color:var(--gold)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;line-height:1;color:#fff}
+.logo img{height:30px;width:auto;display:block}
+.logo span{display:flex;flex-direction:column}
+.logo b{font:600 24px/1 var(--logo);letter-spacing:.02em}
+.logo small{font:600 13px/1 var(--logo);letter-spacing:.32em;color:var(--on-dark);margin-top:1px}
+.side>.logo{padding:0 10px 20px}
+.side nav{flex:1}
+.grp{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--on-dark-2);padding:13px 12px 5px}
+.side nav a,.side .out{display:flex;align-items:center;gap:12px;width:100%;padding:7px 12px;border:0;border-radius:8px;background:none;color:var(--on-dark);text-decoration:none;font-size:14px;text-align:left;transition:background .15s}
+.side nav a:hover,.side .out:hover{background:var(--ink-2)}
+.side nav a[aria-current]{background:var(--paper);color:var(--ink);font-weight:600}
+.cnt{margin-left:auto;background:var(--gold);color:var(--ink);border-radius:var(--pill);min-width:22px;padding:1px 7px;font-size:12px;font-weight:700;text-align:center}
+.who{border-top:1px solid var(--line-dark);margin-top:14px;padding-top:10px}
+.credit{font-size:11px;color:var(--on-dark-2);padding:8px 12px 0}
+.top,.bnav{display:none}
+main{min-width:0;padding:32px max(20px,min(3vw,44px)) 90px;max-width:1280px}
+
+/* sarlavha */
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px 20px;flex-wrap:wrap;margin-bottom:22px}
+h1{font-size:34px;line-height:1.08;font-weight:500;letter-spacing:-.035em;margin:0}
+.sub{color:var(--muted);margin:8px 0 22px;max-width:62ch}
+.head .sub{margin-bottom:0}
+h2{font-size:17px;line-height:1.2;font-weight:500;letter-spacing:-.01em;margin:0}
+.back{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:0;color:var(--muted);margin-bottom:12px}
+.back:hover{color:var(--text)}
+
+/* tugmalar, chiplar */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:var(--pill);padding:10px 18px;font-size:11.5px;line-height:1.5;font-weight:600;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;text-decoration:none;transition:background .2s,color .2s,border-color .2s}
+.btn:hover{background:var(--ink-2)}
+.btn.outline{background:transparent;color:var(--text);border-color:var(--text)}
+.btn.outline:hover{background:var(--text);color:var(--paper)}
+.btn.danger{background:transparent;border-color:var(--danger);color:var(--danger)}
+.btn.danger:hover{background:var(--danger-bg)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.del-on,.ib.del-on{background:var(--danger);color:#fff}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:var(--pill);padding:7px 14px;font-size:13px;white-space:nowrap;transition:border-color .15s,background .15s}
+.chip:hover{border-color:var(--gold)}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.subtabs{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-bottom:20px;overflow-x:auto;scrollbar-width:none}
+.subtabs button{border:0;background:none;padding:10px 0 11px;color:var(--muted);border-bottom:2px solid transparent;white-space:nowrap;display:flex;gap:8px;align-items:center}
+.subtabs button[aria-pressed="true"]{color:var(--text);font-weight:600;border-color:var(--gold)}
+.subtabs :focus-visible{outline-offset:-2px}
+.pill{display:inline-block;border-radius:var(--pill);padding:3px 10px;font-size:12px;font-weight:600;white-space:nowrap}
+.pill.yangi{background:var(--warn-bg);color:#865b0d}.pill.tasdiqlandi{background:var(--ok-bg);color:var(--ok)}.pill.yetkazildi{background:var(--neutral-bg);color:#55625c}.pill.bekor{background:var(--danger-bg);color:var(--danger)}
+.tools{display:flex;gap:10px 12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.search{flex:1 1 260px;position:relative;min-width:0}
+.search .ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.search input{border-radius:var(--pill);padding:10px 16px 10px 40px}
+
+/* kartalar */
+.card,fieldset{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin:0 0 14px;min-width:0}
+.ch{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.ch a,.link{color:var(--gold-text);font-size:13px;text-decoration:none;white-space:nowrap;background:none;border:0;padding:0}
+.ch a:hover,.link:hover{text-decoration:underline}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;min-width:0}
+.stat .l{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--muted);font-size:13px}
+.stat .l .ic{color:var(--gold-text)}
+.stat b{display:block;font-size:24px;line-height:1.3;font-weight:600;letter-spacing:-.02em;margin-top:6px}
+.stat b small{font-size:13px;font-weight:400;letter-spacing:0;color:var(--muted)}
+.dl{font-size:12.5px;color:var(--muted);margin-top:2px}
+.dl .ic{display:inline-block;vertical-align:-3px;margin-right:4px}
+.dl.pos span{color:var(--ok);font-weight:600}.dl.neg span{color:var(--danger);font-weight:600}.dl.pos .ic{color:var(--ok)}.dl.neg .ic{color:var(--danger)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px}
+.g2.w{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)}
+.g2>.card{margin:0}
+.empty{color:var(--muted);padding:20px;border:1px dashed var(--line);border-radius:var(--r);text-align:center}
+.todo{list-style:none;margin:0;padding:0}
+.todo a{display:flex;align-items:center;gap:12px;padding:11px 0;border-top:1px solid var(--line);text-decoration:none}
+.todo li:first-child a{border-top:0;padding-top:0}
+.todo .ic:first-child{color:var(--gold-text)}
+.todo .ic:last-child{color:var(--muted);margin-left:auto}
+.todo a:hover b{text-decoration:underline}
+.todo b{font-weight:500;display:block}
+
+/* grafiklar */
+.chart{position:relative;height:230px}
+.chart svg{display:block;width:100%;height:100%;overflow:visible}
+.chart text{fill:var(--muted);font:12px var(--sans);font-variant-numeric:tabular-nums}
+.leg{display:flex;gap:16px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+.leg i{display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:6px;background:var(--ink)}
+.leg i.p{background:var(--prev)}
+.hb{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+.hb .t{display:flex;justify-content:space-between;gap:12px;margin-bottom:4px}
+.hb .t span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb .t .n{font-weight:500}
+.trk{height:8px;background:var(--card-bg);border-radius:0 4px 4px 0}
+.trk div{height:100%;background:var(--ink);border-radius:0 4px 4px 0}
+.cols{display:flex;height:150px}
+.cols>div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;min-width:0}
+.cols i{display:block;width:calc(100% - 2px);max-width:24px;background:var(--ink);border-radius:4px 4px 0 0}
+.cols>div:hover i{background:var(--ink-glow)}
+.cols span{font-size:12px;color:var(--muted);height:22px;padding-top:4px;white-space:nowrap;border-top:1px solid var(--line);width:100%;text-align:center}
+.fun{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.fun>div{border-left:1px solid var(--line);padding-left:14px}
+.fun>div:first-child{border:0;padding:0}
+.fun b{display:block;font-size:24px;font-weight:600;letter-spacing:-.02em}
+.fun .trk{margin:8px 0 6px}
+#tip{position:fixed;z-index:30;pointer-events:none;background:var(--ink-2);color:var(--paper);border-radius:8px;padding:8px 12px;font-size:12.5px;max-width:260px;white-space:pre-line;font-variant-numeric:tabular-nums}
+details>summary{cursor:pointer;color:var(--muted);font-size:13px}
+.card>details{margin-top:12px}
+details .scroll{max-height:300px;overflow:auto;margin-top:8px}
+
+/* jadval */
 .scroll{overflow-x:auto}
-.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:var(--r)}
+.tbl th,.tbl td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600;white-space:nowrap}
+.tbl tr:last-child td{border-bottom:0}
+.tbl .r{text-align:right}
+.tbl img{width:40px;height:48px;object-fit:cover;border-radius:5px;background:var(--stage);display:block}
+.tbl.plain{border:0;background:none}.tbl.plain th:first-child,.tbl.plain td:first-child{padding-left:0}.tbl.plain th:last-child,.tbl.plain td:last-child{padding-right:0}
+
+/* buyurtma */
+.ord{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) auto;gap:14px 28px;align-items:start}
+.ord ul{margin:0;padding:0;list-style:none;display:grid;gap:4px}
+.ord .sum{text-align:right}.ord .sum b{font-size:19px;font-weight:600}
+.oh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.of{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;border-top:1px solid var(--line);margin-top:14px;padding-top:14px}
+
+/* formalar */
+input,select,textarea{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:10px 12px;width:100%;min-height:43px;font-size:14px;font-weight:400}
+fieldset input,fieldset select,fieldset textarea,.card input,.card select,.card textarea{background:#fff}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ink);outline-offset:0;border-color:var(--gold)}
+label{display:flex;flex-direction:column;gap:5px;font-size:12.5px;font-weight:600}
+fieldset{padding-top:16px}
+legend{float:left;width:100%;padding:0;margin-bottom:14px;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-text)}
+legend+*{clear:both}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .form .wide{grid-column:1/-1}
-.prices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.login{max-width:360px;margin:12vh auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:14px}
-.err{color:var(--bad);font-size:13px;min-height:18px}
-.note{background:#fdf1d6;border-radius:8px;padding:10px 14px;color:var(--warn);font-size:13.5px;margin-bottom:16px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none}
-.toast.on{opacity:1}
-[hidden]{display:none!important}
-@media (max-width:720px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.form{grid-template-columns:1fr}.prices{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style></head><body>
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.rows{display:flex;flex-direction:column;gap:10px}
+.rw{display:flex;gap:8px;align-items:flex-end}.rw>label{flex:1;min-width:0}.rw.card>label{flex:1 1 180px}
+.ib{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:var(--card);border-radius:8px;width:38px;height:38px;padding:0;flex:none;vertical-align:middle}
+.ib:hover{border-color:var(--gold)}
+.ib.del{color:var(--danger)}
+.chk{flex-direction:row;align-items:center;gap:8px;font-size:14px;font-weight:400}
+.chk input,.rw>.chk input{min-height:0;width:18px;height:18px;accent-color:var(--ink);flex:none}
+.rw>.chk{align-self:center}
+.checks{display:flex;flex-wrap:wrap;gap:10px 22px}
+.up{display:flex;gap:14px;align-items:center}
+.up img:not([src]){visibility:visible;border:1px dashed var(--stage-2)}
+.up img,.up video{width:84px;height:100px;object-fit:cover;border-radius:6px;background:var(--stage);flex:none}
+.save{position:sticky;bottom:0;z-index:2;background:linear-gradient(transparent,var(--paper) 30%);padding:20px 0 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+form form .save,.card .save{position:static;background:none;padding:12px 0 0}
+.err{color:var(--danger);font-size:13px}
+.note{background:var(--warn-bg);border-radius:var(--r);padding:11px 16px;color:#865b0d;font-size:13.5px;margin-bottom:16px;display:flex;gap:10px;align-items:center}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:var(--pill);font-size:13.5px;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;z-index:40}
+.toast.on{opacity:1;transform:translate(-50%,0)}
 
-<form class="login" id="login" hidden>
-  <h1>Maleton paneli</h1>
-  <label>Parol<input id="pw" type="password" autocomplete="current-password" required></label>
-  <div class="err" id="loginErr"></div>
-  <button class="btn" type="submit">Kirish</button>
+/* kirish */
+#login{min-height:100vh;display:grid;place-content:center;justify-items:center;gap:26px;padding:20px;background:radial-gradient(ellipse 80% 70% at 50% 30%,var(--ink-glow),var(--ink) 60%,var(--ink-2))}
+#login .box{width:min(360px,calc(100vw - 32px));background:var(--card);border-radius:12px;padding:28px;display:flex;flex-direction:column;gap:16px}
+#login h1{font-size:28px}
+.pwf{display:flex;flex-direction:column;gap:14px;margin-top:14px}
+.code{display:block;font-size:44px;line-height:1.2;font-weight:600;letter-spacing:-.02em;color:var(--text);margin:4px 0}
+.cast{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:14px;align-items:start}
+.pv{position:sticky;top:20px}
+.bub{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;max-width:340px}
+.bub img{display:block;width:100%;max-height:300px;object-fit:cover}
+.bub p{margin:0;padding:10px 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+.bub+div{max-width:340px;margin-top:6px;border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;background:var(--card-bg);font-weight:500}
+.cntbox{background:var(--card-bg);border-radius:8px;padding:12px 14px;margin-top:14px}
+.cntbox b{font-size:19px;font-weight:600}
+
+@media (max-width:1080px){.cast{grid-template-columns:minmax(0,1fr)}.pv{position:static}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.g2,.g2.w{grid-template-columns:minmax(0,1fr)}.ord{grid-template-columns:minmax(0,1fr) auto}.ord .its{grid-column:1/-1;grid-row:2}}
+@media (max-width:900px){
+ #app{display:block}
+ .top{display:flex;align-items:center;justify-content:space-between;background:var(--ink);padding:10px 16px;position:sticky;top:0;z-index:5}
+ .top button{border:0;background:none;color:var(--on-dark);width:44px;height:44px;display:grid;place-items:center;margin-right:-10px}
+ .side{position:fixed;inset:0 auto 0 0;width:min(290px,86vw);z-index:20;transform:translateX(-100%);visibility:hidden;transition:transform .25s,visibility .25s}
+ .menu .side{transform:none;visibility:visible}
+ .menu::before{content:"";position:fixed;inset:0;background:var(--scrim);z-index:19}
+ .bnav{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;position:fixed;inset:auto 0 0;background:var(--ink);z-index:6;padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
+ .bnav a,.bnav button{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;border:0;background:none;color:var(--on-dark-2);text-decoration:none;font-size:11.5px}
+ .bnav [aria-current]{color:var(--gold-light)}
+ .bnav .cnt{position:absolute;top:2px;left:calc(50% + 4px);min-width:18px;padding:0 5px;font-size:11px}
+ main{padding:22px 16px 110px}
+ .save{bottom:62px}.toast{bottom:86px}
+ h1{font-size:29px}
+}
+@media (max-width:720px){
+ .form,.fun{grid-template-columns:minmax(0,1fr)}.fun>div{border:0;padding:0}
+ .rw{flex-wrap:wrap}.rw>label{flex:1 1 40%}
+ .stat{padding:12px 13px}.stat b{font-size:20px}.stats{gap:8px}.card,fieldset{padding:16px}
+ .head .chips,.tools .chips{flex-wrap:nowrap;overflow-x:auto;max-width:calc(100vw - 32px);scrollbar-width:none}
+ .ord{grid-template-columns:minmax(0,1fr)}.ord .its{grid-row:auto}.ord .sum{text-align:left}
+}
+@media (max-width:1080px){.first{order:-1}}
+@media (max-width:720px){.rec .muted.it{display:none}.rec th,.rec td{padding-inline:6px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body data-bot="">
+<!-- Ikonkalar: Solar Linear, 480 Design, CC BY 4.0 -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-add" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M4 12L20 12"/><path d="M12.0204 4L12.0205 20.0003"/></g></symbol><symbol id="i-alt-arrow-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 9L12 15L5 9"/></symbol><symbol id="i-alt-arrow-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5L15 12L9 19"/></symbol><symbol id="i-alt-arrow-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 15L12 9L5 15"/></symbol><symbol id="i-arrow-left" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 12H4M10 18L4 12L10 6"/></symbol><symbol id="i-arrow-right-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 6L18 18M9 18L18 18L18 9"/></symbol><symbol id="i-arrow-right-up" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M18 15V6H9"/></symbol><symbol id="i-bag-4" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path stroke-linejoin="round" d="M9 9.5H9.0001"/><path stroke-linejoin="round" d="M15 9.5H15.0001"/><path d="M11.1481 21.5H12.851C16.7834 21.5 18.7496 21.5 19.9152 20.3616C20.1262 20.1555 20.3138 19.9267 20.4745 19.6793C21.3622 18.3131 20.9766 16.3851 20.2054 12.5291C19.6682 9.84329 19.3996 8.50036 18.5122 7.63543C18.3482 7.47557 18.1707 7.3301 17.9818 7.20061C16.9596 6.5 15.5901 6.5 12.851 6.5H11.1481C8.40907 6.5 7.03956 6.5 6.01737 7.20061C5.82845 7.3301 5.651 7.47557 5.48697 7.63543C4.5995 8.50036 4.33092 9.84329 3.79375 12.5291C3.02255 16.3851 2.63695 18.3131 3.52461 19.6793C3.68534 19.9267 3.87293 20.1555 4.08398 20.3616C5.24955 21.5 7.21574 21.5 11.1481 21.5Z"/><path d="M9 6.51973V5.5C9 3.84315 10.3431 2.5 12 2.5C13.6569 2.5 15 3.84315 15 5.5V6.51973"/></g></symbol><symbol id="i-bell" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M18.7491 9.70957V9.00496C18.7491 5.13623 15.7274 2 12 2C8.27256 2 5.25087 5.13623 5.25087 9.00496V9.70957C5.25087 10.5552 5.00972 11.3818 4.5578 12.0854L3.45036 13.8095C2.43882 15.3843 3.21105 17.5249 4.97036 18.0229C9.57274 19.3257 14.4273 19.3257 19.0296 18.0229C20.789 17.5249 21.5612 15.3843 20.5496 13.8095L19.4422 12.0854C18.9903 11.3818 18.7491 10.5552 18.7491 9.70957Z"/><path d="M7.5 19C8.15503 20.7478 9.92246 22 12 22C14.0775 22 15.845 20.7478 16.5 19"/></g></symbol><symbol id="i-box" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M17.5777 4.43152L15.5777 3.38197C13.8221 2.46066 12.9443 2 12 2C11.0557 2 10.1779 2.46066 8.42229 3.38197L6.42229 4.43152C4.27063 5.56066 3.19479 6.12523 2.5974 7.13974C2 8.15425 2 9.41667 2 11.9415V12.0585C2 14.5833 2 15.8458 2.5974 16.8603C3.19479 17.8748 4.27063 18.4393 6.42229 19.5685L8.42229 20.618C10.1779 21.5393 11.0557 22 12 22C12.9443 22 13.8221 21.5393 15.5777 20.618L17.5777 19.5685C19.7294 18.4393 20.8052 17.8748 21.4026 16.8603C22 15.8458 22 14.5833 22 12.0585V11.9415C22 9.41667 22 8.15425 21.4026 7.13974C20.8052 6.12523 19.7294 5.56066 17.5777 4.43152Z"/><path d="M12 12L3 7.5M12 12V21.5M12 12L16.5 9.75L17 9.5M21 7.5L17 9.5M17 9.5V13M17 9.5L7.5 4.5"/></g></symbol><symbol id="i-card" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M10 20H14C17.7712 20 19.6569 20 20.8284 18.8284C22 17.6569 22 15.7712 22 12C22 8.22876 22 6.34315 20.8284 5.17157C19.6569 4 17.7712 4 14 4H10C6.22876 4 4.34315 4 3.17157 5.17157C2 6.34315 2 8.22876 2 12C2 15.7712 2 17.6569 3.17157 18.8284C4.34315 20 6.22876 20 10 20Z"/><path d="M10 16H6"/><path d="M14 16H12.5"/><path d="M2 10L22 10"/></g></symbol><symbol id="i-cart-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M7.5 18C8.32843 18 9 18.6716 9 19.5C9 20.3284 8.32843 21 7.5 21C6.67157 21 6 20.3284 6 19.5C6 18.6716 6.67157 18 7.5 18Z"/><path d="M16.5 18.0001C17.3284 18.0001 18 18.6716 18 19.5001C18 20.3285 17.3284 21.0001 16.5 21.0001C15.6716 21.0001 15 20.3285 15 19.5001C15 18.6716 15.6716 18.0001 16.5 18.0001Z"/><path d="M2 3L2.26121 3.09184C3.5628 3.54945 4.2136 3.77826 4.58584 4.32298C4.95808 4.86771 4.95808 5.59126 4.95808 7.03836V9.76C4.95808 12.7016 5.02132 13.6723 5.88772 14.5862C6.75412 15.5 8.14857 15.5 10.9375 15.5H16.2404C17.8014 15.5 18.5819 15.5 19.1336 15.0504C19.6853 14.6008 19.8429 13.8364 20.158 12.3075L20.6578 9.88275C21.0049 8.14369 21.1784 7.27417 20.7345 6.69708C20.2906 6.12 18.7738 6.12 17.0888 6.12H4.95808"/><path d="M13 13V11M13 11V9M13 11H15M13 11H11"/></g></symbol><symbol id="i-chart-2" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path stroke-linejoin="round" d="M3 22H21"/><path d="M5 19C4.05719 19 3.58579 19 3.29289 18.7071C3 18.4142 3 17.9428 3 17V11C3 10.0572 3 9.58579 3.29289 9.29289C3.58579 9 4.05719 9 5 9C5.94281 9 6.41421 9 6.70711 9.29289C7 9.58579 7 10.0572 7 11V17C7 17.9428 7 18.4142 6.70711 18.7071C6.41421 19 5.94281 19 5 19Z"/><path d="M12 19C11.0572 19 10.5858 19 10.2929 18.7071C10 18.4142 10 17.9428 10 17V7C10 6.05719 10 5.58579 10.2929 5.29289C10.5858 5 11.0572 5 12 5C12.9428 5 13.4142 5 13.7071 5.29289C14 5.58579 14 6.05719 14 7V17C14 17.9428 14 18.4142 13.7071 18.7071C13.4142 19 12.9428 19 12 19Z"/><path d="M19 19C18.0572 19 17.5858 19 17.2929 18.7071C17 18.4142 17 17.9428 17 17V4C17 3.05719 17 2.58579 17.2929 2.29289C17.5858 2 18.0572 2 19 2C19.9428 2 20.4142 2 20.7071 2.29289C21 2.58579 21 3.05719 21 4V17C21 17.9428 21 18.4142 20.7071 18.7071C20.4142 19 19.9428 19 19 19Z"/></g></symbol><symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 13L9 17L19 7"/></symbol><symbol id="i-check-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path stroke-linejoin="round" d="M8.5 12.5L10.5 14.5L15.5 9.5"/></g></symbol><symbol id="i-clock-circle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path stroke-linejoin="round" d="M12 8V12L14.5 14.5"/></g></symbol><symbol id="i-danger-triangle" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M11.6363 21H12.3637C17.7864 21 20.4978 21 21.5937 19.428C22.6897 17.856 21.4771 15.7061 19.0519 11.4063L18.6883 10.7615C15.7699 5.58716 14.3107 3 12 3C9.68925 3 8.23007 5.58716 5.31171 10.7615L4.94805 11.4063C2.52291 15.7061 1.31034 17.856 2.40626 19.428C3.50217 21 6.21356 21 11.6363 21Z"/><path d="M12 8V13"/><path stroke-linejoin="round" d="M12 16H12.0001"/></g></symbol><symbol id="i-delivery" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M14.9484 13.3188L16.8683 12.8199C18.6784 12.3495 19.5834 12.1143 19.995 11.4227C20.4067 10.7312 20.1642 9.85343 19.6792 8.09786L19.1647 6.2358C18.6797 4.48023 18.4372 3.60244 17.7242 3.20319C17.0113 2.80394 16.1062 3.03915 14.2962 3.50955L12.3763 4.00849C10.5662 4.47889 9.66119 4.71409 9.24954 5.40562C8.8379 6.09714 9.0804 6.97492 9.56541 8.73049L10.0798 10.5926C10.5648 12.3481 10.8073 13.2259 11.5203 13.6252C12.2333 14.0244 13.1384 13.7892 14.9484 13.3188Z"/><path d="M8.23 15.0602L6.08 7.27014C5.89453 6.61732 5.38563 6.12036 4.7 5.92L3 5.4502"/><circle cx="8.05" cy="18.1" r="2.9"/><path d="M10.9199 17.36L19.9999 15"/></g></symbol><symbol id="i-document-text" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M11 22H13C16.7712 22 18.6569 22 19.8284 20.8284C21 19.6569 21 17.7712 21 14V10C21 6.22876 21 4.34315 19.8284 3.17157C18.6569 2 16.7712 2 13 2H11C7.22876 2 5.34315 2 4.17157 3.17157C3 4.34315 3 6.22876 3 10V14C3 17.7712 3 19.6569 4.17157 20.8284C5.34315 22 7.22876 22 11 22Z"/><path d="M8 12H16"/><path d="M8 8H16"/><path d="M8 16H13"/></g></symbol><symbol id="i-download-minimalistic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M3 15C3 17.8284 3 19.2426 3.87868 20.1213C4.75736 21 6.17157 21 9 21H15C17.8284 21 19.2426 21 20.1213 20.1213C21 19.2426 21 17.8284 21 15"/><path d="M12 3V16M8 11.625L12 16L16 11.625"/></g></symbol><symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M12 4C7.81811 4 4.97196 6.49956 3.27489 8.70433C2.42496 9.80853 2 10.3606 2 12C2 13.6394 2.42496 14.1915 3.27489 15.2957C4.97196 17.5004 7.81811 20 12 20C16.1819 20 19.028 17.5004 20.7251 15.2957C21.575 14.1915 22 13.6394 22 12C22 10.3606 21.575 9.80853 20.7251 8.70433C19.028 6.49956 16.1819 4 12 4Z"/><path d="M15 12C15 13.6569 13.6569 15 12 15C10.3431 15 9 13.6569 9 12C9 10.3431 10.3431 9 12 9C13.6569 9 15 10.3431 15 12Z"/></g></symbol><symbol id="i-gift" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M22 12H2"/><path d="M12 2V22"/><path d="M13 12C13 14.2091 14.7909 16 17 16"/><path d="M11 12C11 14.2091 9.20914 16 7 16"/><path d="M12 12.0001H13.9649C15.4548 12.0001 16.7535 10.9861 17.1148 9.5407C17.5158 7.93697 16.0631 6.48431 14.4594 6.88524C13.014 7.24659 12 8.54529 12 10.0352V12.0001Z"/><path d="M12.0001 12.0001H10.0352C8.54529 12.0001 7.24659 10.9861 6.88524 9.5407C6.48431 7.93697 7.93698 6.48431 9.5407 6.88524C10.9861 7.24659 12.0001 8.54529 12.0001 10.0352V12.0001Z"/><path d="M12 22C7.28595 22 4.92893 22 3.46447 20.5355C2 19.0711 2 16.714 2 12C2 7.28595 2 4.92893 3.46447 3.46447C4.92893 2 7.28595 2 12 2C16.714 2 19.0711 2 20.5355 3.46447C22 4.92893 22 7.28595 22 12C22 16.714 22 19.0711 20.5355 20.5355C19.0711 22 16.714 22 12 22Z"/></g></symbol><symbol id="i-hamburger-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M20 7L4 7"/><path d="M20 12L4 12"/><path d="M20 17L4 17"/></g></symbol><symbol id="i-home-2" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M7.88403 3.86687L5.88403 5.10813C3.98695 6.28551 3.0384 6.87421 2.5192 7.82274C2 8.77128 2 9.91549 2 12.2039V13.725C2 17.6258 2 19.5763 3.17157 20.7881C4.34315 22 6.22876 22 10 22H14C17.7712 22 19.6569 22 20.8284 20.7881C22 19.5763 22 17.6258 22 13.725V12.2039C22 9.91549 22 8.77128 21.4808 7.82274C20.9616 6.87421 20.0131 6.28551 18.116 5.10812L16.116 3.86687C14.1106 2.62229 13.1079 2 12 2C10.8921 2 9.88939 2.62229 7.88403 3.86687Z"/><path d="M12 15L12 18"/></g></symbol><symbol id="i-letter" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M10 20H14C17.7712 20 19.6569 20 20.8284 18.8284C22 17.6569 22 15.7712 22 12C22 8.22876 22 6.34315 20.8284 5.17157C19.6569 4 17.7712 4 14 4H10C6.22876 4 4.34315 4 3.17157 5.17157C2 6.34315 2 8.22876 2 12C2 15.7712 2 17.6569 3.17157 18.8284C4.34315 20 6.22876 20 10 20Z"/><path d="M6 8L8.1589 9.79908C9.99553 11.3296 10.9139 12.0949 12 12.0949C13.0861 12.0949 14.0045 11.3296 15.8411 9.79908L18 8"/></g></symbol><symbol id="i-logout-2" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M9.00195 7C9.01406 4.82497 9.11051 3.64706 9.87889 2.87868C10.7576 2 12.1718 2 15.0002 2L16.0002 2C18.8286 2 20.2429 2 21.1215 2.87868C22.0002 3.75736 22.0002 5.17157 22.0002 8L22.0002 16C22.0002 18.8284 22.0002 20.2426 21.1215 21.1213C20.2429 22 18.8286 22 16.0002 22H15.0002C12.1718 22 10.7576 22 9.87889 21.1213C9.11051 20.3529 9.01406 19.175 9.00195 17"/><path stroke-linejoin="round" d="M15 12L2 12M5.5 15L2 12L5.5 9"/></g></symbol><symbol id="i-magnifier" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="11.5" cy="11.5" r="9.5"/><path d="M18.2168 18.2178L21.9994 22.0004"/></g></symbol><symbol id="i-perfume" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path stroke-linejoin="round" d="M7 5.42168V5C7 3.58579 7 2.87868 7.43934 2.43934C7.87868 2 8.58579 2 10 2C11.4142 2 12.1213 2 12.5607 2.43934C13 2.87868 13 3.58579 13 5V5.42168V7H7V5.5"/><path stroke-linejoin="round" d="M13 7H7"/><path d="M10 7C5.58172 7 2 10.3556 2 14.495C2 16.4098 2.76642 18.1569 4.02754 19.4817C4.47765 19.9546 4.7027 20.191 5.64624 20.5955C6.58979 21 7.24039 21 8.5416 21H11.4584C12.7596 21 13.4102 21 14.3538 20.5955C15.2973 20.191 15.5224 19.9546 15.9725 19.4817C17.2336 18.1569 18 16.4098 18 14.495C18 10.3556 14.4183 7 10 7Z"/><path d="M2.5 13C3.93501 13.5805 5.64292 14.7308 7.86069 14.9805C10.856 15.3178 12.4244 12.8237 15.3979 13.3176C16.446 13.4917 17.4232 13.7921 18 14.112"/><path d="M17.2594 5.87969L16.5557 5.52786C15.8615 5.18073 15.0959 5 14.3197 5H13.5"/><path d="M20.5 5.24977C21.6958 5.94012 22.2174 7.27523 21.6651 8.23182C21.1128 9.1884 19.6958 9.40422 18.5 8.71387C17.3043 8.02351 16.7827 6.6884 17.335 5.73182C17.8872 4.77523 19.3043 4.55941 20.5 5.24977Z"/><path d="M7.00865 4.00037C7.55695 3.99984 8 3.95063 8 4.50002C8 5.05231 7.55228 5.00023 7 5.00023"/></g></symbol><symbol id="i-plane" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M18.6357 15.6701L20.3521 10.5208C21.8516 6.02242 22.6013 3.77322 21.414 2.58595C20.2268 1.39869 17.9776 2.14842 13.4792 3.64788L8.32987 5.36432C4.69923 6.57453 2.88392 7.17964 2.36806 8.06698C1.87731 8.91112 1.87731 9.95369 2.36806 10.7978C2.88392 11.6852 4.69923 12.2903 8.32986 13.5005C8.91282 13.6948 9.2043 13.792 9.44793 13.9551C9.68404 14.1131 9.88687 14.316 10.0449 14.5521C10.208 14.7957 10.3052 15.0872 10.4995 15.6701C11.7097 19.3008 12.3148 21.1161 13.2022 21.6319C14.0463 22.1227 15.0889 22.1227 15.933 21.6319C16.8204 21.1161 17.4255 19.3008 18.6357 15.6701Z"/><path d="M10.1357 13.803L15.6847 8.31521"/></g></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="M3.67981 13L3.67981 11.3333C3.67981 6.73096 7.4402 3 12.0789 3C15.1178 3 17.7799 4.60136 19.2545 7M2 11.3333L3.67981 13L5.35962 11.3333"/><path d="M20.3139 11V12.6667C20.3139 17.269 16.5391 21 11.8827 21C8.83213 21 6.15995 19.3986 4.67969 17M22.0001 12.6667L20.3139 11L18.6277 12.6667"/></g></symbol><symbol id="i-shield-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M21 11.9914C21 11.4234 21 10.8996 21 10.4167C21 7.21907 21 5.62028 20.6225 5.08241C20.245 4.54454 18.7417 4.02996 15.7351 3.00079L15.1623 2.80472C13.595 2.26824 12.8114 2 12 2C11.1886 2 10.405 2.26824 8.83772 2.80472L8.26491 3.00079C5.25832 4.02996 3.75503 4.54454 3.37752 5.08241C3 5.62028 3 7.21907 3 10.4167C3 10.8996 3 11.4234 3 11.9914C3 17.6294 7.23896 20.3655 9.89856 21.5273C10.62 21.8424 10.9807 22 12 22C13.0193 22 13.38 21.8424 14.1014 21.5273C16.761 20.3655 21 17.6294 21 11.9914Z"/><circle cx="12" cy="9" r="2"/><path d="M16 15C16 16.1046 16 17 12 17C8 17 8 16.1046 8 15C8 13.8954 9.79086 13 12 13C14.2091 13 16 13.8954 16 15Z"/></g></symbol><symbol id="i-square-top-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path stroke-linejoin="round" d="M13 11L22 2M22 7.34375V2H16.6562"/><path d="M22 12C22 16.714 22 19.0711 20.5355 20.5355C19.0711 22 16.714 22 12 22C7.28595 22 4.92893 22 3.46447 20.5355C2 19.0711 2 16.714 2 12C2 7.28595 2 4.92893 3.46447 3.46447C4.92893 2 7.28595 2 12 2"/></g></symbol><symbol id="i-tag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M2.85574 7.39057L2.57231 8.61875C2.08083 10.7485 1.83509 11.8134 2.12264 12.816C2.41018 13.8186 3.18295 14.5914 4.72848 16.1369L6.55812 17.9665C9.24711 20.6555 10.5916 22 12.2623 22C13.933 22 15.2775 20.6555 17.9665 17.9665C20.6555 15.2775 22 13.933 22 12.2623C22 10.5916 20.6555 9.24711 17.9665 6.55812L16.1369 4.72848C14.5914 3.18295 13.8186 2.41018 12.816 2.12264C11.8134 1.83509 10.7485 2.08083 8.61875 2.57231L7.39057 2.85574C5.59881 3.26922 4.70292 3.47597 4.08944 4.08944C3.47597 4.70292 3.26922 5.59881 2.85574 7.39057Z"/><circle cx="8.607" cy="8.879" r="2"/><path d="M11.5413 18.4998L18.5203 11.5205"/></g></symbol><symbol id="i-trash-bin-minimalistic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M9.1709 4C9.58273 2.83481 10.694 2 12.0002 2C13.3064 2 14.4177 2.83481 14.8295 4"/><path d="M20.5001 6H3.5"/><path d="M18.8332 8.5L18.3732 15.3991C18.1962 18.054 18.1077 19.3815 17.2427 20.1907C16.3777 21 15.0473 21 12.3865 21H11.6132C8.95235 21 7.62195 21 6.75694 20.1907C5.89194 19.3815 5.80344 18.054 5.62644 15.3991L5.1665 8.5"/><path d="M9.5 11L10 16"/><path d="M14.5 11L14 16"/></g></symbol><symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="12" cy="6" r="4"/><path d="M20 17.5C20 19.9853 20 22 12 22C4 22 4 19.9853 4 17.5C4 15.0147 7.58172 13 12 13C16.4183 13 20 15.0147 20 17.5Z"/></g></symbol><symbol id="i-users-group-rounded" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><circle cx="9" cy="6" r="4"/><path d="M15 9C16.6569 9 18 7.65685 18 6C18 4.34315 16.6569 3 15 3"/><ellipse cx="9" cy="17" rx="7" ry="4"/><path d="M18 14C19.7542 14.3847 21 15.3589 21 16.5C21 17.5293 19.9863 18.4229 18.5 18.8704"/></g></symbol><symbol id="i-videocamera-record" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M17 9.49995L17.6584 9.17077C19.6042 8.19783 20.5772 7.71135 21.2886 8.15102C22 8.5907 22 9.67848 22 11.8541V12.1458C22 14.3214 22 15.4092 21.2886 15.8489C20.5772 16.2885 19.6042 15.8021 17.6584 14.8291L17 14.4999V9.49995Z"/><path d="M13.5607 7.43934C14.1464 8.02513 14.1464 8.97487 13.5607 9.56066C12.9749 10.1464 12.0251 10.1464 11.4393 9.56066C10.8536 8.97487 10.8536 8.02513 11.4393 7.43934C12.0251 6.85355 12.9749 6.85355 13.5607 7.43934Z"/><path d="M9.5 20C6.21252 20 4.56878 20 3.46243 19.092C3.25989 18.9258 3.07418 18.7401 2.90796 18.5376C2 17.4312 2 15.7875 2 12.5V11.5C2 8.21252 2 6.56878 2.90796 5.46243C3.07418 5.25989 3.25989 5.07418 3.46243 4.90796C4.56878 4 6.21252 4 9.5 4C12.7875 4 14.4312 4 15.5376 4.90796C15.7401 5.07418 15.9258 5.25989 16.092 5.46243C17 6.56878 17 8.21252 17 11.5V12.5C17 15.7875 17 17.4312 16.092 18.5376C15.9258 18.7401 15.7401 18.9258 15.5376 19.092C14.4312 20 12.7875 20 9.5 20Z"/></g></symbol><symbol id="i-wallet-money" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path stroke-linejoin="round" d="M6 10H10"/><path d="M18.2308 11H20.8333C20.9167 11 20.9583 11 20.9935 11.0021C21.5328 11.035 21.9623 11.4338 21.9977 11.9346C22 11.9673 22 12.006 22 12.0833V15.9167C22 15.994 22 16.0327 21.9977 16.0654C21.9623 16.5662 21.5328 16.965 20.9935 16.9979C20.9583 17 20.9167 17 20.8333 17H18.2308C16.4465 17 15 15.6569 15 14C15 12.3431 16.4465 11 18.2308 11Z"/><path d="M20.965 11C20.8873 9.1277 20.6366 7.97975 19.8284 7.17157C18.6569 6 16.7712 6 13 6H10C6.22876 6 4.34315 6 3.17157 7.17157C2 8.34315 2 10.2288 2 14C2 17.7712 2 19.6569 3.17157 20.8284C4.34315 22 6.22876 22 10 22H13C16.7712 22 18.6569 22 19.8284 20.8284C20.6366 20.0203 20.8873 18.8723 20.965 17"/><path d="M5.81348 6.12127L5.99984 6L9.73532 3.52313C10.7873 2.82562 12.2124 2.82562 13.2644 3.52313L16.9998 6L17.1818 6.12077"/><path stroke-linejoin="round" d="M17.9912 14H18.0002"/></g></symbol><symbol id="i-widget" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M6.5 10.5C4.61438 10.5 3.67157 10.5 3.08579 9.91421C2.5 9.32843 2.5 8.38562 2.5 6.5C2.5 4.61438 2.5 3.67157 3.08579 3.08579C3.67157 2.5 4.61438 2.5 6.5 2.5C8.38562 2.5 9.32843 2.5 9.91421 3.08579C10.5 3.67157 10.5 4.61438 10.5 6.5C10.5 8.38562 10.5 9.32843 9.91421 9.91421C9.32843 10.5 8.38562 10.5 6.5 10.5Z"/><path d="M17.5 21.5C15.6144 21.5 14.6716 21.5 14.0858 20.9142C13.5 20.3284 13.5 19.3856 13.5 17.5C13.5 15.6144 13.5 14.6716 14.0858 14.0858C14.6716 13.5 15.6144 13.5 17.5 13.5C19.3856 13.5 20.3284 13.5 20.9142 14.0858C21.5 14.6716 21.5 15.6144 21.5 17.5C21.5 19.3856 21.5 20.3284 20.9142 20.9142C20.3284 21.5 19.3856 21.5 17.5 21.5Z"/><path d="M6.5 21.5C4.61438 21.5 3.67157 21.5 3.08579 20.9142C2.5 20.3284 2.5 19.3856 2.5 17.5C2.5 15.6144 2.5 14.6716 3.08579 14.0858C3.67157 13.5 4.61438 13.5 6.5 13.5C8.38562 13.5 9.32843 13.5 9.91421 14.0858C10.5 14.6716 10.5 15.6144 10.5 17.5C10.5 19.3856 10.5 20.3284 9.91421 20.9142C9.32843 21.5 8.38562 21.5 6.5 21.5Z"/><path d="M17.5 10.5C15.6144 10.5 14.6716 10.5 14.0858 9.91421C13.5 9.32843 13.5 8.38562 13.5 6.5C13.5 4.61438 13.5 3.67157 14.0858 3.08579C14.6716 2.5 15.6144 2.5 17.5 2.5C19.3856 2.5 20.3284 2.5 20.9142 3.08579C21.5 3.67157 21.5 4.61438 21.5 6.5C21.5 8.38562 21.5 9.32843 20.9142 9.91421C20.3284 10.5 19.3856 10.5 17.5 10.5Z"/></g></symbol></svg>
+<form id="login" hidden>
+  <span class="logo"><img src="/img/mark.png" alt=""><span><b>Maleton</b><small>parfums</small></span></span>
+  <div class="box"><h1>Boshqaruv paneli</h1>
+  <div id="tgBox"><button class="btn" type="button" id="tgIn" style="width:100%"></button><div id="tgMsg" class="muted" role="status" style="margin-top:12px"></div></div>
+  <details id="pwBox"><summary>Zaxira yo'l: parol bilan kirish</summary><div class="pwf"><input autocomplete="username" value="admin" hidden>
+  <label>Admin paroli<input id="pw" type="password" autocomplete="current-password" required></label>
+  <button class="btn outline" type="submit">Parol bilan kirish</button></div></details>
+  <div class="err" id="loginErr" role="alert"></div></div>
 </form>
-
 <div id="app" hidden>
-  <header><b>Maleton · boshqaruv</b>
-    <nav id="tabs"></nav><span class="sp"></span>
-    <a href="/" target="_blank" style="color:#cfe0d8">Saytni ochish</a>
-    <button class="btn ghost" id="logout" style="color:#fff;border-color:#3b6b5c">Chiqish</button>
-  </header>
+  <div class="top"><a class="logo" href="#home" aria-label="Bosh sahifa"><img src="/img/mark.png" alt=""><span><b>Maleton</b><small>parfums</small></span></a><button type="button" data-menu aria-label="Menyuni ochish" id="menuBtn"></button></div>
+  <aside class="side" id="side"><a class="logo" href="#home" aria-label="Bosh sahifa"><img src="/img/mark.png" alt=""><span><b>Maleton</b><small>parfums</small></span></a>
+    <nav id="tabs" aria-label="Bo'limlar"></nav>
+    <div class="who"><a class="out" id="site" href="/" target="_blank" rel="noopener" style="text-decoration:none"></a><button class="out" id="logout" type="button"></button></div>
+    <div class="credit">Solar ikonkalari, 480 Design</div>
+  </aside>
   <main id="view"></main>
+  <nav class="bnav" id="bnav" aria-label="Asosiy bo'limlar"></nav>
 </div>
-<div class="toast" id="toast"></div>
-
+<div id="tip" hidden></div>
+<div class="toast" id="toast" role="status"></div>
 <script>
-const $ = s => document.querySelector(s);
+const $ = (s, r=document) => r.querySelector(s), $$ = (s, r=document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + " so'm";
-const date = t => new Date(t).toLocaleString('uz-UZ', {day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit'});
+const num = n => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '), fmt = n => num(n) + " so'm";
+const short = n => n >= 1e6 ? String(+(n/1e6).toFixed(1)).replace('.',',') + ' mln' : n >= 1e3 ? Math.round(n/1e3) + ' ming' : String(Math.round(n));
+const two = n => String(n).padStart(2,'0');
+const date = t => { const d = new Date(t); return `${two(d.getDate())}.${two(d.getMonth()+1)}.${d.getFullYear()} ${two(d.getHours())}:${two(d.getMinutes())}`; };
+const ic = (n, s=20) => `<svg class="ic" width="${s}" height="${s}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 const STATUS = {yangi:'Yangi', tasdiqlandi:'Tasdiqlandi', yetkazildi:'Yetkazildi', bekor:'Bekor qilindi'};
-const TABS = [['orders','Buyurtmalar'],['customers','Mijozlar'],['products','Mahsulotlar'],['settings','Sozlamalar']];
-let S = null, tab = 'orders', oFilter = 'ochiq', pKind = 'klassika', pQuery = '', editing = null;
-let tt; const toast = m => { const t=$('#toast'); t.textContent=m; t.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('on'),2200); };
+const PAY = {'':"To'lanmagan", naqd:'Naqd', karta:'Karta', click:'Click', payme:'Payme'};
+const OILA = [['','Avtomatik (notalardan)'],['sitrus','Sitrus va yangi'],['gulli','Gulli'],['yogoch',"Yog'ochli"],['sharq','Sharqona va amber'],['shirin','Shirin']];
+// [kalit, nom, ikonka, faqat ega]
+const MENU = [['Savdo',[['home','Bosh sahifa','home-2'],['orders','Buyurtmalar','bag-4'],['customers','Mijozlar','users-group-rounded'],['cast','Xabar yuborish','letter',1],['report','Analitika','chart-2',1]]],
+  ["Do'kon",[['products','Katalog','perfume',1],['cats','Toifalar','tag',1],['prices','Narx va yetkazish','wallet-money',1]]],
+  ['Sayt',[['content','Sayt mazmuni','document-text',1],['gifts',"Sovg'alar",'gift',1],['reels','Videolar','videocamera-record',1]]],
+  ['Sozlamalar',[['bot','Telegram','plane',1],['staff','Foydalanuvchilar','shield-user',1]]]];
+const DAY = 864e5, d0 = (t=Date.now()) => new Date(t).setHours(0,0,0,0), dkey = t => { const d = new Date(t); return `${d.getFullYear()}-${two(d.getMonth()+1)}-${two(d.getDate())}`; }, dm = t => { const d = new Date(t); return `${two(d.getDate())}.${two(d.getMonth()+1)}`; };
+let S = null, ST = {}, tab = 'home', oF = 'ochiq', oQ = '', oOpen = '', cQ = '', cF = 'hammasi', cOpen = '', pKind = 'klassika', pQ = '', editing = null, period = 30, aTab = 'savdo', busy = 0;
+const own = () => S.who.role === 'ega', may = k => MENU.some(g => g[1].some(t => t[0]===k && (own() || !t[3])));
+let tt; const toast = m => { const t=$('#toast'); t.textContent=m; t.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('on'),2800); };
+const opts = (list, v) => list.map(([k,l]) => `<option value="${esc(k)}"${String(v??'')===String(k)?' selected':''}>${esc(l)}</option>`).join('');
+const inp = (label, name, v, a='') => `<label>${label}<input name="${name}" value="${esc(v)}" ${a}></label>`;
+const area = (label, name, v, rows=3) => `<label class="wide">${label}<textarea name="${name}" rows="${rows}">${esc(v)}</textarea></label>`;
+const chk = (label, name, on, v='') => `<label class="chk"><input type="checkbox" name="${name}"${v?` value="${esc(v)}"`:''}${on?' checked':''}> ${esc(label)}</label>`;
+const saveBar = (t='Saqlash', extra='') => `<div class="save"><button class="btn" type="submit">${t}</button>${extra}<span class="err" role="alert"></span></div>`;
+const upBox = (label, name, v, kind='image', cls='') => `<div class="up ${cls}">${kind==='video' ? `<video src="${v?'/'+esc(v):''}" muted preload="metadata"></video>` : `<img${v?` src="/${esc(v)}"`:''} alt="">`}<label>${label}<input type="file" data-up="${kind}" accept="${kind==='video'?'video/mp4':'image/jpeg,image/png,image/webp'}"><input type="hidden" name="${name}" value="${esc(v)}"></label></div>`;
+const mv = `<button class="ib" type="button" data-mv="-1" aria-label="Yuqoriga">${ic('alt-arrow-up',18)}</button><button class="ib" type="button" data-mv="1" aria-label="Pastga">${ic('alt-arrow-down',18)}</button><button class="ib del" type="button" data-rmrow aria-label="O'chirish">${ic('trash-bin-minimalistic',18)}</button>`;
+const rowsOf = (sel, r=document) => $$(sel+' > .rw', r).map(el => Object.fromEntries($$('[name]', el).map(i => [i.name, i.type==='checkbox' ? i.checked : i.value])));
+const search = (q, ph, v) => `<div class="search">${ic('magnifier',18)}<input type="search" data-q="${q}" placeholder="${ph}" aria-label="${ph}" value="${esc(v)}"></div>`;
+const chips = (attr, list, v) => `<div class="chips">${list.map(([k,l]) => `<button type="button" class="chip" data-${attr}="${k}" aria-pressed="${v===k}">${l}</button>`).join('')}</div>`;
+const pill = s => `<span class="pill ${s}">${STATUS[s]}</span>`;
 
 async function api(path, body) {
   const r = await fetch('/api/admin/' + path, body ? {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)} : {});
-  if (r.status === 401 && path !== 'login') { showLogin(); throw new Error('auth'); }
-  const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(j.error || 'Xato yuz berdi');
-  return j;
+  if (r.status === 401 && path !== 'login') { showLogin(); throw new Error('Qaytadan kiring.'); }
+  const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'Xato yuz berdi'); return j;
 }
-function showLogin(){ $('#app').hidden = true; $('#login').hidden = false; $('#pw').focus(); }
-async function load(){ S = await api('state'); $('#login').hidden = true; $('#app').hidden = false; draw(); }
+const BOT = document.body.dataset.bot === '1';
+function showLogin(){ $('#app').hidden = true; $('#login').hidden = false; $('#tgBox').hidden = !BOT; $('#pwBox').open = !BOT; $(BOT ? '#tgIn' : '#pw').focus(); }
+// Telegram orqali kirish: sahifadagi raqam botda tanlanadi
+let inT; $('#tgIn').innerHTML = ic('plane') + 'Telegram orqali kirish';
+$('#tgIn').onclick = async () => { const w = window.open('', '_blank'), msg = $('#tgMsg'); $('#loginErr').textContent = ''; clearInterval(inT);
+  try { const r = await fetch('/api/auth/start', {method:'POST', body:JSON.stringify({panel:true})}), a = await r.json(); if (!r.ok) throw new Error(a.error); if (w) w.location = a.link;
+    msg.innerHTML = `Botda <b>Start</b> ni bosing va shu raqamni tanlang:<b class="code">${a.num}</b><a href="${esc(a.link)}" target="_blank" rel="noopener">Bot ochilmadimi? Shu yerni bosing</a>`;
+    inT = setInterval(async () => { try { const s = (await (await fetch('/api/auth/status?code=' + a.code)).json()).status; if (s === 'pending') return; clearInterval(inT); msg.textContent = '';
+      if (s === 'ok') await load(); else $('#loginErr').textContent = {norole:"Sizda panelga ruxsat yo'q. Admin sizga rol berishi kerak.", denied:'Kirish bekor qilindi.'}[s] || "Vaqt tugadi. Qayta urinib ko'ring."; } catch (_) {} }, 2000);
+  } catch (e) { if (w) w.close(); msg.textContent = ''; $('#loginErr').textContent = e.message; } };
+async function pull(){ const s = await api('state'), st = s.who.role==='ega' ? await api('stats') : {}; return [s, st]; }
+async function load(){ [S, ST] = await pull(); $('#login').hidden = true; $('#app').hidden = false; fromHash(); draw(); }
 $('#login').addEventListener('submit', async e => { e.preventDefault(); $('#loginErr').textContent = '';
-  try { await api('login', {password: $('#pw').value}); $('#pw').value = ''; await load(); } catch (err) { $('#loginErr').textContent = err.message; } });
-$('#logout').onclick = async () => { await api('logout', {}); showLogin(); };
-
+  try { await api('login', {password:$('#pw').value}); $('#pw').value = ''; if (location.hash) history.replaceState(null,'',location.pathname); await load(); } catch (err) { $('#loginErr').textContent = err.message; } });
+$('#logout').onclick = async () => { await api('logout', {}).catch(()=>{}); menu(false); showLogin(); };
+$('#menuBtn').innerHTML = ic('hamburger-menu',24); $('#site').innerHTML = ic('square-top-down') + 'Saytni ochish';
+function menu(on){ $('#app').classList.toggle('menu', on); }
+function fromHash(){ const h = location.hash.slice(1), k = may(h) ? h : 'home'; if (k !== tab) { tab = k; editing = null; return true; } }
+addEventListener('hashchange', () => { if (!S) return; menu(false); if (fromHash()) { draw(); scrollTo(0,0); } });
+document.addEventListener('click', e => { if (e.target.closest('[data-menu]')) { menu(true); return; }
+  if (e.target.id === 'app') menu(false);
+  const a = e.target.closest('a[href^="#"]'); if (!a) return; menu(false);
+  if (a.dataset.of) { oF = a.dataset.of; oQ = ''; oOpen = a.dataset.no || ''; } if (a.dataset.pq != null) pQ = a.dataset.pq;
+  if (a.hash === '#'+tab) { editing = null; draw(); scrollTo(0,0); } });
+document.addEventListener('keydown', e => { if (e.key==='Escape') menu(false); });
 function draw(){
-  const fresh = S.orders.filter(o => o.status === 'yangi').length;
-  $('#tabs').innerHTML = TABS.map(([k,l]) => `<button type="button" data-tab="${k}" aria-pressed="${tab===k}">${l}${k==='orders'&&fresh?` (${fresh})`:''}</button>`).join('');
-  ({orders:drawOrders, customers:drawCustomers, products:drawProducts, settings:drawSettings})[tab]();
+  const fresh = S.orders.filter(o => o.status === 'yangi').length, cnt = k => k==='orders' && fresh ? `<span class="cnt" aria-label="${fresh} ta yangi">${fresh}</span>` : '';
+  $('#tabs').innerHTML = MENU.map(([g,l]) => { const v = l.filter(t => own() || !t[3]); return v.length ? `<div class="grp">${g}</div>` + v.map(([k,n,i]) => `<a href="#${k}"${tab===k?' aria-current="page"':''}>${ic(i)}<span>${n}</span>${cnt(k)}</a>`).join('') : ''; }).join('');
+  $('#logout').innerHTML = `${ic('logout-2')}Chiqish <span style="margin-left:auto;color:var(--on-dark-2);font-size:12.5px">${esc(S.who.name)}</span>`;
+  const B = [['home','Bosh','home-2'],['orders','Buyurtma','bag-4'],['customers','Mijozlar','users-group-rounded'],['report','Analitika','chart-2']].filter(t => may(t[0]));
+  $('#bnav').innerHTML = B.map(([k,n,i]) => `<a href="#${k}"${tab===k?' aria-current="page"':''}>${ic(i,22)}${n}${cnt(k)}</a>`).join('') + `<button type="button" data-menu${B.some(b=>b[0]===tab)?'':' aria-current="true"'}>${ic('widget',22)}Menyu</button>`;
+  document.title = MENU.flatMap(g => g[1]).find(t => t[0]===tab)[1] + ' · Maleton panel';
+  $('#tip').hidden = true; CH.length = 0; $('#view').innerHTML = V[tab](); paint();
 }
-$('#tabs').onclick = e => { const b = e.target.closest('[data-tab]'); if (b) { tab = b.dataset.tab; editing = null; draw(); } };
+const V = {};
+
+// ---- hisob-kitob: hamma raqam shu yerdan chiqadi
+const good = o => o.status !== 'bekor', sumOf = l => l.reduce((a,o) => a + o.total, 0);
+// Davr va undan oldingi teng davr. Bugun hali tugamagani uchun oldingi davr ham shu soatgacha olinadi.
+function span(p){ const now = Date.now(); if (!p) { const f = Math.min(now, ...S.orders.map(o => +new Date(o.ts)), ...Object.keys(ST).map(k => +new Date(k+'T00:00'))); return {from:d0(f), to:now, days:Math.round((d0()-d0(f))/DAY)+1}; }
+  const from = d0() - (p-1)*DAY; return {from, to:now, days:p, pf:from - p*DAY, pt:now - p*DAY}; }
+const within = (a, b) => S.orders.filter(o => { const t = +new Date(o.ts); return t >= a && t <= b; });
+const group = (list, key, val=()=>1) => { const m = new Map(); for (const x of list) for (const k of [key(x)].flat()) if (k != null && k !== '') m.set(k, (m.get(k)||0) + val(x)); return [...m].sort((a,b) => b[1]-a[1]); };
+const lines = l => l.flatMap(o => o.items.map(i => ({...i, sum:i.price*i.qty})));
+const prods = () => new Map([...(S.originals||[]).map(p => [p.id,{...p,kind:'Mualliflik'}]), ...(S.klassika||[]).map(p => [p.id,{...p,kind:'Klassika'}])]);
+const median = a => { a = a.slice().sort((x,y)=>x-y); const m = a.length>>1; return a.length ? a.length%2 ? a[m] : (a[m-1]+a[m])/2 : null; };
+const dur = ms => ms < 36e5 ? Math.max(1,Math.round(ms/6e4)) + ' daqiqa' : ms < DAY ? String(+(ms/36e5).toFixed(1)).replace('.',',') + ' soat' : String(+(ms/DAY).toFixed(1)).replace('.',',') + ' kun';
+const pct = (a, b) => b ? String(+(a/b*100).toFixed(a/b<.1?1:0)).replace('.',',') + '%' : '0%';
+function web(a, b){ const r = {n:{},u:{},src:{},tel:0,p:{}}, A = dkey(a), B = dkey(b);
+  for (const k in ST) if (k >= A && k <= B) { const d = ST[k]; for (const f of ['n','u','src']) for (const e in d[f]) r[f][e] = (r[f][e]||0) + d[f][e]; r.tel += d.tel||0; for (const i in d.p) { const x = r.p[i] ||= [0,0]; x[0]+=d.p[i][0]; x[1]+=d.p[i][1]; } } return r; }
+
+// ---- ko'rinish bo'laklari
+const delta = (a, b, note) => b == null ? '' : !b ? `<div class="dl">${a ? `${note}: 0` : "O'zgarish yo'q"}</div>` : (d => !d ? `<div class="dl">O'zgarish yo'q</div>` : `<div class="dl ${d>0?'pos':d<0?'neg':''}">${d ? ic(d>0?'arrow-right-up':'arrow-right-down',16) : ''}<span>${d>0?'+':''}${d}%</span> ${note}</div>`)(Math.round((a-b)/b*100));
+const stat = (label, icon, v, extra='', unit='') => `<div class="stat"><div class="l">${label}${ic(icon)}</div><b>${v}${unit?` <small>${unit}</small>`:''}</b>${extra}</div>`;
+const box = (title, body, more='', cls='') => `<section class="card ${cls}"><div class="ch"><h2>${title}</h2>${more}</div>${body}</section>`;
+const none = t => `<div class="empty">${t}</div>`;
+const NO = none("Bu davrda ma'lumot yo'q. Kattaroq davrni tanlang.");
+function bars(list, f=num, tip){ const m = Math.max(1, ...list.map(x => x[1])), all = list.reduce((a,x) => a+x[1], 0);
+  return list.length ? `<ul class="hb">${list.map(([k,v,t]) => `<li tabindex="0" data-tip="${esc(k+'\n'+f(v)+(t?'\n'+t:tip===false?'':'\nUlushi '+pct(v,all)))}"><div class="t"><span>${esc(k)}</span><span class="n">${f(v)}</span></div><div class="trk"><div style="width:${v/m*100}%"></div></div></li>`).join('')}</ul>` : NO; }
+function cols(list, every=1){ const m = Math.max(1, ...list.map(x => x[1])); return `<div class="cols">${list.map(([k,v,t],i) => `<div tabindex="0" data-tip="${esc(t)}"><i style="height:${v/m*100}%"></i><span>${i%every?'':k}</span></div>`).join('')}</div>`; }
+const table = (heads, rows) => `<details><summary>Jadval ko'rinishi</summary><div class="scroll"><table class="tbl plain"><tr>${heads.map((h,i)=>`<th${i?' class="r"':''}>${h}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map((c,i)=>`<td class="n${i?' r':''}">${c}</td>`).join('')}</tr>`).join('')}</table></div></details>`;
+// Chiziqli grafik: pts [{l: belgi, v, p: oldingi davr}]
+const CH = [];
+function line(pts, f, name, prev, short_=short){ if (!pts.some(p => p.v || (prev && p.p))) return NO; CH.push({pts,f,prev,short:short_}); return `${prev?`<div class="leg" style="margin-bottom:10px"><span><i></i>Shu davr</span><span><i class="p"></i>Oldingi davr</span></div>`:''}<div class="chart" data-ch="${CH.length-1}" tabindex="0" role="img" aria-label="${name}. Qiymatlar quyidagi jadvalda."></div>`; }
+function nice(m){ if (m <= 4) return 4; const s = m/4, e = 10**Math.floor(Math.log10(s)); return [1,2,2.5,5,10].find(k => k*e >= s && (k*e)%1===0)*e*4; }
+function paint(){ $$('[data-ch]').forEach(el => { const c = CH[el.dataset.ch], W = el.clientWidth, H = el.clientHeight, L = 58, R = 10, T = 8, B = 26, n = c.pts.length, max = nice(Math.max(...c.pts.flatMap(p => [p.v, c.prev ? p.p||0 : 0])));
+  const x = i => n < 2 ? (L+W-R)/2 : L + i*(W-L-R)/(n-1), y = v => T + (1-v/max)*(H-T-B), path = k => c.pts.map((p,i) => p[k]==null ? '' : `${i?'L':'M'}${x(i).toFixed(1)} ${y(p[k]).toFixed(1)}`).join(''), last = c.pts.findLastIndex(p => p.v != null);
+  const step = Math.max(1, Math.ceil(n/Math.max(2, Math.floor((W-L-R)/62))));
+  el.innerHTML = `<svg>${[0,1,2,3,4].map(i => `<line x1="${L}" x2="${W-R}" y1="${y(max*i/4)}" y2="${y(max*i/4)}" stroke="#dde3da"/><text x="${L-10}" y="${y(max*i/4)+4}" text-anchor="end">${c.short(max*i/4)}</text>`).join('')}${c.pts.map((p,i) => (n-1-i)%step ? '' : `<text x="${x(i)}" y="${H-6}" text-anchor="${i===n-1&&n>1?'end':'middle'}">${p.l}</text>`).join('')}
+    ${c.prev?`<path d="${path('p')}" fill="none" stroke="#a3b3aa" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`:''}${last>0?`<path d="${path('v')}L${x(last)} ${y(0)}L${x(0)} ${y(0)}Z" fill="#0f3d30" opacity=".08"/>`:''}<path d="${path('v')}" fill="none" stroke="#0f3d30" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="${x(last)}" cy="${y(c.pts[last].v)}" r="4" fill="#0f3d30" stroke="#fffffb" stroke-width="2"/><g class="cur" visibility="hidden"><line y1="${T}" y2="${H-B}" stroke="#5f6d67"/><circle r="5" fill="#0f3d30" stroke="#fffffb" stroke-width="2"/></g></svg>`;
+  let at = last; const cur = $('.cur', el), show = i => { at = Math.max(0, Math.min(n-1, i)); const p = c.pts[at], r = el.getBoundingClientRect(); cur.setAttribute('visibility','visible'); const l = $('line',cur), o = $('circle',cur); l.setAttribute('x1',x(at)); l.setAttribute('x2',x(at)); o.setAttribute('cx',x(at)); o.setAttribute('cy',y(p.v||0)); o.setAttribute('visibility', p.v==null?'hidden':'inherit');
+    tip([p.t||p.l, p.v==null?'':c.f(p.v), c.prev?'Oldingi davr: '+c.f(p.p||0):''].filter(Boolean).join('\n'), r.left+x(at), r.top+y(p.v||0)); };
+  el.onpointermove = e => show(n < 2 ? 0 : Math.round((e.clientX-el.getBoundingClientRect().left-L)/((W-L-R)/(n-1)))); el.onfocus = () => { if (el.matches(':focus-visible')) show(at); };
+  el.onkeydown = e => { const d = {ArrowLeft:-1,ArrowRight:1}[e.key]; if (d) { e.preventDefault(); show(at+d); } }; el.onpointerleave = el.onblur = () => { cur.setAttribute('visibility','hidden'); $('#tip').hidden = true; }; }); }
+let rs; addEventListener('resize', () => { clearTimeout(rs); rs = setTimeout(paint, 120); });
+function tip(t, x, y){ const el = $('#tip'); el.textContent = t; el.hidden = false; const w = el.offsetWidth, h = el.offsetHeight; el.style.left = Math.max(8, Math.min(innerWidth-w-8, x-w/2)) + 'px'; el.style.top = (y-h-14 < 8 ? y+16 : y-h-14) + 'px'; }
+const tipAt = (e, f) => { const b = e.target.closest?.('[data-tip]'); if (b && (!f || b.matches(':focus-visible'))) { const r = b.getBoundingClientRect(); tip(b.dataset.tip, f ? r.left+r.width/2 : e.clientX, f ? r.top : e.clientY); } else if (!e.target.closest?.('[data-ch]')) $('#tip').hidden = true; };
+document.addEventListener('pointermove', e => tipAt(e)); document.addEventListener('focusin', e => tipAt(e, true)); addEventListener('scroll', () => { $('#tip').hidden = true; }, true);
+// Kunlar (yoki bugun uchun soatlar) bo'yicha qator
+function series(sp, val, prevOk=true){
+  if (sp.days === 1) return Array.from({length:24}, (_,h) => { const g = b => val(b+h*36e5, b+(h+1)*36e5-1), now = new Date().getHours(); return {l:two(h), t:`${two(h)}:00 dan ${two(h+1)}:00 gacha`, v: h<=now ? g(sp.from) : null, p: prevOk ? g(sp.from-DAY) : null}; });
+  const w = sp.days > 120 ? 7 : 1; return Array.from({length:Math.ceil(sp.days/w)}, (_,i) => { const a = d0(sp.from + i*w*DAY + 36e5), b = Math.min(a + w*DAY - 1, Date.now()); return {l:dm(a), t:w>1?`${dm(a)} dan ${dm(b)} gacha`:dm(a), v:val(a,b), p:sp.pf!=null ? val(a-sp.days*DAY, a+w*DAY-1-sp.days*DAY) : null}; }); }
+
+// ---- bosh sahifa
+const go = (href, icon, title, text, attr='') => `<li><a href="#${href}" ${attr}>${ic(icon)}<span><b>${title}</b><span class="muted">${text}</span></span>${ic('alt-arrow-right',18)}</a></li>`;
+V.home = () => { const t = within(d0(), Date.now()).filter(good), y = within(d0()-DAY, Date.now()-DAY).filter(good), by = s => S.orders.filter(o => o.status===s), nw = by('yangi'), cf = by('tasdiqlandi'), unpaid = by('yetkazildi').filter(o => !o.tolov), h = new Date().getHours(), wd = ['yakshanba','dushanba','seshanba','chorshanba','payshanba','juma','shanba'], mo = ['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'], D = new Date();
+  const todo = []; if (nw.length) todo.push(go('orders','bell',`${nw.length} ta yangi buyurtma`, `Eng eskisi ${dur(Date.now()-new Date(nw[0].ts))} kutmoqda`, 'data-of="yangi"'));
+  if (cf.length) todo.push(go('orders','delivery',`${cf.length} ta yetkazilishi kerak`,'Tasdiqlangan, hali topshirilmagan','data-of="tasdiqlandi"'));
+  if (unpaid.length) todo.push(go('orders','card',`${unpaid.length} ta to'lov belgilanmagan`,`Yetkazilgan, ${fmt(sumOf(unpaid))}`,'data-of="tolanmagan"'));
+  if (own()) { const P = [...S.originals, ...S.klassika].filter(p => !p.hidden), np = P.filter(p => !Object.values(p.prices).some(Boolean)).length, so = P.filter(p => p.tugagan).length;
+    if (!(S.bot.on && S.bot.chat)) todo.push(go('bot','plane',"Telegram ulanmagan","Buyurtmalar faqat panelda ko'rinadi"));
+    if (np) todo.push(go('products','wallet-money',`${np} ta atirda narx yo'q`,'Narxsiz atirni sotib olib bo\'lmaydi')); if (so) todo.push(go('products','box',`${so} ta atir tugagan`,"Saytda \"Tugagan\" deb turibdi")); }
+  const last = S.orders.slice(-6).reverse(), w = own() ? web(d0(), Date.now()) : null;
+  const recent = box("So'nggi buyurtmalar", last.length ? `<div class="scroll"><table class="tbl plain rec"><tr><th>Raqam</th><th>Mijoz</th><th>Holat</th><th class="r">Jami</th></tr>${last.map(o=>`<tr><td class="n"><a href="#orders" data-of="hammasi" data-no="${o.no}">${o.no}</a><div class="muted">${date(o.ts).slice(0,5)}, ${date(o.ts).slice(11)}</div></td><td>${esc(o.name)}<div class="muted it">${esc(o.items.map(i=>i.title).join(', ').slice(0,60))}</div></td><td>${pill(o.status)}</td><td class="n r">${num(o.total)}</td></tr>`).join('')}</table></div>` : none('Hali buyurtma yo\'q. Birinchi buyurtma shu yerda chiqadi.'), '<a href="#orders" data-of="hammasi">Hammasi</a>');
+  const tasks = box("E'tibor kerak", todo.length ? `<ul class="todo">${todo.join('')}</ul>` : `<p class="muted" style="margin:0">Hammasi joyida, kutayotgan ish yo'q.</p>`, '', 'first');
+  const head = `<div class="head"><div><h1>${h<5||h>=18?'Xayrli kech':h<11?'Xayrli tong':'Xayrli kun'}, ${esc(S.who.name)}</h1><p class="sub">${D.getDate()}-${mo[D.getMonth()]}, ${wd[D.getDay()]}</p></div></div>`;
+  if (!own()) return `${head}<div class="stats">${stat('Yangi','bell',nw.length)}${stat('Yetkazilishi kerak','delivery',cf.length)}${stat('Bugungi buyurtmalar','bag-4',t.length)}${stat("To'lov belgilanmagan",'card',unpaid.length)}</div><div class="g2 w">${recent}${tasks}</div>`;
+  const sp = span(14), pts = series(sp, (a,b) => sumOf(within(a,b).filter(good))), top = topItems(within(span(30).from, Date.now()).filter(good)).slice(0,5);
+  return `${head}<div class="stats">${stat('Bugungi savdo','wallet-money',num(sumOf(t)),delta(sumOf(t),sumOf(y),'kecha shu paytga nisbatan'),"so'm")}${stat('Bugungi buyurtmalar','bag-4',t.length,delta(t.length,y.length,'kecha shu paytga nisbatan'))}${stat('Ochiq buyurtmalar','clock-circle',nw.length+cf.length,`<div class="dl">${nw.length} yangi, ${cf.length} tasdiqlangan</div>`)}${stat('Bugun saytga kirganlar','eye',num(w.u.visit||0),`<div class="dl">${num(w.u.view||0)} kishi atir sahifasini ochgan</div>`)}</div>
+  <div class="g2 w">${box("Savdo, oxirgi 14 kun", line(pts, fmt, 'Oxirgi 14 kunlik savdo', true) + table(['Kun','Savdo','Oldingi 14 kun'], pts.map(p=>[p.l,num(p.v),num(p.p)]).reverse()), '<a href="#report">Analitika</a>')}${tasks}</div>
+  <div class="g2 w">${recent}${box("Ko'p sotilgan, 30 kun", top.length ? bars(top.map(x=>[x.name,x.s,x.n+' dona']), num) + `<p class="muted" style="margin:12px 0 0">Summa, so'm</p>` : none('Oxirgi 30 kunda savdo yo\'q.'))}</div>`; };
+function topItems(l){ const m = new Map(); for (const i of lines(l)) { const x = m.get(i.id||i.title) || {id:i.id,name:i.title,n:0,s:0}; x.n += i.qty; x.s += i.sum; m.set(i.id||i.title, x); } return [...m.values()].sort((a,b) => b.s-a.s); }
+
+// ---- analitika
+const PER = [[1,'Bugun'],[7,'7 kun'],[30,'30 kun'],[90,'90 kun'],[0,'Hammasi']], AT = [['savdo','Savdo','wallet-money'],['mahsulot','Mahsulotlar','perfume'],['mijoz','Mijozlar','users-group-rounded'],['sayt','Sayt','eye']];
+V.report = () => { const sp = span(period), all = within(sp.from, sp.to), L = all.filter(good), prevAll = sp.pf!=null ? within(sp.pf, sp.pt) : null;
+  return `<div class="head"><div><h1>Analitika</h1><p class="sub">${sp.days===1&&sp.pf!=null?'Bugun, kechagi shu payt bilan solishtirilgan':`${dm(sp.from)} dan ${dm(sp.to)} gacha${sp.pf!=null?`, ${dm(sp.pf)} dan ${dm(sp.pt)} gacha bilan solishtirilgan`:''}`}</p></div>${chips('per', PER, period)}</div>
+  <div class="subtabs" role="group" aria-label="Analitika turi">${AT.map(([k,l,i])=>`<button type="button" data-at="${k}" aria-pressed="${aTab===k}">${ic(i,18)}${l}</button>`).join('')}</div>${A[aTab](sp, L, prevAll && prevAll.filter(good), all, prevAll)}`; };
+const vs = "oldingi davrga nisbatan", A = {};
+A.savdo = (sp, L, P, all, pAll) => { const s = sumOf(L), avg = l => l.length ? sumOf(l)/l.length : 0, paid = L.filter(o => o.tolov), pts = series(sp, (a,b) => sumOf(within(a,b).filter(good))), cancel = all.length - L.length;
+  const conf = L.flatMap(o => { const g = (o.log||[]).find(x => x.what==='Holat: Tasdiqlandi'); return g ? [new Date(g.ts)-new Date(o.ts)] : []; }), dn = ['Yak','Dush','Sesh','Chor','Pay','Juma','Shan'], cnt = (f, k) => L.filter(o => f(new Date(o.ts))===k);
+  return `<div class="stats">${stat('Savdo','wallet-money',num(s),delta(s,P&&sumOf(P),vs),"so'm")}${stat('Buyurtmalar','bag-4',num(L.length),delta(L.length,P&&P.length,vs))}${stat("O'rtacha chek",'card',num(avg(L)),delta(avg(L),P&&avg(P),vs),"so'm")}${stat("To'langani",'check-circle',num(sumOf(paid)),`<div class="dl">Savdoning ${pct(sumOf(paid),s)}i</div>`,"so'm")}</div>
+  ${box('Savdo dinamikasi', line(pts, fmt, 'Savdo dinamikasi', !!P) + table([sp.days===1?'Soat':'Sana','Savdo',...(P?['Oldingi davr']:[])], pts.filter(p=>p.v!=null).map(p=>[p.l,num(p.v),...(P?[num(p.p)]:[])]).reverse()))}
+  <div class="g2">${box('Hafta kunlari', L.length?cols([1,2,3,4,5,6,0].map(d => { const l = cnt(x=>x.getDay(),d); return [dn[d], l.length, `${dn[d]}\n${l.length} ta buyurtma\n${fmt(sumOf(l))}`]; })):NO, '<span class="muted">buyurtmalar soni</span>')}${box('Kun soatlari', L.length?cols(Array.from({length:24},(_,h) => { const l = cnt(x=>x.getHours(),h); return [two(h), l.length, `${two(h)}:00 dan ${two(h+1)}:00 gacha\n${l.length} ta buyurtma\n${fmt(sumOf(l))}`]; }),4):NO, '<span class="muted">buyurtmalar soni</span>')}</div>
+  <div class="g2">${box('Buyurtma holati', all.length?bars(Object.keys(STATUS).map(k => [STATUS[k], all.filter(o=>o.status===k).length])):NO)}${box("To'lov turi, so'm", L.length?bars(group(L, o=>PAY[o.tolov||''], o=>o.total)):NO)}</div>
+  <div class="g2">${box('Qabul qilish usuli', L.length?bars(group(L, o=>o.ship.label)):NO)}${box('Viloyatlar', L.some(o=>o.ship.region)?bars(group(L, o=>o.ship.region).slice(0,8)):none("Bu davrda viloyatga buyurtma yo'q."))}</div>
+  ${box("Qo'shimcha raqamlar", `<div class="scroll"><table class="tbl plain"><tr><td>Bekor qilingan</td><td class="n r">${cancel} ta (${pct(cancel,all.length)})</td></tr><tr><td>Buyurtmani tasdiqlash vaqti (odatda)</td><td class="n r">${conf.length?dur(median(conf)):"ma'lumot yo'q"}</td></tr><tr><td>Yetkazishdan tushgan</td><td class="n r">${fmt(L.reduce((a,o)=>a+o.ship.price,0))}</td></tr><tr><td>Berilgan chegirma</td><td class="n r">${fmt(L.reduce((a,o)=>a+(o.chegirma||0),0))}</td></tr></table></div>`)}
+  <p class="muted">Savdo yetkazish narxi bilan, chegirma ayirilgan holda hisoblanadi. Bekor qilingan buyurtmalar kirmaydi.</p>`; };
+A.mahsulot = (sp, L, P) => { const M = prods(), I = lines(L), T = topItems(L), PT = P && new Map(topItems(P).map(x=>[x.id||x.name,x])), qty = l => l.reduce((a,i)=>a+i.qty,0), of = i => i.id ? M.get(i.id) : null, sold = new Set(I.map(i=>i.id)), W = web(sp.from,sp.to);
+  const G = {erkak:'Erkaklar',ayol:'Ayollar',uniseks:'Uniseks'}, idle = [...M.values()].filter(p => !p.hidden && !sold.has(p.id)), seen = idle.map(p => [p.name,(W.p[p.id]||[0])[0]]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,8), B = Object.fromEntries(S.settings.bottles.map(b=>[b.id,b.name])), q = i => i.qty;
+  return `<div class="stats">${stat('Sotilgan dona','bag-4',num(qty(I)),delta(qty(I),P&&qty(lines(P)),vs))}${stat('Sotilgan atir turi','perfume',num([...sold].filter(Boolean).length),`<div class="dl">Katalogda ${[...M.values()].filter(p=>!p.hidden).length} ta</div>`)}${stat("Quyilgan atir",'box',num(I.reduce((a,i)=>a+(+i.ml||0)*i.qty,0)),"<div class=\"dl\">Sovg'a to'plamlarisiz</div>",'ml')}${stat('Buyurtmada','cart-plus',L.length?String(+(qty(I)/L.length).toFixed(1)).replace('.',','):0,'<div class="dl">O\'rtacha mahsulot soni</div>','dona')}</div>
+  ${box("Eng ko'p sotilganlar", T.length?`<div class="scroll"><table class="tbl plain"><tr><th>Nomi</th><th>Bo'lim</th><th class="r">Dona</th><th class="r">Summa, so'm</th><th class="r">Ulushi</th><th class="r">Ko'rilgan</th>${P?'<th class="r">Oldingi davr</th>':''}</tr>${T.slice(0,15).map(x=>{ const p = x.id&&M.get(x.id); return `<tr><td><b style="font-weight:500">${esc(x.name)}</b></td><td class="muted">${p?p.kind:x.id?"O'chirilgan":"Sovg'a"}</td><td class="n r">${x.n}</td><td class="n r">${num(x.s)}</td><td class="n r">${pct(x.s,T.reduce((a,t)=>a+t.s,0))}</td><td class="n r">${x.id?num((W.p[x.id]||[0])[0]):'—'}</td>${P?`<td class="n r">${num(PT.get(x.id||x.name)?.s||0)}</td>`:''}</tr>`; }).join('')}</table></div>`:NO)}
+  <div class="g2">${box("Bo'limlar, so'm", bars(group(I, i=>i.id?of(i)?.kind||"O'chirilgan":"Sovg'alar", i=>i.sum)))}${box('Hajmlar, dona', bars(group(I.filter(i=>i.ml), i=>i.ml+' ml', q).sort((a,b)=>parseInt(a[0])-parseInt(b[0]))))}</div>
+  <div class="g2">${box('Kim uchun, dona', bars(group(I, i=>G[of(i)?.gender], q)))}${box('Idish turi, dona', bars(group(I.filter(i=>i.id), i=>B[i.b]||'Boshqa', q)))}</div>
+  <div class="g2">${box('Yoqadigan notalar', bars(group(I, i=>[...new Set(of(i)?.notes||[])], q).slice(0,8), num, false), '<span class="muted">sotilgan donalar</span>')}${box("Ko'rilgan, lekin sotilmagan", seen.length?bars(seen, num, false):none("Bunday atir yo'q yoki hali tashrif yig'ilmagan."), '<span class="muted">ko\'rishlar</span>')}</div>
+  <p class="muted">${idle.length} ta atir bu davrda sotilmadi. Mahsulot summasiga yetkazish va buyurtma chegirmasi kirmaydi.</p>`; };
+A.mijoz = (sp, L, P) => { const first = new Map(); for (const o of S.orders.filter(good)) { const t = +new Date(o.ts); if (!(first.get(o.phone) <= t)) first.set(o.phone, t); }
+  const ph = l => new Set(l.map(o=>o.phone)), now = ph(L), fresh = [...now].filter(p => first.get(p) >= sp.from), times = l => group(l, o=>o.phone), multi = times(S.orders.filter(good)).filter(x=>x[1]>1).length, C = customers('').filter(c=>c.count), old = C.filter(c=>c.idle>60).length;
+  const isNew = o => +new Date(o.ts) === first.get(o.phone), a = L.filter(isNew), b = L.filter(o=>!isNew(o)), best = group(L, o=>o.phone, o=>o.total).slice(0,10), nm = Object.fromEntries(S.orders.map(o=>[o.phone,o.name])), spb = [[1,'1 marta'],[2,'2 marta'],[3,'3 marta'],[4,'4 va undan ko\'p']];
+  return `<div class="stats">${stat('Xarid qilgan mijozlar','users-group-rounded',num(now.size),delta(now.size,P&&ph(P).size,vs))}${stat('Yangi mijozlar','user',num(fresh.length),`<div class="dl">Shu davrdagilarning ${pct(fresh.length,now.size)}i</div>`)}${stat('Qayta xarid qilganlar','refresh',pct(multi,C.length),`<div class="dl">Butun vaqt: ${multi} / ${C.length} mijoz</div>`)}${stat('60 kundan beri yo\'q','clock-circle',num(old),'<div class="dl">Eslatish uchun yaxshi payt</div>')}</div>
+  <div class="g2">${box("Yangi va qaytgan, so'm", L.length?bars([['Birinchi buyurtmalar',sumOf(a),a.length+' ta buyurtma'],['Qayta buyurtmalar',sumOf(b),b.length+' ta buyurtma']]):NO)}${box('Mijoz necha marta xarid qilgan', C.length?bars(spb.map(([n,l])=>[l,C.filter(c=>n<4?c.count===n:c.count>3).length])):NO, '<span class="muted">butun vaqt</span>')}</div>
+  ${box('Eng faol mijozlar', best.length?`<div class="scroll"><table class="tbl plain"><tr><th>Mijoz</th><th>Telefon</th><th class="r">Buyurtma</th><th class="r">Summa, so'm</th></tr>${best.map(([p,s])=>`<tr><td>${esc(nm[p])}</td><td class="n">${esc(p)}</td><td class="n r">${L.filter(o=>o.phone===p).length}</td><td class="n r">${num(s)}</td></tr>`).join('')}</table></div>`:NO, '<a href="#customers">Barcha mijozlar</a>')}
+  <p class="muted">Telegram orqali saytga ${S.users.length} kishi kirgan. Mijozlar telefon raqami bo'yicha ajratiladi.</p>`; };
+A.sayt = (sp, L, P) => { const keys = Object.keys(ST).sort(); if (!keys.length) return none("Tashriflar hali yig'ilmagan. Saytga birinchi mijoz kirgach shu yerda ko'rinadi.");
+  const W = web(sp.from,sp.to), pw = sp.pf!=null && keys[0] <= dkey(sp.pf) ? web(sp.pf,sp.pt) : null, u = W.u.visit||0, O = L.concat().filter(o => dkey(o.ts) >= keys[0]).length, SR = {telegram:'Telegram',instagram:'Instagram',google:'Google',boshqa:'Boshqa saytlar',togridan:"To'g'ridan-to'g'ri"}, M = prods();
+  const st = [['Saytga kirdi',u],['Atirni ochdi',W.u.view||0],["Savatga qo'shdi",W.u.cart||0],['Buyurtma berdi',O]], vw = Object.entries(W.p).filter(x=>M.has(x[0])).sort((a,b)=>b[1][0]-a[1][0]).slice(0,10), sold = Object.fromEntries(group(lines(L), i=>i.id, i=>i.qty)), pts = sp.days>1 ? series(sp, (a,b)=>web(a,b).u.visit||0) : null;
+  return `<div class="stats">${stat('Tashrif buyuruvchilar','eye',num(u),delta(u,pw&&(pw.u.visit||0),vs))}${stat("Atir ko'rishlar",'perfume',num(W.n.view||0),delta(W.n.view||0,pw&&(pw.n.view||0),vs))}${stat("Savatga qo'shishlar",'cart-plus',num(W.n.cart||0),delta(W.n.cart||0,pw&&(pw.n.cart||0),vs))}${stat('Buyurtmaga aylanish','bag-4',pct(O,u),`<div class="dl">${O} buyurtma / ${num(u)} kishi</div>`)}</div>
+  ${box("Mijoz yo'li", `<div class="fun">${st.map(([l,v],i)=>`<div><span class="muted">${l}</span><b>${num(v)}</b><div class="trk"><div style="width:${u?Math.min(100,v/u*100):0}%"></div></div><span class="muted">${i?`kirganlarning ${pct(v,u)}i`:'100%'}</span></div>`).join('')}</div>`)}
+  ${pts?box('Kunlik tashriflar', line(pts, v=>num(v)+' kishi', 'Kunlik tashriflar', !!pw, num) + table(['Sana','Kirganlar',...(pw?['Oldingi davr']:[])], pts.map(p=>[p.l,num(p.v),...(pw?[num(p.p)]:[])]).reverse())):''}
+  <div class="g2">${box('Qayerdan kelgan', bars(Object.entries(W.src).map(([k,v])=>[SR[k],v]).sort((a,b)=>b[1]-a[1])))}${box('Qurilma', u?bars([['Telefon',W.tel],['Kompyuter',u-W.tel]]):NO)}</div>
+  ${box("Eng ko'p ko'rilgan atirlar", vw.length?`<div class="scroll"><table class="tbl plain"><tr><th>Nomi</th><th class="r">Ko'rilgan</th><th class="r">Savatga</th><th class="r">Sotilgan, dona</th></tr>${vw.map(([id,[a,b]])=>`<tr><td>${esc(M.get(id).name)}</td><td class="n r">${num(a)}</td><td class="n r">${num(b)}</td><td class="n r">${sold[id]||0}</td></tr>`).join('')}</table></div>`:NO)}
+  <p class="muted">Tashriflar ${dm(keys[0]+'T00:00')} dan beri hisoblanadi. Bir qurilma bir kunda bir marta sanaladi, paneldan kirgan xodimlar hisobga olinmaydi.</p>`; };
 
 // ---- buyurtmalar
-function drawOrders(){
-  const done = S.orders.filter(o => o.status !== 'bekor');
-  const today = new Date().toDateString();
-  const list = S.orders.filter(o => oFilter==='hammasi' || (oFilter==='ochiq' ? (o.status==='yangi'||o.status==='tasdiqlandi') : o.status===oFilter)).slice().reverse();
-  $('#view').innerHTML = `<h1>Buyurtmalar</h1><p class="sub">Yangi buyurtma kelganda Telegramga ham xabar boradi.</p>
-    ${S.bot.on && S.bot.chat ? '' : `<div class="note">${S.bot.on ? "Bot ishlayapti, lekin buyurtmalar keladigan chat ko'rsatilmagan: botga /id deb yozing va chiqqan raqamni server/.env fayliga ADMIN_CHAT_ID qilib yozing." : "Telegram bot ulanmagan: server/.env fayliga BOT_TOKEN yozing. Hozir buyurtmalar faqat shu panelda ko'rinadi."}</div>`}
-    <div class="stats">
-      <div class="stat"><b>${S.orders.filter(o=>o.status==='yangi').length}</b><span>Yangi buyurtma</span></div>
-      <div class="stat"><b>${S.orders.filter(o=>new Date(o.ts).toDateString()===today).length}</b><span>Bugun</span></div>
-      <div class="stat"><b>${done.length}</b><span>Jami (bekor qilinmagan)</span></div>
-      <div class="stat"><b>${fmt(done.reduce((a,o)=>a+o.total,0)).replace(" so'm",'')}</b><span>Savdo, so'm</span></div>
-    </div>
-    <div class="filters">${[['ochiq','Ochiq'],['yangi','Yangi'],['tasdiqlandi','Tasdiqlangan'],['yetkazildi','Yetkazilgan'],['bekor','Bekor qilingan'],['hammasi','Hammasi']].map(([k,l])=>`<button type="button" data-of="${k}" aria-pressed="${oFilter===k}">${l}</button>`).join('')}</div>
-    ${list.length ? list.map(o => `<div class="card">
-      <div class="row"><div><b>${esc(o.no)}</b> · <span class="pill ${o.status}">${STATUS[o.status]}</span><div class="muted">${date(o.ts)}</div></div><b style="font-size:17px">${fmt(o.total)}</b></div>
-      <div style="margin-top:8px"><b>${esc(o.name)}</b> · <a href="tel:${esc(o.phone)}">${esc(o.phone)}</a>${o.tg&&o.tg.username?` · <a href="https://t.me/${esc(o.tg.username)}" target="_blank">@${esc(o.tg.username)}</a>`:''}</div>
-      <ul class="items">${o.items.map(i=>`<li>${esc(i.title)} <span class="muted">(${esc(i.detail)})</span> × ${i.qty} = ${fmt(i.price*i.qty)}</li>`).join('')}</ul>
-      <div class="muted">${esc(o.ship.label)}${o.ship.region?' ('+esc(o.ship.region)+')':''}${o.ship.addr?', '+esc(o.ship.addr):''} · yetkazish ${o.ship.price?fmt(o.ship.price):'bepul'}</div>
-      ${o.note?`<div class="muted">Izoh: ${esc(o.note)}</div>`:''}
-      <div class="acts">
-        ${o.status==='yangi'?`<button class="btn" data-st="${o.no}:tasdiqlandi">Tasdiqlash</button>`:''}
-        ${o.status==='tasdiqlandi'?`<button class="btn" data-st="${o.no}:yetkazildi">Yetkazildi</button>`:''}
-        ${o.status==='yangi'||o.status==='tasdiqlandi'?`<button class="btn danger" data-st="${o.no}:bekor">Bekor qilish</button>`:''}
-        ${o.status==='bekor'||o.status==='yetkazildi'?`<button class="btn ghost" data-st="${o.no}:yangi">Qayta ochish</button>`:''}
-      </div></div>`).join('') : `<div class="card muted">Bu bo'limda buyurtma yo'q.</div>`}`;
+const OF = {ochiq:o=>o.status==='yangi'||o.status==='tasdiqlandi', tolanmagan:o=>o.status==='yetkazildi'&&!o.tolov, hammasi:()=>true};
+const oIn = k => S.orders.filter(OF[k] || (o=>o.status===k));
+const oList = () => oIn(oF).filter(o => !oQ || [o.no,o.name,o.phone,o.phone.replace(/\D/g,''),...o.items.map(i=>i.title+' '+i.detail)].join(' ').toLowerCase().includes(oQ.toLowerCase())).reverse();
+V.orders = () => `<div class="head"><div><h1>Buyurtmalar</h1><p class="sub">Yangi buyurtma kelganda Telegramga ham xabar boradi.</p></div><button type="button" class="btn outline" data-csv="orders">${ic('download-minimalistic',18)}CSV yuklash</button></div>
+  ${S.bot.on && S.bot.chat ? '' : `<div class="note">${ic('danger-triangle')}<span>Telegram hali to'liq ulanmagan, buyurtmalar faqat shu panelda ko'rinadi.${own()?' <a href="#bot">Ulash</a>':''}</span></div>`}
+  <div class="tools">${chips('of',[['ochiq','Ochiq'],['yangi','Yangi'],['tasdiqlandi','Tasdiqlangan'],['yetkazildi','Yetkazilgan'],['tolanmagan',"To'lanmagan"],['bekor','Bekor qilingan'],['hammasi','Hammasi']].map(([k,l])=>[k,`${l} ${oIn(k).length}`]),oF)}</div>
+  <div class="tools">${search('o','Raqam, ism, telefon yoki atir',oQ)}</div><div id="list">${oCards()}</div>`;
+const oCards = () => oList().map(o => `<article class="card"><div class="oh"><b>${o.no}</b>${pill(o.status)}<span class="pill ${o.tolov?'tasdiqlandi':'yetkazildi'}">${PAY[o.tolov||'']}</span><span class="muted">${date(o.ts)}</span></div>
+  <div class="ord"><div><b style="font-weight:500">${esc(o.name)}</b><div><a class="num" href="tel:${esc(o.phone)}">${esc(o.phone)}</a>${o.tg&&o.tg.username?` · <a href="https://t.me/${esc(o.tg.username)}" target="_blank" rel="noopener">@${esc(o.tg.username)}</a>`:''}</div><div class="muted">${esc(o.ship.label)}${o.ship.region?' ('+esc(o.ship.region)+')':''}${o.ship.addr?', '+esc(o.ship.addr):''}</div></div>
+  <ul class="its">${o.items.map(i=>`<li>${esc(i.title)} <span class="muted">${esc(i.detail)} · ${i.qty} dona · <span class="num">${num(i.price*i.qty)}</span></span></li>`).join('')}</ul>
+  <div class="sum"><b class="num">${fmt(o.total)}</b><div class="muted">yetkazish ${o.ship.price?num(o.ship.price):'bepul'}${o.chegirma?'<br>chegirma '+num(o.chegirma):''}</div></div></div>
+  ${o.note?`<p class="muted" style="margin:12px 0 0">Mijoz izohi: ${esc(o.note)}</p>`:''}${o.izoh?`<p class="muted" style="margin:6px 0 0">Ichki izoh: ${esc(o.izoh)}</p>`:''}
+  <div class="of"><div class="acts">${o.status==='yangi'?`<button class="btn" data-st="${o.no}:tasdiqlandi">${ic('check',18)}Tasdiqlash</button>`:''}${o.status==='tasdiqlandi'?`<button class="btn" data-st="${o.no}:yetkazildi">${ic('delivery',18)}Yetkazildi</button>`:''}<button class="btn outline" data-oopen="${o.no}">${oOpen===o.no?'Yopish':'Tahrirlash'}</button></div>
+  ${OF.ochiq(o)?`<button class="btn danger" data-st="${o.no}:bekor" data-sure>Bekor qilish</button>`:`<button class="btn outline" data-st="${o.no}:yangi">Qayta ochish</button>`}</div>
+  ${oOpen===o.no?`<form class="form" data-form="order" data-no="${o.no}" style="margin-top:16px"><label>To'lov<select name="tolov">${opts(Object.entries(PAY),o.tolov||'')}</select></label>${inp('Manzil','addr',o.ship.addr)}${inp("Yetkazish, so'm",'yetkazish',o.ship.price,'type="number" min="0"')}${inp("Chegirma, so'm",'chegirma',o.chegirma||0,'type="number" min="0"')}${area("Ichki izoh (mijoz ko'rmaydi)",'izoh',o.izoh,2)}
+    ${(o.log||[]).length?`<div class="wide muted">${o.log.map(l=>`${date(l.ts)} · ${esc(l.who)} · ${esc(l.what)}`).join('<br>')}</div>`:''}<div class="wide">${saveBar()}</div></form>`:''}</article>`).join('') || none(oQ ? "Hech narsa topilmadi. Qidiruvni qisqartiring." : "Bu bo'limda buyurtma yo'q.");
+
+// ---- mijozlar
+const CF = {hammasi:()=>true, doimiy:c=>c.count>1, uzoq:c=>c.idle>60, telegram:c=>c.user};
+function customers(q=cQ){ const m = new Map(), get = (ph,name) => { if(!m.has(ph)) m.set(ph,{phone:ph,name,orders:[],total:0,count:0,idle:0}); return m.get(ph); };
+  for (const o of S.orders) { const c = get(o.phone,o.name); c.name=o.name; c.orders.push(o); if(good(o)) { c.total+=o.total; c.count++; c.idle=(Date.now()-new Date(o.ts))/DAY; } }
+  for (const u of S.users) if (u.phone) { const c = get(u.phone,u.name); c.user=u; }
+  return [...m.values()].map(c=>({...c,note:S.notes[c.phone]||''})).filter(c=>!q||(c.name+c.phone+c.note).toLowerCase().includes(q.toLowerCase())).sort((a,b)=>b.total-a.total); }
+const cList = () => customers().filter(CF[cF]);
+V.customers = () => { const l = customers(''); return `<div class="head"><div><h1>Mijozlar</h1><p class="sub">Buyurtma berganlar va Telegram orqali kirganlar.</p></div><button class="btn outline" type="button" data-csv="customers">${ic('download-minimalistic',18)}CSV yuklash</button></div>
+  <div class="tools">${chips('cf',[['hammasi','Hammasi'],['doimiy','Doimiy (2+ xarid)'],['uzoq',"60 kundan beri yo'q"],['telegram','Telegram orqali kirgan']].map(([k,t])=>[k,`${t} ${l.filter(CF[k]).length}`]),cF)}</div><div class="tools">${search('c','Ism, telefon yoki izoh',cQ)}</div><div id="list">${cRows()}</div>`; };
+const cRows = () => { const l = cList(); return l.length ? `<div class="scroll"><table class="tbl"><tr><th>Mijoz</th><th>Telefon</th><th class="r">Buyurtma</th><th class="r">Jami xarid</th><th>Oxirgisi</th><th>Izoh</th><th></th></tr>${l.map(c=>`<tr><td><b style="font-weight:500">${esc(c.name)}</b>${c.user?`<div class="muted">Telegram${c.user.username?' @'+esc(c.user.username):''}</div>`:''}</td><td class="n"><a href="tel:${esc(c.phone)}">${esc(c.phone)}</a></td><td class="n r">${c.count}</td><td class="n r">${num(c.total)}</td><td class="n">${c.orders.length?date(c.orders.at(-1).ts).slice(0,10):'—'}</td><td>${esc(c.note)}</td><td class="r"><button class="btn outline" data-copen="${esc(c.phone)}">${cOpen===c.phone?'Yopish':'Ochish'}</button></td></tr>
+  ${cOpen===c.phone?`<tr><td colspan="7">${c.orders.slice().reverse().map(o=>`<div style="margin-bottom:8px">${o.no} · ${date(o.ts)} · ${STATUS[o.status]} · ${fmt(o.total)}<div class="muted">${esc(o.items.map(i=>i.title+' ('+i.detail+') × '+i.qty).join(', '))}</div></div>`).join('')||'<span class="muted">Hali buyurtma bermagan.</span>'}<form class="card" data-form="cnote" data-phone="${esc(c.phone)}" style="margin:10px 0 0">${area('Izoh (didi, tug\'ilgan kuni va hokazo)','note',c.note,2)}${saveBar()}</form></td></tr>`:''}`).join('')}</table></div>` : none("Mijoz topilmadi. Qidiruvni qisqartiring yoki filtrni olib tashlang."); };
+
+function csv(kind){
+  const rows = kind==='orders' ? [['Raqam','Sana','Holat',"To'lov",'Mijoz','Telefon','Mahsulotlar','Qabul','Manzil','Yetkazish','Chegirma','Jami'],...oList().map(o=>[o.no,date(o.ts),STATUS[o.status],PAY[o.tolov||''],o.name,o.phone,o.items.map(i=>`${i.title} (${i.detail}) x${i.qty}`).join('; '),o.ship.label,[o.ship.region,o.ship.addr].filter(Boolean).join(', '),o.ship.price,o.chegirma||0,o.total])]
+    : [['Mijoz','Telefon','Telegram','Buyurtmalar','Jami xarid','Izoh'],...cList().map(c=>[c.name,c.phone,c.user?.username||'',c.orders.length,c.total,c.note])];
+  const cell = v => { v = String(v ?? ''); if (/^[=+\-@\t]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g,'""') + '"'; };
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + rows.map(r=>r.map(cell).join(';')).join('\r\n')], {type:'text/csv'})); a.download = `maleton-${kind==='orders'?'buyurtmalar':'mijozlar'}.csv`; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),5000);
 }
 
-// ---- mijozlar (buyurtmalardan yig'iladi)
-function drawCustomers(){
-  const map = new Map();
-  for (const o of S.orders) { const c = map.get(o.phone) || {phone:o.phone, name:o.name, orders:[], total:0}; c.name = o.name; c.orders.push(o); if (o.status!=='bekor') c.total += o.total; map.set(o.phone, c); }
-  const list = [...map.values()].sort((a,b) => b.total - a.total);
-  $('#view').innerHTML = `<h1>Mijozlar</h1><p class="sub">${list.length} ta mijoz. Har birining xarid tarixi buyurtmalardan avtomatik yig'iladi.</p>
-    ${list.length ? `<div class="scroll"><table class="tbl"><tr><th>Mijoz</th><th>Telefon</th><th>Buyurtmalar</th><th>Jami xarid</th><th>Oxirgi buyurtma</th><th>Nimalar olgan</th></tr>
-    ${list.map(c => { const last = c.orders[c.orders.length-1]; const names = [...new Set(c.orders.flatMap(o=>o.items.map(i=>i.title)))];
-      return `<tr><td><b>${esc(c.name)}</b></td><td class="n"><a href="tel:${esc(c.phone)}">${esc(c.phone)}</a></td><td class="n">${c.orders.length}</td><td class="n">${fmt(c.total)}</td><td class="n">${date(last.ts)}</td><td class="muted">${esc(names.slice(0,5).join(', '))}${names.length>5?' va yana '+(names.length-5):''}</td></tr>`; }).join('')}</table></div>` : `<div class="card muted">Hali mijozlar yo'q. Birinchi buyurtmadan keyin shu yerda ko'rinadi.</div>`}`;
-}
+// ---- katalog
+const pImg = p => p.img || (p.id ? 'img/originals/'+p.id+'.webp' : '');
+const pList = () => (pKind==='klassika' ? S.klassika.slice().reverse() : S.originals).filter(p=>!pQ||(p.name+' '+(p.brand||'')).toLowerCase().includes(pQ.toLowerCase()));
+V.products = () => editing ? editor() : `<div class="head"><div><h1>Katalog</h1><p class="sub">Ro'yxat saytdagi tartibda. O'zgarishlar saytda darhol ko'rinadi.</p></div><button class="btn" data-newp type="button">${ic('add',18)}Yangi atir</button></div>
+  <div class="tools">${chips('pk',[['klassika',`Klassika ${S.klassika.length}`],['originals',`Mualliflik ${S.originals.length}`]],pKind)}${search('p','Nomi yoki brend',pQ)}</div>
+  <details class="card"><summary style="margin:0">Narxlarni birdaniga o'zgartirish</summary><form data-form="bulk" style="margin-top:12px"><div class="rw">${inp('Foiz (masalan 10 yoki -5)','percent','','type="number" step="0.5" required')}<label class="chk"><input type="checkbox" name="only"> Faqat qidiruvda chiqqanlar</label><button class="btn" type="submit" data-sure>Qo'llash</button></div><span class="err"></span><p class="muted">${pKind==='klassika'?'Klassika':'Mualliflik'} bo'limiga qo'llanadi. 1 000 so'mgacha yaxlitlanadi.</p></form></details><div id="list">${pRows()}</div>`;
+const pRows = () => `<div class="scroll"><table class="tbl"><tr><th></th><th>Nomi</th>${S.settings.sizes.map(m=>`<th>${m} ml</th>`).join('')}<th>Holat</th><th></th></tr>${pList().map(p=>`<tr><td><img src="/${esc(pImg(p))}" alt="" loading="lazy"></td><td><b>${esc(p.name)}</b><div class="muted">${esc(p.brand||'Maleton')}</div></td>${S.settings.sizes.map(m=>`<td class="n">${p.prices[m]?num(p.prices[m]):'—'}</td>`).join('')}
+  <td>${p.hidden?'<span class="pill bekor">Yashirin</span>':p.tugagan?'<span class="pill yangi">Tugagan</span>':'<span class="pill tasdiqlandi">Sotuvda</span>'}${p.yangi?' <span class="pill yetkazildi">Yangi</span>':''}</td><td style="white-space:nowrap">${pQ?'':`<button class="ib" data-pmv="${esc(p.id)}:-1" aria-label="Yuqoriga">${ic('alt-arrow-up',18)}</button> <button class="ib" data-pmv="${esc(p.id)}:1" aria-label="Pastga">${ic('alt-arrow-down',18)}</button> `}<button class="btn outline" data-edit="${esc(p.id)}">Tahrirlash</button></td></tr>`).join('')}</table></div>`;
+const noteRow = (n='',img='') => `<div class="rw"><label>Nota<input name="n" value="${esc(n)}" maxlength="40"></label>${pKind==='originals'?`<label>Rasmi<select name="img" data-ing><option value="">Rasmsiz</option>${opts(S.noteImages.map(x=>[x,x.replace(/_/g,' ')]),img)}${img.startsWith('img/')?`<option value="${esc(img)}" selected>Yuklangan rasm</option>`:''}</select></label><label>Yangi rasm<input type="file" data-up="note" accept="image/png,image/webp,image/jpeg"></label>`:''}${mv}</div>`;
+function editor(){ const p = editing, kl = pKind==='klassika'; return `<button class="back" type="button" data-cancel>${ic('arrow-left',18)}Katalogga qaytish</button><h1>${p.id?esc(p.name):'Yangi atir'}</h1><p class="sub">${kl?'Klassika':'Mualliflik kolleksiyasi'}</p><form data-form="product">
+  <fieldset><legend>Asosiy</legend><div class="form">${inp('Nomi','name',p.name,'required maxlength="80"')}${kl?inp('Brend (ilhom manbai)','brand',p.brand,'maxlength="80"'):''}<label>Kim uchun<select name="gender">${opts([['uniseks','Uniseks'],['erkak','Erkaklar'],['ayol','Ayollar']],p.gender)}</select></label><label>Hid oilasi<select name="oila">${opts(OILA,p.oila||'')}</select></label>${inp('Davlat','country',p.country)}${inp('Parfyumer','perfumer',p.perfumer)}${inp('Yil','year',p.year,'type="number" min="1700" max="2100"')}${area('Tavsif','desc',p.desc,4)}</div></fieldset>
+  <fieldset><legend>Rasm</legend>${upBox(kl?"Atir rasmi (tik, 4:5)":"Idish rasmi (foni shaffof PNG yoki WEBP)",'img',pImg(p))}</fieldset>
+  <fieldset><legend>Narxlar, so'm</legend><div class="prices">${S.settings.sizes.map(m=>`<label>${m} ml<input name="p${m}" type="number" min="0" inputmode="numeric" value="${p.prices[m]||''}"></label>`).join('')}</div><p class="muted">Bo'sh qoldirilgan hajm sotilmaydi.</p></fieldset>
+  <fieldset><legend>Notalar</legend><div class="rows" id="notes">${(p.notes||[]).map((n,i)=>noteRow(n,(p.ing||[])[i]||'')).join('')}</div><button class="btn outline" type="button" data-addrow="notes" style="margin-top:10px">${ic('add',18)}Nota qo'shish</button>${kl?'':'<p class="muted">Idish atrofida dastlabki 5 ta rasm ko\'rinadi.</p>'}</fieldset>
+  ${kl&&S.kontent.toifalar.length?`<fieldset><legend>Toifalar</legend><div class="checks">${S.kontent.toifalar.map(t=>chk(t.name,'toifa',(p.toifa||[]).includes(t.id),t.id)).join('')}</div></fieldset>`:''}
+  <fieldset><legend>Holat</legend><div class="checks">${chk('"Yangi" belgisi','yangi',p.yangi)}${chk('Tugagan (ko\'rinadi, lekin sotilmaydi)','tugagan',p.tugagan)}${chk('Saytda yashirish','hidden',p.hidden)}</div></fieldset>
+  ${saveBar('Saqlash',`${p.id?'<button class="btn danger" type="button" data-delp data-sure>Butunlay o\'chirish</button>':''}`)}</form>`; }
+V.cats = () => `<h1>Toifalar</h1><p class="sub">Klassika katalogida qo'shimcha filtr bo'lib chiqadi, masalan "Yozgi" yoki "Kechki". Atirni tahrirlab, toifaga biriktiring.</p><form data-form="cats"><fieldset><div class="rows" id="toifalar">${S.kontent.toifalar.map(catRow).join('')}</div><button class="btn outline" type="button" data-addrow="toifalar" style="margin-top:10px">${ic('add',18)}Toifa qo'shish</button></fieldset>${saveBar()}</form><p class="muted">Atiri yo'q toifa saytda ko'rinmaydi.</p>`;
+const catRow = (t={}) => `<div class="rw"><input type="hidden" name="id" value="${esc(t.id)}"><label>Nomi${t.id?` (${S.klassika.filter(p=>(p.toifa||[]).includes(t.id)).length} ta atir)`:''}<input name="name" value="${esc(t.name)}" maxlength="40"></label>${mv}</div>`;
 
-// ---- mahsulotlar
-function drawProducts(){
-  if (editing) return drawEditor();
-  const list = S[pKind].filter(p => !pQuery || (p.name+' '+(p.brand||'')).toLowerCase().includes(pQuery.toLowerCase()));
-  $('#view').innerHTML = `<h1>Mahsulotlar</h1><p class="sub">Narx yoki tavsifni o'zgartirsangiz, saytda darhol yangilanadi.</p>
-    <div class="row" style="margin-bottom:14px;align-items:center">
-      <div class="filters" style="margin:0"><button type="button" data-pk="klassika" aria-pressed="${pKind==='klassika'}">Klassika (${S.klassika.length})</button><button type="button" data-pk="originals" aria-pressed="${pKind==='originals'}">Mualliflik (${S.originals.length})</button></div>
-      <div style="display:flex;gap:8px;flex:1;max-width:520px"><input id="pq" type="search" placeholder="Nomi yoki brend bo'yicha qidirish" value="${esc(pQuery)}">${pKind==='klassika'?'<button class="btn" id="newP" style="white-space:nowrap">Yangi atir</button>':''}</div>
-    </div>
-    <div class="scroll"><table class="tbl"><tr><th></th><th>Nomi</th><th>10 ml</th><th>20 ml</th><th>30 ml</th><th>50 ml</th><th>100 ml</th><th>Holat</th><th></th></tr>
-    ${list.map(p => `<tr><td><img src="/${esc(p.img || 'img/originals/'+p.id+'.webp')}" alt="" loading="lazy"></td><td><b>${esc(p.name)}</b><div class="muted">${esc(p.brand||'Maleton')}</div></td>
-      ${['10','20','30','50','100'].map(ml=>`<td class="n">${p.prices[ml]?fmt(p.prices[ml]).replace(" so'm",''):'—'}</td>`).join('')}
-      <td>${p.hidden?'<span class="pill bekor">Yashirin</span>':'<span class="pill tasdiqlandi">Sotuvda</span>'}</td><td><button class="btn ghost" data-edit="${esc(p.id)}">Tahrirlash</button></td></tr>`).join('')}</table></div>`;
-}
-function drawEditor(){
-  const p = editing.p, isNew = !p.id;
-  $('#view').innerHTML = `<h1>${isNew ? 'Yangi atir' : esc(p.name)}</h1><p class="sub">${pKind==='klassika'?'Klassika':'Mualliflik kolleksiyasi'}</p>
-    <form class="card form" id="pf">
-      <label>Nomi<input name="name" value="${esc(p.name)}" required></label>
-      ${pKind==='klassika'?`<label>Brend (ilhom manbai)<input name="brand" value="${esc(p.brand)}"></label>`:'<span></span>'}
-      <label>Kim uchun<select name="gender">${[['uniseks','Uniseks'],['erkak','Erkaklar'],['ayol','Ayollar']].map(([v,l])=>`<option value="${v}"${p.gender===v?' selected':''}>${l}</option>`).join('')}</select></label>
-      <label>Davlat<input name="country" value="${esc(p.country||'')}"></label>
-      <label class="wide">Notalar (vergul bilan)<input name="notes" value="${esc((p.notes||[]).join(', '))}"></label>
-      <label class="wide">Tavsif<textarea name="desc" rows="4">${esc(p.desc||'')}</textarea></label>
-      <div class="wide"><div style="font-size:13px;font-weight:500;margin-bottom:4px">Narxlar, so'm (bo'sh qoldirilgan hajm sotilmaydi)</div>
-        <div class="prices">${['10','20','30','50','100'].map(ml=>`<label>${ml} ml<input name="p${ml}" type="number" min="0" step="1000" inputmode="numeric" value="${p.prices&&p.prices[ml]||''}"></label>`).join('')}</div></div>
-      ${pKind==='klassika'?`<label class="wide">Rasm ${isNew?'(majburiy)':"(o'zgartirish uchun yangisini tanlang)"}<input name="image" type="file" accept="image/jpeg,image/png,image/webp"></label>`:''}
-      <label class="wide" style="flex-direction:row;align-items:center;gap:8px"><input name="hidden" type="checkbox" style="width:auto"${p.hidden?' checked':''}> Saytda yashirish (sotuvdan olish)</label>
-      <div class="wide err" id="pErr"></div>
-      <div class="wide acts"><button class="btn" type="submit">Saqlash</button><button class="btn ghost" type="button" id="pCancel">Bekor qilish</button></div>
-    </form>`;
-}
-const fileToDataURL = f => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(f); });
+// ---- narxlar
+const botRow = (b={price:0,min:0}) => `<div class="rw"><input type="hidden" name="id" value="${esc(b.id)}">${inp('Nomi','name',b.name,'maxlength="40"')}${inp('Izoh','note',b.note,'maxlength="80"')}${inp("Narxi, so'm",'price',b.price,'type="number" min="0"')}${inp('Necha ml dan','min',b.min,'type="number" min="0"')}${b.id==='standart'?'':mv}</div>`;
+V.prices = () => { const s = S.settings; return `<h1>Narx va yetkazish</h1><p class="sub">Atir narxlari "Katalog" bo'limida.</p><form data-form="settings">
+  <fieldset><legend>Qabul qilish usullari</legend><div class="rows" id="delivery">${Object.entries(s.delivery).map(([k,d])=>`<div class="rw"><input type="hidden" name="k" value="${k}">${inp('Nomi','label',d.label)}${inp("Narxi, so'm",'price',d.price,'type="number" min="0"')}${chk('Yoqilgan','on',!d.off)}</div>`).join('')}</div></fieldset>
+  <fieldset><legend>Idishlar</legend><div class="rows" id="bottles">${s.bottles.map(botRow).join('')}</div><button class="btn outline" type="button" data-addrow="bottles" style="margin-top:10px">${ic('add',18)}Idish qo'shish</button></fieldset>
+  <fieldset><legend>Hajmlar va sovg'alar</legend><div class="form">${inp('Sotiladigan hajmlar, ml (vergul bilan)','sizes',s.sizes.join(', '))}${inp("Namuna to'plami (3 × 2 ml), so'm",'namuna',s.gifts.namuna,'type="number" min="0"')}${inp('Sertifikat summalari (vergul bilan)','sert',s.gifts.sertifikat.join(', '))}</div><p class="muted">Hajm olib tashlansa, atirlardagi shu hajm narxi ham o'chadi. Sovg'a qutisi 30 ml, juftlik to'plami 50 ml narxidan hisoblanadi.</p></fieldset>${saveBar()}</form>`; };
 
-// ---- sozlamalar
-function drawSettings(){
-  const s = S.settings;
-  $('#view').innerHTML = `<h1>Sozlamalar</h1><p class="sub">Yetkazish, idish va sovg'a narxlari.</p>
-    <form class="card form" id="sf">
-      ${Object.entries(s.delivery).map(([k,d])=>`<label>${esc(d.label)}, so'm<input name="d_${k}" type="number" min="0" step="1000" value="${d.price}"></label>`).join('')}
-      ${s.bottles.map(b=>`<label>Idish: ${esc(b.name)}, so'm<input name="b_${b.id}" type="number" min="0" step="1000" value="${b.price}"></label>`).join('')}
-      <label>Namuna to'plami (3 × 2 ml), so'm<input name="namuna" type="number" min="0" step="1000" value="${s.gifts.namuna}"></label>
-      <label>Sertifikat summalari (vergul bilan)<input name="sert" value="${s.gifts.sertifikat.join(', ')}"></label>
-      <div class="wide err" id="sErr"></div>
-      <div class="wide acts"><button class="btn" type="submit">Saqlash</button></div>
-    </form>`;
-}
+// ---- sayt mazmuni
+const SEC = [['mualliflik','Mualliflik kolleksiyasi','mualliflik'],['sovga',"Sovg'alar",'sovgalar'],['maslahat','Atir maslahatchisi','maslahat'],['klassika','Klassika','klassika'],['refil','Refil xizmati','refil'],['fikrlar','Mijozlar videolari','fikrlar']];
+const LBL = {eyebrow:'Kichik yozuv',title:'Sarlavha',text:'Matn',page:"Sovg'alar sahifasidagi matn",lead:'Kirish matni'};
+const pairRow = f => `<div class="rw">${inp('Sarlavha','b',f.b,'maxlength="80"')}${inp('Izoh','t',f.t,'maxlength="160"')}</div>`;
+const pad = (a,n) => [...a,...Array(n).fill({})].slice(0,n);
+V.content = () => { const c = S.kontent, A = c.aloqa; return `<h1>Sayt mazmuni</h1><p class="sub">Oltin rangda ajratish uchun so'zni yulduzcha ichiga oling: *noyob*</p><form data-form="content">
+  <fieldset><legend>Bosh ekran</legend><div class="form">${inp(LBL.eyebrow,'hero.eyebrow',c.hero.eyebrow)}${inp(LBL.title,'hero.title',c.hero.title,'required')}${area(LBL.lead,'hero.lead',c.hero.lead)}${[0,1,2].map(i=>`<label>${i+1}-idish<select name="shelf">${opts([['','Avtomatik'],...S.originals.map(p=>[p.id,p.name])],c.hero.shelf[i])}</select></label>`).join('')}</div><h2 style="margin:22px 0 12px">Afzalliklar qatori</h2><div class="rows" id="facts">${pad(c.facts,4).map(pairRow).join('')}</div></fieldset>
+  ${SEC.map(([k,l,h])=>`<fieldset><legend>${l}</legend>${chk("Saytda ko'rsatish",'show',!c.yashirin.includes(h),h)}<div class="form" style="margin-top:10px">${['eyebrow','title','text','page'].filter(t=>c[k][t]!=null).map(t=>t==='text'||t==='page'?area(LBL[t],k+'.'+t,c[k][t],2):inp(LBL[t],k+'.'+t,c[k][t])).join('')}</div>${k==='refil'?`<h2 style="margin:22px 0 12px">Qadamlar</h2><div class="rows" id="steps">${pad(c.refil.steps,3).map(pairRow).join('')}</div>`:''}</fieldset>`).join('')}
+  <fieldset><legend>Aloqa</legend><div class="form">${[['phone1','1-telefon'],['phone2','2-telefon'],['telegram','Telegram username'],['instagram','Instagram havolasi'],['map','Yandex Xarita havolasi'],['address','Manzil'],['landmark',"Mo'ljal"],['hours','Ish vaqti'],['pay',"Savatdagi to'lov izohi"]].map(([k,l])=>inp(l,'aloqa.'+k,A[k])).join('')}${area("Do'kon haqida (sayt pastida)",'aloqa.about',A.about,2)}</div></fieldset>${saveBar()}</form>`; };
+V.gifts = () => `<h1>Sovg'alar</h1><p class="sub">Narxlar "Narx va yetkazish" bo'limida.</p><form data-form="gifts">${S.kontent.sovgalar.map(g=>`<fieldset data-gift="${g.id}"><legend>${esc(g.name)}</legend>${chk("Saytda ko'rsatish",'on',!g.hidden)}<div style="margin:12px 0">${upBox('Rasm (kvadrat)','img',g.img)}</div><div class="form">${inp('Nomi','name',g.name)}${inp('Kartadagi izoh','meta',g.meta)}${inp('Sahifadagi izoh','sub',g.sub)}${inp('Tugma matni','cta',g.cta)}${inp('Narx haqida izoh','note',g.note)}${area("Qanday ishlaydi (har qator bitta qadam, 3 tagacha)",'how',g.how.join('\n'))}</div></fieldset>`).join('')}${saveBar()}</form>`;
+const reelRow = (r={}) => `<div class="rw card" style="flex-wrap:wrap;align-items:center;margin:0">${upBox('Video (MP4)','video',r.video,'video')}${upBox('Muqova','poster',r.poster)}${inp('Ism','name',r.name,'maxlength="60"')}${inp('Kim','role',r.role,'maxlength="60"')}${mv}</div>`;
+V.reels = () => `<h1>Videolar</h1><p class="sub">Bosh sahifadagi mijozlar fikri. Muqova videodan avtomatik olinadi, xohlasangiz almashtiring. MP4, 80 MB gacha.</p><form data-form="reels"><div class="rows" id="reels">${S.kontent.reels.map(reelRow).join('')}</div><button class="btn outline" type="button" data-addrow="reels" style="margin-top:10px">${ic('add',18)}Video qo'shish</button>${saveBar()}</form>`;
 
-// ---- hodisalar
-$('#view').addEventListener('click', async e => {
-  const st = e.target.closest('[data-st]');
-  if (st) { const [no, status] = st.dataset.st.split(':'); st.disabled = true; try { await api('order-status', {no, status}); toast(`${no}: ${STATUS[status]}`); await load(); } catch (err) { if (err.message !== 'auth') toast(err.message); st.disabled = false; } return; }
-  const of = e.target.closest('[data-of]'); if (of) { oFilter = of.dataset.of; draw(); return; }
-  const pk = e.target.closest('[data-pk]'); if (pk) { pKind = pk.dataset.pk; pQuery = ''; draw(); return; }
-  const ed = e.target.closest('[data-edit]'); if (ed) { editing = {p: S[pKind].find(p => p.id === ed.dataset.edit)}; draw(); window.scrollTo(0,0); return; }
-  if (e.target.closest('#newP')) { editing = {p: {name:'', brand:'', gender:'uniseks', notes:[], prices:{}, desc:''}}; draw(); return; }
-  if (e.target.closest('#pCancel')) { editing = null; draw(); }
+// ---- xabar yuborish
+let draft = {}, cN = 0, cT;
+const WHO = [['hammasi',"Botdagi hamma foydalanuvchilar"],['xaridor','Xarid qilganlar'],['xaridsiz','Hali xarid qilmaganlar'],['doimiy','Doimiy mijozlar (2 va undan ko\'p xarid)'],['yaqinda',"So'nggi kunlarda xarid qilganlar"],['uzoq',"Anchadan beri xarid qilmaganlar"]], JINS = [['','Farqi yo\'q'],['ayol','Ayollar atiri olganlar'],['erkak','Erkaklar atiri olganlar'],['uniseks','Uniseks atir olganlar']], HUD = [['',"Farqi yo'q"],['toshkent','Toshkent (kuryer)'],['viloyat','Viloyatlar']];
+const castBody = f => ({text:f.get('text'), img:f.get('img'), btn:f.get('btn'), url:f.get('btn') ? f.get('url') : '', filter:castFilter(f)});
+const castFilter = f => Object.fromEntries(['who','kun','min','atir','jins','hudud'].map(k => [k, f.get(k)]));
+V.cast = () => { const d = draft, all = [...S.originals, ...S.klassika].slice().sort((a,b)=>a.name.localeCompare(b.name)); setTimeout(castSync); return `<h1>Xabar yuborish</h1><p class="sub">Xabar bot orqali har bir odamning shaxsiy chatiga boradi.</p>
+  ${S.bot.on?'':`<div class="note">${ic('danger-triangle')}<span>Bot ulanmagan, xabar yuborib bo'lmaydi. <a href="#bot">Botni ulash</a></span></div>`}
+  <div class="cast"><form data-form="cast"><fieldset><legend>1. Kimga</legend><div class="form"><label class="wide">Guruh<select name="who">${opts(WHO,d.who||'hammasi')}</select></label><label id="kunBox">Necha kun<input name="kun" type="number" min="1" max="3650" value="${esc(d.kun||60)}"></label>
+    <label>Qaysi atirni olgan<select name="atir">${opts([['',"Farqi yo'q"],...all.map(p=>[p.id,p.name])],d.atir||'')}</select></label><label>Kimning atirini olgan<select name="jins">${opts(JINS,d.jins||'')}</select></label><label>Hudud<select name="hudud">${opts(HUD,d.hudud||'')}</select></label>${inp("Jami xaridi kamida, so'm",'min',d.min||'','type="number" min="0" placeholder="Farqi yo\'q"')}</div><div class="cntbox" id="cnt" role="status">Hisoblanmoqda...</div></fieldset>
+  <fieldset><legend>2. Xabar</legend><div class="form">${area("Matn ({ism} o'rniga odamning ismi yoziladi)",'text',d.text,6)}<div class="wide" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">${upBox('Rasm (ixtiyoriy)','img',d.img)}<button class="btn outline" type="button" data-rmimg>Rasmni olib tashlash</button></div>${inp('Tugma matni (ixtiyoriy)','btn',d.btn,'maxlength="40" placeholder="Katalogni ochish"')}${inp('Tugma havolasi','url',d.url ?? (/^https:/.test(S.siteUrl)?S.siteUrl+'/':''),'type="url" placeholder="https://"')}</div></fieldset>
+  ${saveBar(ic('plane',18)+'Yuborish','<button class="btn outline" type="button" data-ctest>Avval o\'zimga yuborish</button>').replace('type="submit"','type="submit" data-sure id="cSend"')}</form>
+  <section class="card pv"><div class="ch"><h2>Ko'rinishi</h2></div><div id="pv"></div></section></div><div id="casts">${castRows()}</div>`; };
+const cSt = {ketmoqda:['yangi','Ketmoqda'],tugadi:['tasdiqlandi','Tugadi'],toxtatildi:['bekor',"To'xtatildi"]};
+const castWho = f => [WHO.find(w=>w[0]===f.who)[1], ['yaqinda','uzoq'].includes(f.who)&&f.kun+' kun', f.atir&&([...S.originals,...S.klassika].find(p=>p.id===f.atir)?.name||f.atir), f.jins&&JINS.find(j=>j[0]===f.jins)[1], f.hudud&&HUD.find(h=>h[0]===f.hudud)[1], f.min&&num(f.min)+" so'mdan"].filter(Boolean).join(', ');
+const castRows = () => box('Yuborilgan xabarlar', S.xabarlar.length ? `<div class="scroll"><table class="tbl plain"><tr><th>Sana</th><th>Xabar</th><th>Holat</th><th class="r">Yetib bordi</th><th class="r">Bormadi</th><th class="r">7 kunda buyurtma</th></tr>${S.xabarlar.map(x=>`<tr><td class="n">${date(x.ts).slice(0,5)}, ${date(x.ts).slice(11)}<div class="muted">${esc(x.who)}</div></td><td style="min-width:200px">${esc(x.text.slice(0,80))}${x.text.length>80?'...':''}<div class="muted">${esc(castWho(x.filter))}</div></td><td><span class="pill ${cSt[x.status][0]}">${cSt[x.status][1]}</span>${x.status==='ketmoqda'?` <button class="btn danger" type="button" data-cstop="${x.id}" data-sure>To'xtatish</button>`:''}</td><td class="n r">${num(x.ok)} / ${num(x.n)}</td><td class="n r">${x.fail+x.blocked}${x.blocked?`<div class="muted">${x.blocked} bloklagan</div>`:''}</td><td class="n r">${x.buyurtma}<div class="muted">${num(x.summa)} so'm</div></td></tr>`).join('')}</table></div>` : none("Hali xabar yuborilmagan."));
+function castSync(){ const f = $('[data-form="cast"]'); if (!f) return; const d = Object.fromEntries(new FormData(f)); draft = d; $('[data-rmimg]').hidden = !d.img; $('#kunBox').hidden = !['yaqinda','uzoq'].includes(d.who);
+  $('#pv').innerHTML = `<div class="bub">${d.img?`<img src="/${esc(d.img)}" alt="">`:''}<p>${esc((d.text||'Xabar matni shu yerda ko\'rinadi').replace(/\{ism\}/g,'Aziz'))}\n\n<span class="muted">Xabarlarni to'xtatish: /stop</span></p></div>${d.btn?`<div>${esc(d.btn)}</div>`:''}`;
+  clearTimeout(cT); cT = setTimeout(async () => { const n = ++cN; try { const r = await api('xabar-soni', castFilter(new FormData(f))); if (n !== cN || !$('#cnt')) return; $('#cnt').innerHTML = `<b>${num(r.n)} kishiga boradi</b>${r.names.length?`<div class="muted">${esc(r.names.join(', '))}${r.n>r.names.length?' va boshqalar':''}</div>`:''}${r.stop||r.blocked?`<div class="muted">Bormaydi: ${r.stop} kishi to'xtatgan, ${r.blocked} kishi botni bloklagan</div>`:''}`; const b = $('#cSend'); if (!b.classList.contains('del-on')) b.dataset.ask = `${num(r.n)} kishiga yuborilsinmi? Yana bosing`; b.disabled = !r.n || !S.bot.on; } catch (x) { if ($('#cnt')) $('#cnt').textContent = x.message; } }, 250); }
+$('#view').addEventListener('input', e => { if (e.target.closest('[data-form="cast"]')) castSync(); });
+setInterval(async () => { if (tab !== 'cast' || !S?.xabarlar?.some(x => x.status==='ketmoqda') || $('#casts .del-on')) return; try { S = await api('state'); if (tab === 'cast') $('#casts').innerHTML = castRows(); } catch (_) {} }, 3000);
+
+// ---- telegram, foydalanuvchilar
+V.bot = () => `<h1>Telegram</h1><p class="sub">Holat: ${S.bot.on?`bot ishlayapti, <a href="https://t.me/${esc(S.bot.name)}" target="_blank" rel="noopener">@${esc(S.bot.name)}</a>`:S.bot.set?'token bor, lekin bot javob bermayapti':'bot ulanmagan'}</p><form data-form="bot"><fieldset><ol><li>Telegramda @BotFather ga <b>/newbot</b> yozing va bergan tokenni shu yerga qo'ying.</li><li>Buyurtmalar keladigan odam botga (yoki bot qo'shilgan guruhga) <b>/id</b> deb yozadi.</li><li>Bot aytgan raqamni "Chat raqami" ga yozing.</li></ol><div class="form"><label>Bot tokeni<input name="token" type="password" autocomplete="off" placeholder="${S.bot.set?"Saqlangan. O'zgartirish uchun yangisini yozing":'123456:ABC...'}"></label>${inp('Chat raqami','chat',S.bot.chat,'inputmode="numeric"')}</div></fieldset>${saveBar('Saqlash va tekshirish')}</form>`;
+const ROLE = {'':'Mijoz', sotuvchi:'Sotuvchi', ega:'Admin'}; let uQ = '', uF = 'hammasi';
+const uList = () => S.users.filter(u => (uF==='hammasi' || (u.role||'mijoz')===uF) && (!uQ || (u.name+' '+(u.username||'')+' '+u.phone).toLowerCase().includes(uQ.toLowerCase()))).sort((a,b) => !!b.role-!!a.role || (a.created<b.created?1:-1));
+const uRows = () => { const l = uList(); return l.length ? `<div class="scroll"><table class="tbl"><tr><th>Foydalanuvchi</th><th>Telefon</th><th>Qo'shilgan</th><th>Bot xabarlari</th><th>Rol</th></tr>${l.slice(0,200).map(u=>`<tr><td><b style="font-weight:500">${esc(u.name)}</b>${u.username?`<div class="muted">@${esc(u.username)}</div>`:''}</td><td class="n">${esc(u.phone)||'—'}</td><td class="n">${date(u.created).slice(0,10)}</td><td>${u.blocked?'<span class="pill bekor">Botni bloklagan</span>':u.stop?"<span class=\"pill yangi\">To'xtatgan</span>":'<span class="pill tasdiqlandi">Oladi</span>'}</td>
+  <td>${S.who.tgId===u.tgId?`<b style="font-weight:500">${ROLE[u.role||'']}</b> <span class="muted">(siz)</span>`:`<form data-form="role" data-id="${u.tgId}" class="rw" style="align-items:center"><select name="role" aria-label="${esc(u.name)} roli" style="width:130px">${opts(Object.entries(ROLE),u.role||'')}</select><button class="btn outline" type="submit" data-sure>Saqlash</button><span class="err"></span></form>`}</td></tr>`).join('')}</table></div>${l.length>200?`<p class="muted">Dastlabki 200 tasi ko'rsatildi, qolganini qidiruv orqali toping (jami ${l.length}).</p>`:''}` : none(S.users.length ? 'Hech kim topilmadi. Qidiruvni qisqartiring.' : "Hali hech kim botga kirmagan. Odam botda Start ni bosgach shu yerda chiqadi va unga rol berasiz."); };
+V.staff = () => `<h1>Foydalanuvchilar</h1><p class="sub">Botga yoki saytga Telegram orqali kirganlar. Admin hamma bo'limni, Sotuvchi faqat buyurtma va mijozlarni ko'radi.</p>
+  <div class="tools">${chips('uf',[['hammasi','Hammasi'],['ega','Adminlar'],['sotuvchi','Sotuvchilar'],['mijoz','Mijozlar']].map(([k,l])=>[k,`${l} ${S.users.filter(u=>k==='hammasi'||(u.role||'mijoz')===k).length}`]),uF)}</div><div class="tools">${search('u','Ism, username yoki telefon',uQ)}</div><div id="list" style="margin-bottom:22px">${uRows()}</div>
+  <form data-form="password"><fieldset><legend>Zaxira parol</legend><p class="muted" style="margin-top:0">Bot ishlamay qolsa panelga shu parol bilan kiriladi.</p><div class="rw">${inp('Hozirgi parol','old','','type="password" autocomplete="current-password"')}${inp('Yangi parol','password','','type="password" autocomplete="new-password"')}<button class="btn" type="submit">O'zgartirish</button></div><span class="err"></span></fieldset></form>
+  <fieldset><legend>Zaxira nusxa</legend><p style="margin-top:0">Katalog, buyurtmalar, mijozlar va rollar bitta faylda. Rasmlar kirmaydi. Faylda mijozlarning telefonlari bor, begonaga bermang.</p><a class="btn" href="/api/admin/backup" >${ic('download-minimalistic',18)}Yuklab olish</a></fieldset>`;
+
+// ---- saqlash
+const ROW = {notes:noteRow, toifalar:catRow, bottles:botRow, reels:reelRow}, nums = v => String(v).split(',').map(x=>+x.replace(/\s/g,'')).filter(Boolean);
+const FORMS = {
+  order: (f,el) => api('order-edit', {no:el.dataset.no, tolov:f.get('tolov'), addr:f.get('addr'), yetkazish:f.get('yetkazish'), chegirma:f.get('chegirma'), izoh:f.get('izoh')}).then(()=>{oOpen='';}),
+  cnote: (f,el) => api('customer-note', {phone:el.dataset.phone, note:f.get('note')}).then(()=>{cOpen='';}),
+  bulk: f => api('bulk-price', {kind:pKind, percent:f.get('percent'), ids:f.get('only') ? pList().map(p=>p.id) : undefined}).then(r=>`${r.n} ta atir narxi o'zgardi`),
+  product: f => { const patch = {prices:{}, notes:rowsOf('#notes'), toifa:f.getAll('toifa')}; for (const k of ['name','brand','gender','oila','country','perfumer','year','desc']) if (f.has(k)) patch[k]=f.get(k);
+    for (const m of S.settings.sizes) patch.prices[m]=+f.get('p'+m); for (const k of ['yangi','tugagan','hidden']) patch[k]=f.has(k); if (f.get('img')!==pImg(editing)) patch.img=f.get('img');
+    return api('product', {kind:pKind, id:editing.id, patch}).then(()=>{editing=null;}); },
+  cats: () => api('kontent', {toifalar:rowsOf('#toifalar')}),
+  settings: f => api('settings', {delivery:Object.fromEntries(rowsOf('#delivery').map(r=>[r.k,{label:r.label,price:r.price,off:!r.on}])), bottles:rowsOf('#bottles'), sizes:nums(f.get('sizes')), namuna:f.get('namuna'), sertifikat:nums(f.get('sert'))}),
+  content: f => { const n = {facts:rowsOf('#facts')}; for (const [k,v] of f) if (k.includes('.')) { const [a,b]=k.split('.'); (n[a] ||= {})[b]=v; } n.hero.shelf=f.getAll('shelf'); n.refil.steps=rowsOf('#steps'); n.yashirin=SEC.map(s=>s[2]).filter(x=>!f.getAll('show').includes(x)); return api('kontent', n); },
+  gifts: (f,el) => api('kontent', {sovgalar:$$('[data-gift]',el).map(g=>{ const v=n=>$(`[name="${n}"]`,g).value; return {id:g.dataset.gift, hidden:!$('[name="on"]',g).checked, img:v('img'), name:v('name'), meta:v('meta'), sub:v('sub'), cta:v('cta'), note:v('note'), how:v('how').split('\n')}; })}),
+  reels: () => api('kontent', {reels:rowsOf('#reels')}),
+  bot: f => api('bot', {token:f.get('token'), chat:f.get('chat')}),
+  role: (f,el) => api('role', {tgId:el.dataset.id, role:f.get('role')}).then(()=>"Rol saqlandi"),
+  cast: f => api('xabar', castBody(f)).then(r => { draft = {}; return `${num(r.n)} kishiga yuborilmoqda`; }),
+  password: f => api('password', {old:f.get('old'), password:f.get('password')})
+};
+$('#view').addEventListener('submit', async e => { e.preventDefault(); const el = e.target, err = $('.err', el), b = $('[type="submit"]', el);
+  if (busy) { err.textContent = 'Fayl yuklanmoqda, biroz kuting.'; return; }
+  err.textContent = ''; b.disabled = true;
+  try { const m = await FORMS[el.dataset.form](new FormData(el), el); await load(); toast(typeof m==='string' ? m : 'Saqlandi'); } catch (x) { err.textContent = x.message; b.disabled = false; } });
+
+// ---- fayl yuklash: rasm brauzerda kichraytiriladi
+async function shrink(src, w, h, type='image/webp', q=.86){ const k = Math.min(1, 1400/Math.max(w,h)), c = document.createElement('canvas'); c.width=Math.round(w*k); c.height=Math.round(h*k); const g=c.getContext('2d'); if (type==='image/jpeg') { g.fillStyle='#fff'; g.fillRect(0,0,c.width,c.height); } g.drawImage(src,0,0,c.width,c.height); return new Promise(r=>c.toBlob(r,type,q)); }
+async function send(blob){ const r = await fetch('/api/admin/upload',{method:'POST',body:blob}), j = await r.json().catch(()=>({})); if(!r.ok) throw new Error(j.error||'Fayl yuklanmadi'); return j.path; }
+async function frame(file){ const v = document.createElement('video'), u = URL.createObjectURL(file); v.muted=true; v.src=u; try { await new Promise((ok,no)=>{ v.onloadeddata=()=>{ v.currentTime=Math.min(1,v.duration/2); }; v.onseeked=ok; v.onerror=no; setTimeout(no,15000); }); return await shrink(v,v.videoWidth,v.videoHeight); } finally { URL.revokeObjectURL(u); } }
+$('#view').addEventListener('change', async e => { const el = e.target; if (!el.dataset.up || !el.files[0]) return; const file = el.files[0], form = el.closest('form'), err = $('.err', form); err.textContent=''; busy++; toast('Yuklanmoqda...');
+  try {
+    if (el.dataset.up==='video') { const box = el.closest('.up'), path = await send(file); $('[type="hidden"]',box).value = path; $('video',box).src = '/'+path;
+      const pb = box.nextElementSibling; try { const p = await send(await frame(file)); $('[type="hidden"]',pb).value = p; $('img',pb).src = '/'+p; } catch(_) { toast("Muqovani videodan olib bo'lmadi, rasm yuklang."); } }
+    else { const bm = await createImageBitmap(file).catch(()=>{ throw new Error('Bu rasmni ochib bo\'lmadi. JPG, PNG yoki WEBP tanlang.'); }), path = await send(await shrink(bm,bm.width,bm.height,form.dataset.form==='cast'?'image/jpeg':'image/webp'));
+      if (el.dataset.up==='note') { const sel = $('[data-ing]', el.closest('.rw')); sel.add(new Option('Yuklangan rasm', path, true, true)); }
+      else { const box = el.closest('.up'); $('[type="hidden"]',box).value = path; $('img',box).src = '/'+path; } }
+    if (form.dataset.form==='cast') { castSync(); toast('Rasm yuklandi'); } else toast('Yuklandi. Saqlashni unutmang.');
+  } catch (x) { err.textContent = x.message; el.value=''; } finally { busy--; } });
+
+// ---- bosishlar
+$('#view').addEventListener('click', async e => { const t = s => e.target.closest(s); let b;
+  if ((b=t('[data-sure]')) && !b.classList.contains('del-on')) { e.preventDefault(); const old = b.innerHTML; b.textContent=b.dataset.ask||'Aniqmi? Yana bosing'; b.classList.add('del-on'); setTimeout(()=>{ b.innerHTML=old; b.classList.remove('del-on'); },4000); return; }
+  const run = async (p, m) => { try { const r = await p; await load(); if (m) toast(m); return r; } catch (x) { toast(x.message); } };
+  if (b=t('[data-st]')) { const [no,status]=b.dataset.st.split(':'); b.disabled=true; await run(api('order-status',{no,status}), `${no}: ${STATUS[status]}`); return; }
+  if (b=t('[data-of]')) { oF=b.dataset.of; draw(); return; }
+  if (b=t('[data-oopen]')) { oOpen = oOpen===b.dataset.oopen?'':b.dataset.oopen; $('#list').innerHTML=oCards(); return; }
+  if (b=t('[data-copen]')) { cOpen = cOpen===b.dataset.copen?'':b.dataset.copen; $('#list').innerHTML=cRows(); return; }
+  if (b=t('[data-csv]')) { csv(b.dataset.csv); return; }
+  if (b=t('[data-at]')) { aTab=b.dataset.at; draw(); return; }
+  if (b=t('[data-cf]')) { cF=b.dataset.cf; draw(); return; }
+  if (b=t('[data-per]')) { period=+b.dataset.per; draw(); return; }
+  if (b=t('[data-pk]')) { pKind=b.dataset.pk; pQ=''; draw(); return; }
+  if (b=t('[data-edit]')) { editing=S[pKind].find(p=>p.id===b.dataset.edit); draw(); scrollTo(0,0); return; }
+  if (t('[data-newp]')) { editing={name:'',gender:'uniseks',prices:{},notes:['','',''],yangi:true}; draw(); scrollTo(0,0); return; }
+  if (t('[data-cancel]')) { editing=null; draw(); return; }
+  if (t('[data-delp]')) { const p=editing; try { await api('product-delete',{kind:pKind,id:p.id}); editing=null; await load(); toast(`${p.name} o'chirildi`); } catch(x) { toast(x.message); } return; }
+  if (b=t('[data-pmv]')) { const [id,d]=b.dataset.pmv.split(':'); await run(api('product-move',{kind:pKind,id,dir:pKind==='klassika'?-d:+d})); return; }
+  if (b=t('[data-uf]')) { uF=b.dataset.uf; draw(); return; }
+  if (b=t('[data-ctest]')) { const f=b.closest('form'), er=$('.err',f); er.textContent=''; b.disabled=true; try { await api('xabar-sinov', castBody(new FormData(f))); toast('Sinov xabari yuborildi'); } catch(x) { er.textContent=x.message; } b.disabled=false; return; }
+  if (b=t('[data-cstop]')) { await run(api('xabar-toxtat',{id:b.dataset.cstop}),"To'xtatildi"); return; }
+  if (t('[data-rmimg]')) { const f=t('form'); f.img.value=''; $('.up img',f).removeAttribute('src'); castSync(); return; }
+  if (b=t('[data-addrow]')) { const k=b.dataset.addrow; $('#'+k).insertAdjacentHTML('beforeend', ROW[k]()); $('#'+k).lastElementChild.querySelector('input:not([type=hidden])').focus(); return; }
+  if (b=t('[data-rmrow]')) { b.closest('.rw').remove(); return; }
+  if (b=t('[data-mv]')) { const r=b.closest('.rw'), o=b.dataset.mv>0?r.nextElementSibling:r.previousElementSibling; if (o) b.dataset.mv>0?o.after(r):o.before(r); }
 });
-$('#view').addEventListener('input', e => { if (e.target.id === 'pq') { pQuery = e.target.value; const pos = e.target.selectionStart; drawProducts(); const el = $('#pq'); el.focus(); el.setSelectionRange(pos, pos); } });
-$('#view').addEventListener('submit', async e => {
-  e.preventDefault(); const f = new FormData(e.target);
-  if (e.target.id === 'pf') {
-    const prices = {}; for (const ml of ['10','20','30','50','100']) if (+f.get('p'+ml) > 0) prices[ml] = +f.get('p'+ml);
-    const patch = {name:f.get('name'), gender:f.get('gender'), country:f.get('country'), desc:f.get('desc'), notes:String(f.get('notes')).split(',').map(s=>s.trim()).filter(Boolean), prices, hidden:f.get('hidden')==='on'};
-    if (pKind === 'klassika') patch.brand = f.get('brand');
-    const file = f.get('image'); let image;
-    try { if (file && file.size) image = await fileToDataURL(file);
-      await api('product', {kind:pKind, id:editing.p.id, patch, image}); editing = null; toast('Saqlandi'); await load(); }
-    catch (err) { if (err.message !== 'auth') $('#pErr').textContent = err.message; }
-  }
-  if (e.target.id === 'sf') {
-    const delivery = {}, bottles = {};
-    for (const [k,v] of f.entries()) { if (k.startsWith('d_')) delivery[k.slice(2)] = +v; if (k.startsWith('b_')) bottles[k.slice(2)] = +v; }
-    try { await api('settings', {delivery, bottles, namuna:+f.get('namuna'), sertifikat:String(f.get('sert')).split(',').map(s=>+s.replace(/\s/g,'')).filter(Boolean)}); toast('Saqlandi'); await load(); }
-    catch (err) { if (err.message !== 'auth') $('#sErr').textContent = err.message; }
-  }
-});
+$('#view').addEventListener('input', e => { const q=e.target.dataset.q; if (!q) return; const v=e.target.value.trim(); if(q==='o'){oQ=v;$('#list').innerHTML=oCards();} if(q==='c'){cQ=v;$('#list').innerHTML=cRows();} if(q==='u'){uQ=v;$('#list').innerHTML=uRows();} if(q==='p'){pQ=v;$('#list').innerHTML=pRows();} });
 load().catch(() => {});
-setInterval(() => { if (!$('#app').hidden && tab === 'orders') load().catch(() => {}); }, 30000);
+// Yangi buyurtmalar o'zi ko'rinadi: ma'lumot o'zgarsagina va hech narsa tahrirlanmayotgan bo'lsa qayta chiziladi
+setInterval(async () => { if ($('#app').hidden || document.hidden || !['orders','home'].includes(tab) || oOpen || $('.del-on')) return;
+  try { const [s, st] = await pull(); if (JSON.stringify([s,st]) === JSON.stringify([S,ST]) || oOpen || $('.del-on') || document.activeElement.matches('input,select,textarea') || !['orders','home'].includes(tab)) return; S = s; ST = st; draw(); } catch (_) {} }, 20000);
 </script>
 </body></html>
