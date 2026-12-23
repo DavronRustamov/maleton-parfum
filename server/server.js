@@ -44,7 +44,7 @@ const escHtml = v => String(v).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&
 function renderSite() {
   const c = catalog(), vis = l => l.filter(p => !p.hidden);
   const settings = { ...c.settings, delivery: Object.fromEntries(Object.entries(c.settings.delivery).filter(([, d]) => !d.off)) };
-  const data = { originals: vis(c.originals), klassika: vis(c.klassika), settings, kontent: c.kontent, server: true, bot: BOT_NAME, mapKey: env.YANDEX_MAPS_KEY || '' };
+  const data = { originals: vis(c.originals), klassika: vis(c.klassika), settings, kontent: c.kontent, server: true, bot: BOT_NAME, mapKey: env.YANDEX_MAPS_KEY || '', sharh: reviewSums() };
   const tpl = fs.readFileSync(path.join(SITE, 'template.html'), 'utf8').replace(/<div class="demo">[^<]*<\/div>/, '')
     .replace(/\{\{([\w.]+)\}\}/g, (_, k) => escHtml(k.split('.').reduce((v, x) => v[x], c.kontent)).replace(/\*(.+?)\*/g, '<em>$1</em>'))
     .replace('/*DATA*/', () => JSON.stringify(data).replace(/</g, '\\u003c'));
@@ -97,7 +97,7 @@ function buildOrder(body, tgUser) {
         if (picks.length !== k.pick || picks.some(p => !p)) throw new Bad(`${k.name}: ${k.pick} ta turli atir tanlang.`);
         const price = it.kit === 'namuna' ? s.gifts.namuna : picks.reduce((a, p) => a + (p.prices[k.ml] || NaN), 0);
         if (!Number.isFinite(price)) throw new Bad(`${k.name}: tanlangan atirlardan biri bu hajmda yo'q.`);
-        items.push({ title: g.name, detail: picks.map(p => p.name).join(', ') + ' · ' + k.ml + ' ml', price, qty });
+        items.push({ title: g.name, detail: picks.map(p => p.name).join(', ') + ' · ' + k.ml + ' ml', price, qty, picks: picks.map(p => ({ id: p.id, name: p.name })) });
       }
     } else {
       const p = byId[it.id]; const base = p && p.prices[it.ml];
@@ -125,6 +125,12 @@ const isOpen = o => o.status !== 'yetkazildi' && o.status !== 'bekor';
 // Admin istalgan holatga o'tkazadi, sotuvchi faqat ochiq buyurtmani oldinga suradi yoki bekor qiladi
 const canMove = (role, o, s) => role === 'ega' || (role === 'sotuvchi' && isOpen(o) && (s === 'bekor' || FLOW.indexOf(s) > FLOW.indexOf(o.status)));
 const stars = n => '⭐'.repeat(n);
+// Sharhlar buyurtma ichida turadi: o.sharhlar[atir id] = { n, text, ts, name, st, javob }. st: kutilmoqda | tasdiq | rad
+const rateables = o => { const m = new Map(); for (const i of o.items) for (const p of i.id ? [{ id: i.id, name: i.title }] : i.picks || []) if (!m.has(p.id)) m.set(p.id, p.name); return [...m].map(([id, title]) => ({ id, title })); };
+const reviewOf = (o, id) => (o.sharhlar && Object.hasOwn(o.sharhlar, id) && o.sharhlar[id]) || null;
+const reviewsOf = o => rateables(o).map(p => ({ ...p, r: reviewOf(o, p.id) })).filter(x => x.r);
+// Saytda faqat ism chiqadi: familiya, raqam va belgilar tashlanadi
+const firstName = (...names) => { for (const v of names) for (const w of String(v || '').split(/[\s,.]+/)) if (/^\p{L}[\p{L}'‘’ʻ`-]{1,19}$/u.test(w) && !/(..[oe]va?|vna|vich|o['‘’ʻ`]g['‘’ʻ`]li|og['‘’ʻ`]?li|ugli|qizi|..[ое]ва?|вна|вич|угли|кизи)$/iu.test(w)) return w; return 'Mijoz'; };
 function orderHtml(o, staff) {               // Telegram xabari (HTML). Telefon probelsiz: shunda Telegram uni bosiladigan raqam qiladi
   const e = escHtml;
   return [`<b>Buyurtma ${o.no}</b>`, `Holat: <b>${statusOf(o)}</b>`, '',
@@ -132,11 +138,12 @@ function orderHtml(o, staff) {               // Telegram xabari (HTML). Telefon 
     ...o.items.map(i => `• <b>${e(i.title)}</b>\n   ${e(i.detail)}, ${i.qty} dona: ${fmt(i.price * i.qty)}`), '',
     `Qabul qilish: ${e(o.ship.label)}${o.ship.region ? ', ' + e(o.ship.region) : ''}`, o.ship.addr ? `Manzil: ${e(o.ship.addr)}` : null, o.ship.loc ? `<a href="${e(mapLink(o.ship.loc))}">Joylashuvni xaritada ochish</a>` : null, o.note ? `Izoh: ${e(o.note)}` : null, '',
     `Yetkazish: ${o.ship.price ? fmt(o.ship.price) : 'bepul'}`, o.chegirma ? `Chegirma: ${fmt(o.chegirma)}` : null, `Jami: <b>${fmt(o.total)}</b>`,
-    o.olindi && staff ? `\n✅ Mijoz qabul qilib oldi` : null, o.baho && staff ? `Baho: ${stars(o.baho.n)}${o.baho.text ? '\nFikri: ' + e(o.baho.text) : ''}` : null].filter(x => x !== null).join('\n');
+    o.olindi && staff ? `\n✅ Mijoz qabul qilib oldi` : null, ...(staff ? reviewsOf(o).map(x => `${stars(x.r.n)} ${e(x.title)}`) : [])].filter(x => x !== null).join('\n');
 }
 // Mijozga ko'rinadigan buyurtma: ichki izoh, jurnal va xodim ismlari kirmaydi
 const publicOrder = o => ({ no: o.no, ts: o.ts, key: o.status, status: statusOf(o), steps: FLOW.map(s => statusOf(o, s)), step: FLOW.indexOf(o.status), total: o.total, chegirma: o.chegirma || 0,
   ship: { label: o.ship.label, region: o.ship.region, addr: o.ship.addr, loc: o.ship.loc || null, price: o.ship.price }, olindi: !!o.olindi, baho: o.baho ? { n: o.baho.n, text: o.baho.text } : null,
+  sharh: rateables(o).map(p => { const r = reviewOf(o, p.id); return { ...p, ...(r ? { n: r.n, text: r.text, st: r.st, javob: r.st === 'tasdiq' ? r.javob : undefined } : {}) }; }),
   items: o.items.map(i => ({ title: i.title, detail: i.detail, qty: i.qty, sum: i.price * i.qty })), again: o.items.filter(i => i.id).map(i => ({ id: i.id, ml: i.ml, qty: i.qty, b: i.b })) });
 
 // ---------- Telegram
@@ -196,30 +203,61 @@ function received(no, u) {
   if (!o.olindi) { o.olindi = new Date().toISOString(); addLog(o, 'Mijoz', 'Qabul qilib oldi'); write('orders', list); refreshAdminMsg(o); }
   return o;
 }
-function rate(no, u, n, text) {
-  n = +n; if (!Number.isInteger(n) || n < 1 || n > 5) throw new Bad('1 dan 5 gacha baho tanlang.');
-  const list = orders(), o = list.find(x => x.no === no && isMine(x, u)); if (!o || !o.olindi) throw new Bad('Avval buyurtmani olganingizni tasdiqlang.');
-  const old = o.baho || {}, t = text == null ? old.text || '' : clean(text, 500); if (old.n === n && (old.text || '') === t) return o;
-  o.baho = { n, text: t, ts: new Date().toISOString() }; addLog(o, 'Mijoz', `Baho: ${n} / 5`); write('orders', list); refreshAdminMsg(o);
-  if (!old.n || (t && !old.text)) tellStaff(`${stars(n)} <b>${o.no}</b>, ${escHtml(o.name)}${t ? '\n' + escHtml(t) : ''}`);   // guruhga faqat birinchi baho va birinchi fikr
+// list: [{ id, n, text }]. Bittasi noto'g'ri bo'lsa hech biri yozilmaydi. O'zgargan sharh qaytadan tekshiruvga tushadi
+function rate(no, u, list_) {
+  if (!Array.isArray(list_) || !list_.length || list_.length > 60) throw new Bad('1 dan 5 gacha baho tanlang.');
+  const list = orders(), o = list.find(x => x.no === no && isMine(x, u)); if (!o || o.status !== 'yetkazildi' || !o.olindi) throw new Bad('Avval buyurtmani olganingizni tasdiqlang.');
+  const can = rateables(o), news = [];
+  const clean_ = list_.map(b => { const p = b && can.find(x => x.id === b.id), n = b && +b.n; if (!p) throw new Bad("Bu atir buyurtmada yo'q."); if (!Number.isInteger(n) || n < 1 || n > 5) throw new Bad('1 dan 5 gacha baho tanlang.'); return { ...p, n, text: b.text == null ? null : clean(b.text, 500) }; });
+  for (const b of clean_) {
+    const old = reviewOf(o, b.id) || {}, text = b.text == null ? old.text || '' : b.text; if (old.n === b.n && old.text === text) continue;
+    o.sharhlar = { ...o.sharhlar, [b.id]: { n: b.n, text, ts: new Date().toISOString(), name: firstName(u.name, o.name), st: 'kutilmoqda' } };
+    addLog(o, 'Mijoz', `Sharh: ${b.title}, ${b.n} / 5`);
+    if (!old.n || (text && !old.text)) news.push(`${stars(b.n)} <b>${escHtml(b.title)}</b>, ${o.no}, ${escHtml(o.name)}${text ? '\n' + escHtml(text) : ''}`);   // guruhga faqat birinchi baho va birinchi fikr
+  }
+  write('orders', list); refreshAdminMsg(o);
+  for (let i = 0; i < news.length; i += 5) tellStaff(news.slice(i, i + 5).join('\n\n') + "\n\nSaytga admin tasdig'idan keyin chiqadi: panel, Sharhlar bo'limi.");
   return o;
 }
-const rateButtons = no => ({ inline_keyboard: [5, 4, 3, 2, 1].map(n => [{ text: stars(n), callback_data: `b:${no}:${n}` }]) });
+// Admin sharhni tasdiqlaydi yoki rad etadi. ts: admin ko'rgan matn o'sha-o'shami, tekshiruvsiz matn saytga chiqib ketmasin
+function moderate(b, who) {
+  const list = orders(), o = list.find(x => x.no === b.no), r = o && reviewOf(o, String(b.id || '')); if (!r) throw new Bad('Sharh topilmadi.');
+  if (r.ts !== b.ts) throw new Bad("Mijoz sharhni o'zgartirdi. Sahifani yangilab, qayta o'qing.");
+  if (b.st != null) { if (!['kutilmoqda', 'tasdiq', 'rad'].includes(b.st)) throw new Bad("Holat noto'g'ri."); if (r.st !== b.st) addLog(o, who, `Sharh ${{ kutilmoqda: 'saytdan olindi', tasdiq: 'tasdiqlandi', rad: 'rad etildi' }[b.st]}: ${rateables(o).find(p => p.id === b.id).title}`); r.st = b.st; }
+  if (b.javob != null) r.javob = clean(b.javob, 500) || undefined;
+  write('orders', list); return { ok: true };
+}
+// Saytga chiqadigan sharhlar: tasdiqlangan va buyurtmasi yetkazilgan. Telefon, buyurtma raqami va to'liq ism berilmaydi
+const publicReviews = () => orders().filter(o => o.status === 'yetkazildi' && o.sharhlar).flatMap(o => reviewsOf(o).filter(x => x.r.st === 'tasdiq').map(({ id, r }) => ({ id, name: r.name, n: r.n, text: r.text, ts: r.ts, javob: r.javob }))).sort((a, b) => b.ts < a.ts ? -1 : 1);
+const reviewSums = () => { const m = {}; for (const r of publicReviews()) { const x = m[r.id] ||= [0, 0]; x[0] += r.n; x[1]++; } return m; };   // id -> [yulduzlar yig'indisi, soni]
+// Botda atirlar bittalab baholanadi: keyingi baholanmagan atir so'raladi
+function askRate(o, me) {
+  const all = rateables(o), i = all.findIndex(p => !reviewOf(o, p.id)); if (i < 0) return null;
+  return { text: `${all.length > 1 ? `${i + 1} / ${all.length}. ` : ''}<b>${escHtml(all[i].title)}</b> sizga yoqdimi? Baholang.\n\nSharhingiz tekshiruvdan so'ng saytda ismingiz (${escHtml(firstName(me.name, o.name))}) bilan chiqadi.`,
+    reply_markup: { inline_keyboard: [5, 4, 3, 2, 1].map(n => [{ text: stars(n), callback_data: `b:${o.no}:${i}:${n}` }]) } };
+}
+const nextRate = o => rateables(o).some(p => !reviewOf(o, p.id)) ? { reply_markup: { inline_keyboard: [[{ text: 'Keyingi atirni baholash', callback_data: `k:${o.no}` }]] } } : {};
 async function handleRate(u) {
-  const cq = u.callback_query, m = cq && /^([qb]):(MT-\d+)(?::([1-5]))?$/.exec(cq.data || '');
+  const cq = u.callback_query, m = cq && /^([qbk]):(MT-\d+)(?::(\d+))?(?::([1-5]))?$/.exec(cq.data || '');
   if (m) {
-    const id = cq.from.id, me = users().find(x => x.tgId === id) || { tgId: id }, at = cq.message && { chat_id: cq.message.chat.id, message_id: cq.message.message_id, parse_mode: 'HTML' };
+    const id = cq.from.id, me = users().find(x => x.tgId === id) || { tgId: id, name: cq.from.first_name }, at = cq.message && { chat_id: cq.message.chat.id, message_id: cq.message.message_id, parse_mode: 'HTML' }, edit = msg => at && tg('editMessageText', { ...at, ...msg });
     try {
-      if (m[1] === 'q') { received(m[2], me); if (at) await tg('editMessageText', { ...at, text: `<b>${m[2]}</b> qabul qilindi. Xaridingiz uchun rahmat.\n\nAtir va xizmatimizni baholang:`, reply_markup: rateButtons(m[2]) }); }
-      else { rate(m[2], me, m[3]); rateWait.set(id, { no: m[2], n: +m[3], exp: Date.now() + 36e5 }); if (at) await tg('editMessageText', { ...at, text: `<b>${m[2]}</b> uchun bahoyingiz: ${stars(+m[3])}\n\nFikringizni yozmoqchi bo'lsangiz, shu chatga yuboring.` }); }
+      if (m[4]) {
+        const p = rateables(orders().find(x => x.no === m[2]) || { items: [] })[m[3]]; if (!p) throw new Bad('Buyurtma topilmadi.');
+        const o = rate(m[2], me, [{ id: p.id, n: +m[4] }]); rateWait.set(id, { no: o.no, id: p.id, n: +m[4], exp: Date.now() + 36e5 });
+        await edit({ text: `<b>${escHtml(p.title)}</b>: ${stars(+m[4])}\n\nFikringizni yozmoqchi bo'lsangiz, shu chatga yuboring.`, ...nextRate(o) });
+      } else {
+        const o = received(m[2], me), ask = askRate(o, me); rateWait.delete(id);
+        await edit({ ...ask, text: (m[1] === 'q' ? `<b>${o.no}</b> qabul qilindi. Xaridingiz uchun rahmat.` + (ask ? '\n\n' : '') : ask ? '' : 'Hamma atirni baholadingiz. Rahmat.') + (ask ? ask.text : '') });
+      }
       await tg('answerCallbackQuery', { callback_query_id: cq.id });
     } catch (e) { await tg('answerCallbackQuery', { callback_query_id: cq.id, text: e instanceof Bad ? e.message : "Xato yuz berdi" }); }
     return true;
   }
   const msg = u.message, w = msg && msg.chat.type === 'private' && msg.text && rateWait.get(msg.chat.id); if (!w) return false;
   rateWait.delete(msg.chat.id); if (msg.text.startsWith('/') || w.exp < Date.now()) return false;
-  rate(w.no, users().find(x => x.tgId === msg.from.id) || { tgId: msg.from.id }, w.n, msg.text);
-  await tg('sendMessage', { chat_id: msg.chat.id, text: 'Fikringiz uchun rahmat. Uni albatta o\'qiymiz.' }); return true;
+  const o = rate(w.no, users().find(x => x.tgId === msg.from.id) || { tgId: msg.from.id, name: msg.from.first_name }, [{ id: w.id, n: w.n, text: msg.text }]);
+  await tg('sendMessage', { chat_id: msg.chat.id, text: "Fikringiz uchun rahmat. Tekshiruvdan so'ng saytda chiqadi.", ...nextRate(o) }); return true;
 }
 // Bot tugmasi: HTTPS bo'lsa sayt Telegram ichida (mini app) ochiladi, aks holda oddiy havola
 const appButton = (text, sahifa = '') => { if (!SITE_URL) return null; const url = SITE_URL + '/' + (sahifa ? '?sahifa=' + sahifa : ''); return HTTPS ? { text, web_app: { url } } : { text, url }; };
@@ -495,6 +533,7 @@ async function checkMapKey() {
 setInterval(() => { if (MAP_BAD) checkMapKey(); }, 6e5).unref();
 const OWNER_API = {
   'POST order-delete': async (req, who) => { const no = (await readBody(req, 1000)).no, list = orders(), o = list.find(x => x.no === no); if (!o) throw new Bad('Buyurtma topilmadi.'); write('orders', list.filter(x => x !== o)); if (ADMIN_CHAT_ID && o.adminMsg) tg('editMessageText', { chat_id: ADMIN_CHAT_ID, message_id: o.adminMsg, text: `Buyurtma ${o.no} o'chirildi (${who.name}).` }); return { ok: true }; },
+  'POST sharh': async (req, who) => moderate(await readBody(req, 5000), who.name),
   'POST product': async req => K.saveProduct(await readBody(req, 50000)),
   'POST product-delete': async req => K.deleteProduct(await readBody(req, 2000)),
   'POST product-move': async req => K.moveProduct(await readBody(req, 2000)),
@@ -547,7 +586,7 @@ async function customerApi(req, res, p, url) {
     const id = session(req, 'mt_user') || (verifyInitData(req.headers['x-tg-init']) || {}).id, list = users(), u = id && list.find(x => x.tgId === id);
     if (!u) return send(res, 401, { error: 'Kirish kerak.' });
     if (route === 'POST /api/buyurtma/oldim') return send(res, 200, publicOrder(received((await readBody(req, 1000)).no, u)));
-    if (route === 'POST /api/buyurtma/baho') { const b = await readBody(req, 5000); return send(res, 200, publicOrder(rate(b.no, u, b.n, b.text || ''))); }
+    if (route === 'POST /api/buyurtma/baho') { const b = await readBody(req, 50000); return send(res, 200, publicOrder(rate(b.no, u, b.list))); }
     if (p !== '/api/me') return send(res, 404, { error: 'Topilmadi' });
     if (req.method === 'POST') {            // faqat yuborilgan maydonlar yangilanadi
       const b = await readBody(req, 5000);
@@ -567,6 +606,7 @@ const server = http.createServer(async (req, res) => {
     if (req.method === 'GET' && (p === '/' || p === '/index.html')) return send(res, 200, renderSite(), 'text/html; charset=utf-8');
     if (req.method === 'GET' && p === '/healthz') return send(res, 200, { ok: true });
     if (req.method === 'GET' && p === '/robots.txt') return send(res, 200, 'User-agent: *\nDisallow: /admin\nDisallow: /api/\n', 'text/plain; charset=utf-8');
+    if (req.method === 'GET' && p === '/api/sharhlar') { const id = url.searchParams.get('id'); return send(res, 200, publicReviews().filter(r => r.id === id).slice(0, 100).map(({ id: _, ...r }) => r)); }
     if (p === '/admin') res.setHeader('X-Frame-Options', 'DENY');
     if (req.method === 'GET' && p === '/admin') return send(res, 200, fs.readFileSync(path.join(__dirname, 'admin.html'), 'utf8').replace('data-bot=""', `data-bot="${BOT_NAME ? 1 : ''}"`), 'text/html; charset=utf-8');
     if (req.method === 'GET' && p.startsWith('/img/')) return serveStatic(req, res, p);

@@ -100,7 +100,8 @@ Sayt (brauzer)              Server                     Telegram bot
 | `GET /api/me` | Kirgan mijozning ma'lumotlari va buyurtmalari |
 | `POST /api/me` | Ism, manzil va joylashuvni yangilash |
 | `POST /api/buyurtma/oldim` | Mijoz buyurtmani olganini tasdiqlaydi |
-| `POST /api/buyurtma/baho` | 1 dan 5 gacha baho va fikr |
+| `POST /api/buyurtma/baho` | Buyurtmadagi atirlarga 1 dan 5 gacha baho va fikr (`list`) |
+| `GET /api/sharhlar?id=` | Atirning tasdiqlangan sharhlari (kirish shart emas) |
 | `POST /api/auth/logout` | Sessiyani o'chiradi |
 
 ### Bot

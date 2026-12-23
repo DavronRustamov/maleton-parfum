@@ -51,10 +51,15 @@ Bot buyruqlari: `/start` (xush kelibsiz va tugmalar), `/id` (chat raqami), `/buy
 | Yetkazish, idishlar, hajmlar, sertifikat summalari | Narx va yetkazish |
 | Bosh sahifa matnlari, bo'limni yashirish, telefon va manzil | Sayt mazmuni |
 | Mijoz manzilni Yandex Xaritadan tanlashi uchun kalit | Narx va yetkazish |
-| Buyurtma holati, mijoz bahosi | Buyurtmalar |
+| Buyurtma holati | Buyurtmalar |
+| Mijoz sharhlarini tasdiqlash va javob yozish | Sharhlar |
 
 **Buyurtma holatlari:** Qabul qilindi → Tayyorlanmoqda → Yetkazilmoqda → Yetkazildi (olib ketishda: Olib ketishga tayyor → Topshirildi).
-Har o'zgarishda mijozga bot xabar yuboradi. Yetkazilgach mijoz "Qabul qilib oldim" ni bosadi va 1 dan 5 gacha baholaydi, baho guruhga va panelga tushadi.
+Har o'zgarishda mijozga bot xabar yuboradi. Yetkazilgach mijoz "Qabul qilib oldim" ni bosadi va buyurtmadagi har bir atirni 1 dan 5 gacha baholaydi (botda yoki saytda).
+
+**Sharhlar:** har bir sharh avval panelning Sharhlar bo'limiga "Kutilmoqda" bo'lib tushadi. Admin "Saytga chiqarish" ni bossa, atir sahifasida
+hammaga ko'rinadi: yulduz, izoh, mijoz ismi va sana (telefon va familiya chiqmaydi). Admin javob yozishi mumkin.
+Mijoz sharhini o'zgartirsa, u qaytadan tasdiq kutadi.
 
 **Rollar:** Admin hamma narsani boshqaradi, holatni orqaga qaytaradi va buyurtmani o'chira oladi. Sotuvchi faqat buyurtmalar, buyurtma bergan
 mijozlar va "Tugadi" belgisi bilan ishlaydi. Guruhdagi tugmalarni ham faqat roli bor odam bosa oladi.

@@ -567,6 +567,24 @@ nav.main .ddm a:hover{background:var(--paper)}
 .stars .on svg,.starsv .on svg{fill:var(--gold)}
 .starsv{display:flex;gap:3px;color:var(--gold)}
 .starsv svg{width:20px;height:20px}
+.rrow{width:100%;display:flex;flex-direction:column;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.ask small,.myrv small{color:var(--muted);font-size:13px}
+.myrv{display:flex;flex-direction:column;gap:14px}
+.myrv > div{display:flex;flex-direction:column;gap:6px}
+.myrv p,.rv p{margin:0;overflow-wrap:anywhere}
+.reply{border-left:2px solid var(--gold);padding-left:14px;font-size:14px}
+.reply b{display:block;font-weight:600;margin-bottom:2px}
+.rate1{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:6px 0;margin-top:4px;font:inherit;font-size:14px;color:var(--text);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.rate1 .starsv svg{width:18px;height:18px}
+.rv{margin-top:56px;scroll-margin-top:calc(90px + var(--st))}
+.rv .rh{display:flex;align-items:baseline;gap:6px 16px;flex-wrap:wrap;margin-bottom:18px}
+.rv h3{margin:0;font-size:clamp(24px,3vw,32px);font-weight:500;letter-spacing:-.03em}
+.rv .rh span{color:var(--muted);font-size:14px}
+.rvl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px;align-items:start}
+.rvc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:flex;flex-direction:column;gap:10px}
+.rvc .who{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.rvc .who span{color:var(--muted);font-size:13px;white-space:nowrap}
+.rvc .bought{font-size:13px;color:var(--gold-text)}
 .ask textarea{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:10px 12px;font:inherit;font-size:14px;color:var(--text);width:100%}
 #accLbl{max-width:9em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (max-width:980px){ .orig-grid,.gift-grid{grid-template-columns:repeat(2,minmax(0,1fr))} .grid{grid-template-columns:repeat(3,minmax(0,1fr))} .hero .wrap{grid-template-columns:1fr} }
@@ -1087,6 +1105,19 @@ function similar(p){
     .map(x => ({x, s: x.fam.filter(f=>p.fam.includes(f)).length + (x.main===p.main?2:0) + (x.gender===p.gender?1:0)}))
     .sort((a,b)=>b.s-a.s).slice(0,4).map(r=>r.x);
 }
+// ---- sharhlar: admin tasdiqlaganlari hammaga ko'rinadi. RV: atir id -> ro'yxat, bir marta yuklanadi
+const RV = {}, rvSum = id => D.sharh && Object.hasOwn(D.sharh, id) ? D.sharh[id] : null, rvAvg = id => rvSum(id)[0]/rvSum(id)[1], rvNum = id => rvAvg(id).toFixed(1).replace('.',',');
+const starRow = n => `<span class="starsv" role="img" aria-label="5 dan ${String(+n.toFixed(1)).replace('.',',')}">${[1,2,3,4,5].map(i=>`<span class="${i<=Math.round(n)?'on':''}">${starSvg}</span>`).join('')}</span>`;
+const replyBox = t => t ? `<div class="reply"><b>Maleton javobi</b>${esc(t)}</div>` : '';
+function rvBlock(id){
+  if (!rvSum(id)) return ''; const l = RV[id], all = l && l.all;
+  return `<section class="rv" id="rv" aria-label="Sharhlar"><div class="rh"><h3>Sharhlar</h3><span>O'rtacha ${rvNum(id)}, ${rvSum(id)[1]} ta sharh</span></div>${!l || !l.list ? `<p>${l && l.err ? "Sharhlar yuklanmadi. Sahifani yangilang." : 'Yuklanmoqda'}</p>` : `<div class="rvl">${(all ? l.list : l.list.slice(0,6)).map(r=>`<article class="rvc"><div class="who"><b>${esc(r.name)}</b><span class="num">${orderDate(r.ts).slice(0,10)}</span></div>${starRow(r.n)}${r.text?`<p>${esc(r.text)}</p>`:''}<div class="bought">Xarid qilgan</div>${replyBox(r.javob)}</article>`).join('')}</div>${!all && l.list.length>6 ? `<button class="btn outline" type="button" data-allrv style="margin-top:18px">Hamma sharhlar (${l.list.length})</button>` : ''}`}</section>`;
+}
+async function loadRv(id){
+  if (!rvSum(id) || RV[id]) return; const l = RV[id] = {};
+  try { const r = await fetch('api/sharhlar?id='+encodeURIComponent(id)); if (!r.ok) throw 0; l.list = await r.json(); } catch (e) { l.err = true; }
+  if (cur && cur.id === id && $('#rv')) $('#rv').outerHTML = rvBlock(id);
+}
 function renderPD(){
   const p = cur; if(!p) return;
   if (bById[curBottle] && +curSize < (bById[curBottle].min||0)) curBottle = 'standart';
@@ -1099,6 +1130,7 @@ function renderPD(){
         <div class="eyebrow">${p.kind==='orig'?'Maleton Originals · Extrait de Parfum':esc(p.brand)+' ilhomida · Klassika'}</div>
         <h2 style="margin-top:8px">${esc(p.name)}</h2>
         <div class="sub">${esc(gLabel(p.gender))}${p.main?' · '+esc(famLabel(p.main)):''}</div>
+        ${rvSum(p.id) ? `<button class="rate1" type="button" data-torv>${starRow(rvAvg(p.id))}${rvNum(p.id)}, ${rvSum(p.id)[1]} ta sharh</button>` : ''}
       </div>
       <div>
         <h4>Hajmni tanlang</h4>
@@ -1120,9 +1152,12 @@ function renderPD(){
       ${p.desc?`<div><h4>Tavsif</h4><p style="margin:0">${esc(p.desc)}</p></div>`:''}
       <div><h4>Tafsilotlar</h4><dl class="meta">${meta.map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('')}</dl></div>
       <div><h4>Shunga o'xshash hidlar</h4><div class="similar">${similar(p).map(x=>`<a href="#atir-${x.id}"><img src="${x.img}" alt="" loading="lazy"${thumb(x)}><b>${esc(x.name)}</b><span class="num" style="color:var(--muted)">${fmt(x.from)}</span></a>`).join('')}</div></div>
-    </div></div>`;
+    </div></div>${rvBlock(p.id)}`;
+  loadRv(p.id);
 }
 $('#pd').addEventListener('click', e => {
+  if (e.target.closest('[data-torv]')) { $('#rv').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); return; }
+  if (e.target.closest('[data-allrv]')) { RV[cur.id].all = true; $('#rv').outerHTML = rvBlock(cur.id); return; }
   const s = e.target.closest('.size'); if (s) { curSize = s.dataset.s; renderPD(); return; }
   const bo = e.target.closest('[data-b]'); if (bo) { curBottle = bo.dataset.b; renderPD(); return; }
   const q = e.target.closest('[data-q]'); if (q) { curQty = Math.max(1, Math.min(20, curQty + (+q.dataset.q))); renderPD(); return; }
@@ -1290,13 +1325,15 @@ function openCart(){ if ($('#cartPage').hidden) location.hash = 'savat'; else if
 
 // ---- buyurtma kartasi: holat yo'li, tarkibi, qabul qilish va baholash (savat va akkauntda bir xil)
 const starSvg = '<svg aria-hidden="true" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="1.5" d="M6.67589 7.62805L6.03954 7.77203C3.57986 8.32856 2.35002 8.60682 2.05742 9.54773C1.76482 10.4886 2.60325 11.4691 4.2801 13.4299L4.71392 13.9372C5.19043 14.4944 5.42868 14.773 5.53586 15.1177C5.64305 15.4624 5.60703 15.8341 5.53498 16.5776L5.4694 17.2544C5.21588 19.8706 5.08912 21.1787 5.85515 21.7602C6.62118 22.3417 7.77268 21.8115 10.0757 20.7512L10.6715 20.4768C11.3259 20.1755 11.6531 20.0248 12 20.0248C12.3469 20.0248 12.6741 20.1755 13.3285 20.4768L13.9243 20.7512C16.2273 21.8115 17.3788 22.3417 18.1449 21.7602C18.9109 21.1787 18.7841 19.8706 18.5306 17.2544L18.465 16.5776C18.393 15.8341 18.357 15.4624 18.4641 15.1177C18.5713 14.773 18.8096 14.4944 19.2861 13.9372L19.7199 13.4299C21.3968 11.4691 22.2352 10.4886 21.9426 9.54773C21.65 8.60682 20.4201 8.32856 17.9605 7.77203L17.3241 7.62805C16.6251 7.4699 16.2757 7.39083 15.9951 7.17781C15.7144 6.96479 15.5345 6.64193 15.1745 5.99623L14.8468 5.40837C13.5802 3.13612 12.9469 2 12 2C11.0531 2 10.4198 3.13613 9.15316 5.40838L8.82547 5.99623C8.46553 6.64194 8.28555 6.96479 8.00494 7.17781C7.72433 7.39083 7.37485 7.4699 6.67589 7.62805Z"/></svg>', orderDate = t => { const d = new Date(t), z = n => String(n).padStart(2,'0'); return `${z(d.getDate())}.${z(d.getMonth()+1)}.${d.getFullYear()}, ${z(d.getHours())}:${z(d.getMinutes())}`; };
+const RVST = {kutilmoqda:'Sharhingiz tekshirilmoqda', tasdiq:'Sharhingiz saytda chiqdi', rad:'Sharhingiz saytga chiqarilmadi'};
 function orderCard(o, fresh){
   const row = (k, v, c='') => v ? `<dt class="${c}">${k}</dt><dd class="${c}">${v}</dd>` : '';
+  const sharh = o.sharh || [], rate = o.olindi ? sharh.filter(p => !p.n) : [], rated = sharh.filter(p => p.n);
   return `<article class="ocd" data-no="${o.no}"><div class="top2"><b>${o.no}</b><span>${orderDate(o.ts)}</span></div>
     ${o.key==='bekor' ? '<div class="off">Bekor qilindi</div>' : `<ol class="trk4">${o.steps.map((s,i)=>`<li class="${i<o.step?'ok':i===o.step?'now':''}"${i===o.step?' aria-current="step"':''}><i><svg aria-hidden="true" viewBox="0 0 24 24"><path stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" d="M8.5 12.5L10.5 14.5L15.5 9.5"/></svg></i>${esc(s)}</li>`).join('')}</ol>`}
     ${o.key==='yetkazildi' && !o.olindi ? `<div class="ask"><p>Buyurtmani oldingizmi?</p><button class="btn gold" type="button" data-got>Qabul qilib oldim</button></div>` : ''}
-    ${o.olindi && !o.baho ? `<form class="ask" data-rate><p>Atir va xizmatimizni baholang</p><div class="stars" role="radiogroup" aria-label="Baho">${[1,2,3,4,5].map(n=>`<button type="button" role="radio" aria-checked="false" data-star="${n}" aria-label="5 dan ${n}">${starSvg}</button>`).join('')}</div><textarea rows="2" maxlength="500" aria-label="Fikringiz" placeholder="Fikringiz (ixtiyoriy)" hidden></textarea><button class="btn dark" type="button" data-sendrate hidden>Bahoni yuborish</button></form>` : ''}
-    ${o.baho ? `<div><div class="starsv" role="img" aria-label="Bahoyingiz: 5 dan ${o.baho.n}">${[1,2,3,4,5].map(n=>`<span class="${n<=o.baho.n?'on':''}">${starSvg}</span>`).join('')}</div>${o.baho.text?`<p style="margin:8px 0 0">${esc(o.baho.text)}</p>`:''}</div>` : ''}
+    ${rate.length ? `<form class="ask" data-rate><p>${rate.length>1?'Atirlarni':'Atirni'} baholang</p>${rate.map(p=>`<div class="rrow" data-id="${esc(p.id)}"><b>${esc(p.title)}</b><div class="stars" role="radiogroup" aria-label="${esc(p.title)} uchun baho">${[1,2,3,4,5].map(n=>`<button type="button" role="radio" aria-checked="false" data-star="${n}" aria-label="5 dan ${n}">${starSvg}</button>`).join('')}</div><textarea rows="2" maxlength="500" aria-label="${esc(p.title)} haqida fikringiz" placeholder="Fikringiz (ixtiyoriy)" hidden></textarea></div>`).join('')}<small>Sharhingiz tekshiruvdan so'ng saytda ismingiz bilan chiqadi. Telefon va familiya ko'rinmaydi.</small><button class="btn dark" type="button" data-sendrate hidden>Bahoni yuborish</button></form>` : ''}
+    ${rated.length || o.baho ? `<div class="myrv">${o.baho ? `<div><b>Buyurtma bahosi</b>${starRow(o.baho.n)}${o.baho.text?`<p>${esc(o.baho.text)}</p>`:''}</div>` : ''}${rated.map(p=>`<div><b>${esc(p.title)}</b>${starRow(p.n)}${p.text?`<p>${esc(p.text)}</p>`:''}<small>${RVST[p.st]}</small>${replyBox(p.javob)}</div>`).join('')}</div>` : ''}
     <ul class="its">${o.items.map(i=>`<li><span>${esc(i.title)}<small>${esc(i.detail)}, ${i.qty} dona</small></span><b class="num">${fmt(i.sum)}</b></li>`).join('')}</ul>
     <dl class="odl">${row('Qabul qilish', esc(o.ship.label)+(o.ship.region?', '+esc(o.ship.region):''))}${row('Manzil', esc(o.ship.addr||''))}${o.ship.loc ? row('Joylashuv', `<a class="lnk" href="https://yandex.uz/maps/?pt=${o.ship.loc[1]},${o.ship.loc[0]}&z=17&l=map" target="_blank" rel="noopener">Xaritada ko'rish</a>`) : ''}${row('Yetkazish', o.ship.price ? fmt(o.ship.price) : 'Bepul')}${o.chegirma ? row('Chegirma', fmt(o.chegirma)) : ''}${row('Jami', fmt(o.total), 't')}</dl>
     ${!fresh && o.again.length ? `<button class="btn outline" type="button" data-again="${o.no}" style="align-self:flex-start">Qayta buyurtma</button>` : ''}</article>`;
@@ -1306,13 +1343,13 @@ function orderClick(e){
   const act = async (url, body, msg) => { try { const o = await jpost(url, {no, ...body}); if (me) me.orders = me.orders.map(x => x.no === no ? o : x); if (ordered && ordered.no === no) ordered = o; card.outerHTML = orderCard(o, !!ordered && ordered.no === no); if (msg) toast(msg); } catch (err) { toast(err.message); } };
   if (e.target.closest('[data-got]')) { act('api/buyurtma/oldim', {}); return true; }
   const st = e.target.closest('[data-star]');
-  if (st) { const n = +st.dataset.star, f = st.closest('form'); f.dataset.n = n; f.querySelectorAll('[data-star]').forEach(b => { b.classList.toggle('on', +b.dataset.star <= n); b.setAttribute('aria-checked', +b.dataset.star === n); }); f.querySelector('textarea').hidden = f.querySelector('[data-sendrate]').hidden = false; return true; }
-  if (e.target.closest('[data-sendrate]')) { const f = e.target.closest('form'); act('api/buyurtma/baho', {n:+f.dataset.n, text:f.querySelector('textarea').value}, 'Baho uchun rahmat'); return true; }
+  if (st) { const n = +st.dataset.star, f = st.closest('.rrow'); f.dataset.n = n; f.querySelectorAll('[data-star]').forEach(b => { b.classList.toggle('on', +b.dataset.star <= n); b.setAttribute('aria-checked', +b.dataset.star === n); }); f.querySelector('textarea').hidden = st.closest('form').querySelector('[data-sendrate]').hidden = false; return true; }
+  if (e.target.closest('[data-sendrate]')) { const rows = [...e.target.closest('form').querySelectorAll('.rrow[data-n]')]; act('api/buyurtma/baho', {list:rows.map(r => ({id:r.dataset.id, n:+r.dataset.n, text:r.querySelector('textarea').value}))}, 'Baho uchun rahmat'); return true; }
   return false;
 }
 // Akkaunt ochiq turganda holat o'zi yangilanadi: hech narsa yozilmayotgan va baho tanlanmayotgan bo'lsa
-setInterval(async () => { if (!me || $('#accPage').hidden || document.hidden || $('[data-rate][data-n]') || document.activeElement.matches('input,textarea')) return;
-  const u = await getMe().catch(()=>null); if (!u || !me || JSON.stringify(u.orders) === JSON.stringify(me.orders) || document.activeElement.matches('input,textarea') || $('[data-rate][data-n]')) return;
+setInterval(async () => { if (!me || $('#accPage').hidden || document.hidden || $('.rrow[data-n]') || document.activeElement.matches('input,textarea')) return;
+  const u = await getMe().catch(()=>null); if (!u || !me || JSON.stringify(u.orders) === JSON.stringify(me.orders) || document.activeElement.matches('input,textarea') || $('.rrow[data-n]')) return;
   me.orders = u.orders; $('#myOrders').innerHTML = me.orders.map(o => orderCard(o)).join(''); }, 15000);
 $('#openCart').onclick = $('#openCart2').onclick = openCart;
 document.addEventListener('keydown', e => { if (e.key==='Escape') closeMap(); });

@@ -50,6 +50,7 @@ Natija: matn, kontakt, sovg'a va videolar paneldan o'zgaradi.
 - [x] Mini app: menyu tugmasi, avtomatik kirish, raqamni bir bosishda qo'yish, ortga tugmasi, buyurtma tasdig'i, panelga o'tish
 - [x] Kirish, akkaunt va savat alohida sahifalarda; joylashuv Yandex Xarita yoki bot orqali
 - [x] Holatlar: qabul qilindi, tayyorlanmoqda, yetkazilmoqda, yetkazildi; mijoz tasdig'i va baholash (bot va saytda)
+- [x] Sharhlar: har bir atirga alohida baho, admin tasdig'i va javobi, atir sahifasida ko'rinishi
 - [x] Rollar chegarasi: sotuvchi faqat sotuv, guruhdagi tugmalar ham rol bilan
 - [x] Soxta Telegram serveri bilan sinov
 - [ ] Haqiqiy bot bilan sinov (token kerak)
