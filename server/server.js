@@ -18,6 +18,7 @@ function loadEnv() {
   return env;
 }
 const env = loadEnv();
+for (const k of ['SITE_URL', 'TRUST_PROXY']) if (process.env[k]) env[k] = process.env[k];   // korsatish.js vaqtinchalik havolani shu orqali beradi
 if (!env.ADMIN_PASSWORD) {            // birinchi ishga tushirishda parol yaratiladi
   env.ADMIN_PASSWORD = crypto.randomBytes(9).toString('base64url');
   fs.appendFileSync(ENV_FILE, `${fs.existsSync(ENV_FILE) ? '\n' : ''}ADMIN_PASSWORD=${env.ADMIN_PASSWORD}\n`);
@@ -264,6 +265,7 @@ const appButton = (text, sahifa = '') => { if (!SITE_URL) return null; const url
 const ordersButton = () => { const b = appButton('Buyurtmalarim', 'buyurtmalar'); return b ? { reply_markup: { inline_keyboard: [[b]] } } : {}; };
 async function setupApp(token) {           // chat pastidagi menyu tugmasi va buyruqlar ro'yxati
   if (HTTPS) await tg('setChatMenuButton', { menu_button: { type: 'web_app', text: 'Katalog', web_app: { url: SITE_URL + '/' } } }, token);
+  else await tg('setChatMenuButton', { menu_button: { type: 'commands' } }, token);   // eski vaqtinchalik havola tugmada qolib ketmasin
   await tg('setMyCommands', { scope: { type: 'all_private_chats' }, commands: [{ command: 'start', description: 'Katalogni ochish' }, { command: 'buyurtmalarim', description: 'Buyurtmalarim va holati' }, { command: 'stop', description: "Yangilik xabarlarini to'xtatish" }] }, token);
 }
 async function busyHost(token) {           // webhook bor bo'lsa bot boshqa tizimda ishlayapti: unga tegmaymiz

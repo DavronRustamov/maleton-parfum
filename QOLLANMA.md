@@ -26,6 +26,9 @@
 3. Buyurtmalar keladigan odam (yoki bot qo'shilgan guruh) botga `/id` deb yozadi.
 4. Bot aytgan raqamni o'sha bo'limdagi "Chat raqami" ga yozing. Bot sinov xabarini yuboradi.
 
+**Mijozga vaqtincha ko'rsatish (bepul):** `mijozga-korsatish.bat` ni oching (`ishga-tushirish.bat` yopiq bo'lsin). Oynada `https://....trycloudflare.com` havolasi chiqadi,
+bot tugmalari ham shunga ulanadi. Havola har safar yangi bo'ladi va kompyuter yoqiq turgandagina ishlaydi. Bir marta `cloudflared` o'rnatish kerak.
+
 **Mini app:** sayt HTTPS domenga chiqib, `server/.env` da `SITE_URL=https://maleton.uz` yozilgach, botda **Katalog** tugmasi o'zi paydo bo'ladi va sayt Telegram ichida ochiladi. Localhost'da u ishlamaydi, bu Telegram talabi.
 
 Shundan keyin har bir yangi buyurtma Telegramga keladi. Xabar ostidagi tugmalar bilan
