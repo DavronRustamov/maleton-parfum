@@ -2,20 +2,20 @@
 'use strict';
 const test = require('node:test'), assert = require('node:assert'), http = require('http'), fs = require('fs'), os = require('os'), path = require('path'), { spawn } = require('child_process');
 const DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'maleton-')), PORT = 3917, TGPORT = 3918, U = `http://127.0.0.1:${PORT}`, TOKEN = '123456:' + 'A'.repeat(30);
-let hook = '', srv, tgs, updates = [], uid = 1, slow = 0; const sent = [];
+let mapCode = 200, hook = '', srv, tgs, updates = [], uid = 1, slow = 0; const sent = [];
 const jar = () => { const c = {}; const f = async (p, body, raw) => {
   const r = await fetch(U + p, { method: body !== undefined ? 'POST' : 'GET', headers: { cookie: Object.entries(c).map(([k, v]) => `${k}=${v}`).join('; ') }, body: raw ? body : body !== undefined ? JSON.stringify(body) : undefined });
   for (const s of r.headers.getSetCookie()) { const [k, v] = s.split(';')[0].split('='); c[k] = v; }
   const t = await r.text(); let j; try { j = JSON.parse(t); } catch (e) { j = t; } return { s: r.status, j }; }; return f; };
 const wait = async (fn, ms = 6000) => { const end = Date.now() + ms; for (;;) { const v = await fn(); if (v) return v; if (Date.now() > end) throw new Error('kutish vaqti tugadi'); await new Promise(r => setTimeout(r, 50)); } };
-const boot = async () => { srv = spawn(process.execPath, [path.join(__dirname, 'server.js')], { env: { ...process.env, DATA_DIR: path.join(DIR, 'data'), ENV_FILE: path.join(DIR, '.env'), TG_API: `http://127.0.0.1:${TGPORT}` }, stdio: ['ignore', 'ignore', 'inherit'] }); await wait(() => fetch(U + '/healthz').then(r => r.ok, () => false)); };
+const boot = async () => { srv = spawn(process.execPath, [path.join(__dirname, 'server.js')], { env: { ...process.env, DATA_DIR: path.join(DIR, 'data'), ENV_FILE: path.join(DIR, '.env'), TG_API: `http://127.0.0.1:${TGPORT}`, MAP_API: `http://127.0.0.1:${TGPORT}/xarita` }, stdio: ['ignore', 'ignore', 'inherit'] }); await wait(() => fetch(U + '/healthz').then(r => r.ok, () => false)); };
 const stop = () => new Promise(r => { srv.once('exit', r); srv.kill(); });
 const order = (o = {}) => ({ name: 'Aziz', phone: '+998901234567', ship: { mode: 'city', addr: 'Chilonzor' }, items: [{ id: 'k1', ml: '20', qty: 2, b: 'standart' }], ...o });
 const page = async () => (await fetch(U + '/')).text();
 const admin = jar();
 test.before(async () => {
   fs.writeFileSync(path.join(DIR, '.env'), `PORT=${PORT}\nADMIN_PASSWORD=sinov-parol-1\nTRUST_PROXY=0`);
-  tgs = http.createServer((q, r) => { let b = ''; q.on('data', c => b += c).on('end', async () => { const m = q.url.split('/').pop(); let p; try { p = JSON.parse(b || '{}'); } catch (e) { p = { multipart: b, chat_id: +/name="chat_id"\r\n\r\n(\d+)/.exec(b)[1] }; } let result = true, ok = q.url.includes(TOKEN);
+  tgs = http.createServer((q, r) => { if (q.url.startsWith('/xarita')) { r.statusCode = mapCode; return r.end('{}'); } let b = ''; q.on('data', c => b += c).on('end', async () => { const m = q.url.split('/').pop(); let p; try { p = JSON.parse(b || '{}'); } catch (e) { p = { multipart: b, chat_id: +/name="chat_id"\r\n\r\n(\d+)/.exec(b)[1] }; } let result = true, ok = q.url.includes(TOKEN);
     if (p.chat_id === 13) return r.end(JSON.stringify({ ok: false, error_code: 403, description: 'blocked' }));
     if (p.chat_id === 14 && !slow++) return r.end(JSON.stringify({ ok: false, error_code: 429, parameters: { retry_after: 0.1 } }));
     if (m === 'getWebhookInfo') result = { url: hook }; else if (m === 'getMe') result = { username: 'maleton_test_bot' }; else if (m === 'getUpdates') { for (let i = 0; i < 20 && !updates.length; i++) await new Promise(x => setTimeout(x, 25)); if (r.destroyed) return; result = updates.splice(0); } else { sent.push({ m, ...p }); if (m === 'sendMessage') result = { message_id: sent.length }; if (m === 'sendPhoto') result = { photo: [{ file_id: 'kichik' }, { file_id: 'katta' }] }; }
@@ -37,7 +37,7 @@ test('buyurtma: narx serverda, tahrir va tarix', async () => {
   let o = (await admin('/api/admin/state')).j.orders[0]; assert.equal(o.total, k1.prices[20] * 2 + 30000);
   o = (await admin('/api/admin/order-edit', { no: o.no, chegirma: 10000, yetkazish: 0, tolov: 'click', izoh: 'x' })).j; assert.equal(o.total, k1.prices[20] * 2 - 10000); assert.equal(o.log.length, 1);
   assert.equal((await admin('/api/admin/order-edit', { no: o.no, chegirma: 1e8 })).s, 400);
-  assert.equal((await admin('/api/admin/order-status', { no: o.no, status: 'tasdiqlandi' })).j.status, 'tasdiqlandi'); assert.equal((await admin('/api/admin/order-status', { no: o.no, status: 'constructor' })).s, 400);
+  assert.equal((await admin('/api/admin/order-status', { no: o.no, status: 'tayyorlanmoqda' })).j.status, 'tayyorlanmoqda'); assert.equal((await admin('/api/admin/order-status', { no: o.no, status: 'constructor' })).s, 400);
 });
 test("katalog: rasm, qo'shish, tartib, tugagan, o'chirish", async () => {
   assert.equal((await admin('/api/admin/upload', Buffer.from('<script>alert(1)</script>'), true)).s, 400);
@@ -76,7 +76,8 @@ test('Telegram: ulash, xabar, mijoz kirishi', async () => {
   const me = (await c('/api/me')).j.user; assert.equal(me.orders[0].no, 'MT-1001'); assert.equal(me.orders[0].izoh, undefined); assert.equal((await thief('/api/me')).s, 401);
   const o = (await c('/api/order', order())).j; const msg = await wait(() => sent.find(m => m.chat_id === '-100500' && m.text.includes(o.no))); assert.ok(msg.reply_markup.inline_keyboard.length);
   updates.push({ update_id: uid++, callback_query: { id: '3', from: { id: 1, first_name: 'Sotuvchi' }, data: `s:${o.no}:tasdiqlandi`, message: { chat: { id: -100500 }, message_id: 1 } } });
-  await wait(() => sent.some(m => m.chat_id === 77 && /tasdiqlandi/.test(m.text)));
+  await wait(() => sent.some(m => m.chat_id === 77 && /tayyorlanmoqda/.test(m.text)));
+  assert.match(msg.text, /^🆕 <b>Buyurtma/); assert.match(msg.text, /Telefon: \+998901234567\n/); assert.equal(msg.parse_mode, 'HTML');
 });
 test('rollar: Telegram foydalanuvchisiga beriladi, panelga raqam bilan kiriladi', async () => {
   await stop(); await boot(); await wait(async () => (await admin('/api/admin/state')).j.bot.on);   // kirish cheklovi (daqiqada 5 ta) yangidan boshlansin
@@ -91,7 +92,7 @@ test('rollar: Telegram foydalanuvchisiga beriladi, panelga raqam bilan kiriladi'
   assert.equal((await admin('/api/admin/role', { tgId: 77, role: 'constructor' })).s, 400); assert.equal((await admin('/api/admin/role', { tgId: 5, role: 'ega' })).s, 400);
   assert.equal((await admin('/api/admin/role', { tgId: 77, role: 'sotuvchi' })).s, 200);
   const st = jar(); assert.equal(await enter(st, from, false), 'denied'); assert.equal((await st('/api/admin/state')).s, 401);
-  assert.equal(await enter(st, from, true), 'ok'); const s = (await st('/api/admin/state')).j; assert.equal(s.who.role, 'sotuvchi'); assert.equal(s.klassika, undefined); assert.equal(s.xabarlar, undefined); assert.equal((await st('/api/me')).j.user.panel, true);
+  assert.equal(await enter(st, from, true), 'ok'); const s = (await st('/api/admin/state')).j; assert.equal(s.who.role, 'sotuvchi'); assert.equal(s.kontent, undefined); assert.equal(s.klassika[0].desc, undefined); assert.equal(s.xabarlar, undefined); assert.equal((await st('/api/me')).j.user.panel, true);
   for (const p of ['product', 'settings', 'kontent', 'upload', 'role', 'bot', 'password', 'xabar', 'xabar-soni', 'xabar-sinov', 'xabar-toxtat']) assert.equal((await st('/api/admin/' + p, {})).s, 403);
   for (const p of ['backup', 'stats']) assert.equal((await st('/api/admin/' + p)).s, 403);
   await admin('/api/admin/role', { tgId: 77, role: 'ega' }); assert.equal((await st('/api/admin/stats')).s, 200); assert.equal((await st('/api/admin/role', { tgId: 77, role: '' })).s, 400);
@@ -127,12 +128,52 @@ test('mini app: imzo, avtomatik kirish, panel, bot tugmalari', async () => {
   assert.equal((await admin('/api/admin/role', { tgId: 501, role: 'sotuvchi' })).s, 200);
   assert.equal((await c('/api/auth/telegram', { tg: init(ali, 7200), panel: true })).s, 400); assert.equal((await c('/api/admin/state')).s, 401);
   assert.equal((await c('/api/auth/telegram', { tg: init(ali), panel: true })).s, 200); assert.equal((await c('/api/admin/state')).j.who.role, 'sotuvchi');
-  const o = (await jar()('/api/order', order({ phone: '+998907654321', tg: init(ali) }))).j; const m = await wait(() => sent.find(x => x.chat_id === 501 && /qabul qilindi/.test(x.text || '')));
+  const o = (await jar()('/api/order', order({ phone: '+998907654321', tg: init(ali) }))).j; const m = await wait(() => sent.find(x => x.chat_id === 501 && /Holat: <b>Qabul qilindi/.test(x.text || '')));
   assert.match(m.text, new RegExp(o.no)); assert.equal(m.reply_markup.inline_keyboard[0][0].web_app.url, 'https://maleton.uz/?sahifa=buyurtmalar');
   updates.push({ update_id: uid++, message: { chat: { id: 501, type: 'private' }, from: ali, text: '/buyurtmalarim' } }); assert.match((await wait(() => sent.find(x => x.chat_id === 501 && /^Oxirgi/.test(x.text || '')))).text, new RegExp(o.no));
   await admin('/api/admin/role', { tgId: 501, role: 'ega' }); const n = sent.length;
   for (const [url, want] of [['https://maleton.uz/#atir-olmazor', { web_app: { url: 'https://maleton.uz/?utm_source=telegram&sahifa=atir-olmazor' } }], ['https://t.me/x', { url: 'https://t.me/x' }]]) { assert.equal((await c('/api/admin/xabar-sinov', { text: 'S', btn: 'B', url })).s, 200); const b = sent.at(-1).reply_markup.inline_keyboard[0][0]; assert.deepEqual(b, { text: 'B', ...want }); }
   assert.ok(sent.length > n); await stop(); fs.writeFileSync(env, old); await boot();
+});
+test("joylashuv: bot, akkaunt, buyurtma va xarita kaliti", async () => {
+  await wait(async () => (await admin('/api/admin/state')).j.bot.on);
+  const c = jar(), a = (await c('/api/auth/start', {})).j, from = { id: 601, first_name: 'Lola' }, chat = { id: 601, type: 'private' }, push = m => updates.push({ update_id: uid++, message: { chat, from, ...m } }), said = re => wait(() => sent.find(m => m.chat_id === 601 && re.test(m.text || '')));
+  push({ text: '/start login_' + a.code }); push({ contact: { user_id: 601, phone_number: '998905550011' } }); updates.push({ update_id: uid++, callback_query: { id: 'z', from, data: 'l:ok:' + a.code, message: { chat, message_id: 1 } } });
+  await wait(async () => (await c('/api/auth/status?code=' + a.code)).j.status === 'ok'); const me = async () => (await c('/api/me')).j.user; assert.equal((await me()).loc, null);
+  push({ text: '/start manzil' }); assert.ok((await said(/^Yetkazish joyini/)).reply_markup.keyboard[0][0].request_location); push({ location: { latitude: 41.3123456789, longitude: 69.25 } }); await said(/^Joylashuv saqlandi/); assert.deepEqual((await me()).loc, [41.312346, 69.25]);
+  for (const bad of [[1], ['41', '69'], [91, 0], { 0: 1 }]) assert.equal((await c('/api/me', { loc: bad })).s, 400);
+  assert.equal((await c('/api/me', { loc: null })).s, 200); assert.equal((await me()).loc, null); assert.equal((await c('/api/me', { name: 'Lola B', address: '' })).s, 200); assert.equal((await me()).name, 'Lola B');
+  // manzilsiz buyurtma o'tadi, keyin botga yuborilgan joylashuv unga qo'shiladi va guruhga xabar boradi
+  const get = async no => (await admin('/api/admin/state')).j.orders.find(o => o.no === no), o1 = (await c('/api/order', order({ phone: '+998905550011', ship: { mode: 'city' } }))).j; await said(new RegExp(o1.no + '[^]*Manzil hali yozilmagan'));
+  push({ location: { latitude: 41.3, longitude: 69.2 } }); await said(new RegExp(o1.no + ' buyurtmangizga')); assert.deepEqual((await get(o1.no)).ship.loc, [41.3, 69.2]); await wait(() => sent.some(m => m.chat_id === '-100500' && m.m === 'sendMessage' && /joylashuvini yubordi[^]*pt=69\.2,41\.3&amp;z/.test(m.text)));
+  // xaritadan tanlangan nuqta buyurtma matnida; manzil akkauntga eslab qolinadi; noto'g'ri nuqta tashlab yuboriladi
+  await c('/api/me', { loc: null }); const o2 = (await c('/api/order', order({ phone: '+998905550011', ship: { mode: 'city', addr: 'Yunusobod 4', loc: [41.36, 69.28] } }))).j; assert.deepEqual(o2.ship.loc, [41.36, 69.28]); assert.deepEqual([(await me()).address, (await me()).loc], ['Yunusobod 4', [41.36, 69.28]]);
+  const o3 = (await c('/api/order', order({ ship: { mode: 'pickup', loc: [41, 69] } }))).j; assert.equal((await get(o3.no)).ship.loc, undefined);
+  assert.equal((await admin('/api/admin/xarita', { key: 'x"><script>' })).s, 400); assert.equal((await c('/api/admin/xarita', { key: '' })).s, 401); const key = 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee'; mapCode = 403; assert.equal((await admin('/api/admin/xarita', { key })).j.bad, true); mapCode = 200; assert.equal((await admin('/api/admin/xarita', { key })).j.bad, false); assert.ok((await page()).includes(key)); await admin('/api/admin/xarita', { key: '' }); assert.ok(!(await page()).includes(key));
+});
+test('holatlar, qabul qilish, baholash, rollar chegarasi', async () => {
+  const st = async () => (await admin('/api/admin/state')).j; await wait(async () => (await st()).bot.on);
+  const from = { id: 701, first_name: 'Nargiza', username: 'nargiza' }, chat = { id: 701, type: 'private' }, login = async (j, f, panel) => { const a = (await j('/api/auth/start', { panel })).j, c = { id: f.id, type: 'private' }; updates.push({ update_id: uid++, message: { chat: c, from: f, text: '/start login_' + a.code } }, { update_id: uid++, message: { chat: c, from: f, contact: { user_id: f.id, phone_number: '99890' + String(f.id).padStart(7, '0') } } }, { update_id: uid++, callback_query: { id: 'L', from: f, data: `l:ok:${a.code}${panel ? ':' + a.num : ''}`, message: { chat: c, message_id: 1 } } }); await wait(async () => (await j('/api/auth/status?code=' + a.code)).j.status === 'ok'); };
+  const c = jar(), other = jar(); await login(c, from); await login(other, { id: 702, first_name: 'Begona' });
+  await admin('/api/admin/role', { tgId: 702, role: 'sotuvchi' }); const s = jar(); await login(s, { id: 702, first_name: 'Begona' }, true);
+  const o = (await c('/api/order', order({ name: 'Nargiza <b>', phone: '+998900000701' }))).j, no = o.no; assert.equal(o.status, 'Qabul qilindi'); assert.equal(o.steps.length, 4); assert.equal(o.log, undefined);
+  assert.match((await wait(() => sent.find(m => m.chat_id === '-100500' && m.text.includes(no)))).text, /Nargiza &lt;b&gt;/);
+  const move = (j, status) => j('/api/admin/order-status', { no, status }), press = (id, data) => updates.push({ update_id: uid++, callback_query: { id: 'c' + uid, from: { id, first_name: 'X' }, data, message: { chat: { id: data[0] === 's' ? -100500 : id }, message_id: 5 } } }), answer = re => wait(() => sent.find(m => m.m === 'answerCallbackQuery' && re.test(m.text || ''))), mine = async () => (await c('/api/me')).j.user.orders.find(x => x.no === no);
+  press(999, `s:${no}:bekor`); await answer(/rol berilmagan/); assert.equal((await mine()).key, 'yangi');              // roli yo'q odam guruhda ham bosa olmaydi
+  press(702, `s:${no}:tasdiqlandi`); await wait(async () => (await mine()).key === 'tayyorlanmoqda');                    // eski xabardagi tugma ham ishlaydi
+  assert.equal((await move(s, 'yangi')).s, 400); assert.equal((await move(s, 'yetkazilmoqda')).s, 200); assert.equal((await c('/api/buyurtma/oldim', { no })).s, 400); assert.equal((await move(s, 'yetkazildi')).s, 200); assert.equal((await move(s, 'bekor')).s, 400);
+  const ask = await wait(() => sent.find(m => m.chat_id === 701 && m.reply_markup?.inline_keyboard?.[0]?.[0].callback_data === 'q:' + no)); assert.match(ask.text, /yetkazildi/);
+  assert.equal((await other('/api/buyurtma/oldim', { no })).s, 400); assert.equal((await jar()('/api/buyurtma/oldim', { no })).s, 401); assert.equal((await c('/api/buyurtma/baho', { no, n: 5 })).s, 400);
+  press(702, 'q:' + no); await answer(/topilmadi/); press(701, 'q:' + no); await wait(async () => (await mine()).olindi); press(701, `b:${no}:4`); await wait(async () => (await mine()).baho?.n === 4);
+  updates.push({ update_id: uid++, message: { chat, from, text: 'Zo‘r hid <3' } }); await wait(async () => (await mine()).baho.text === 'Zo‘r hid <3'); await wait(() => sent.some(m => m.chat_id === '-100500' && /^⭐⭐⭐⭐ [^]*&lt;3/.test(m.text || '')));
+  for (const n of [0, 6, 2.5, 'x']) assert.equal((await c('/api/buyurtma/baho', { no, n })).s, 400); assert.equal((await c('/api/buyurtma/baho', { no, n: 5, text: 'A\'lo' })).j.baho.n, 5);
+  // sotuvchi yopilgan buyurtmada faqat to'lov va izohni o'zgartiradi, boshqa foydalanuvchi va rollarni ko'rmaydi
+  await s('/api/admin/order-edit', { no, tolov: 'naqd', chegirma: 5000 }); const v = (await st()).orders.find(x => x.no === no); assert.equal(v.tolov, 'naqd'); assert.equal(v.chegirma, undefined);
+  const S = (await s('/api/admin/state')).j; assert.ok(S.users.length && S.users.every(u => u.role === undefined && u.tgId === undefined)); assert.equal(S.kontent, undefined); assert.equal(S.settings.delivery, undefined); assert.equal(S.mapKey, undefined);
+  assert.equal((await s('/api/admin/stock', { kind: 'klassika', id: 'k2', tugagan: true })).s, 200); assert.equal((await st()).klassika.find(p => p.id === 'k2').tugagan, true); await s('/api/admin/stock', { kind: 'klassika', id: 'k2' }); assert.equal((await s('/api/admin/stock', { kind: 'klassika' })).s, 400);
+  assert.equal((await s('/api/admin/order-delete', { no })).s, 403); assert.equal((await move(admin, 'tayyorlanmoqda')).s, 200); assert.equal((await mine()).olindi, false);
+  const p = (await c('/api/order', order({ ship: { mode: 'pickup' } }))).j; assert.equal(p.steps[2], 'Olib ketishga tayyor'); assert.equal((await admin('/api/admin/order-delete', { no: p.no })).s, 200); assert.ok(!(await st()).orders.some(x => x.no === p.no));
+  await admin('/api/admin/role', { tgId: 702, role: '' });
 });
 test("bot boshqa tizimga ulangan bo'lsa unga tegilmaydi", async () => {
   hook = 'https://boshqa.uz/hook/maxfiy'; await stop(); const at = sent.length; await boot(); const bot = async () => (await admin('/api/admin/state')).j.bot;
@@ -149,8 +190,8 @@ test('tashriflar hisobi', async () => {
   assert.equal((await jar()('/api/admin/stats')).s, 401);
 });
 test("qayta ishga tushirish, parol, buzilgan fayl", async () => {
-  await stop(); await boot(); assert.equal((await admin('/api/admin/state')).j.orders.length, 3);
+  await stop(); const F = path.join(DIR, 'data', 'orders.json'); fs.writeFileSync(F, fs.readFileSync(F, 'utf8').replace('"tayyorlanmoqda"', '"tasdiqlandi"')); await boot(); const all = (await admin('/api/admin/state')).j.orders; assert.equal(all.length, 7); assert.ok(all.every(o => o.status !== 'tasdiqlandi'));
   assert.equal((await admin('/api/admin/password', { old: 'sinov-parol-1', password: 'yangi-parol-2' })).s, 200); assert.equal((await admin('/api/admin/state')).s, 200); assert.match(fs.readFileSync(path.join(DIR, '.env'), 'utf8'), /^ADMIN_PASSWORD=yangi-parol-2$/m);
-  assert.equal((await admin('/api/admin/backup')).j.orders.length, 3); assert.equal(fs.readdirSync(path.join(DIR, 'data', 'zaxira')).length, 1);
+  assert.equal((await admin('/api/admin/backup')).j.orders.length, 7); assert.equal(fs.readdirSync(path.join(DIR, 'data', 'zaxira')).length, 1);
   const f = path.join(DIR, 'data', 'orders.json'); fs.writeFileSync(f, '[{"no":'); assert.equal((await jar()('/api/order', order())).s, 500); assert.equal(fs.readFileSync(f, 'utf8'), '[{"no":');
 });

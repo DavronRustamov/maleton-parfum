@@ -39,7 +39,7 @@ Natija: matn, kontakt, sovg'a va videolar paneldan o'zgaradi.
 - [x] Hisobot: savdo, o'rtacha chek, ko'p sotilgan atirlar
 - [x] Panel Maleton dizayn tizimida: Solar ikonkali menyu, bosh sahifa, telefon ko'rinishi
 - [x] Analitika: savdo, mahsulotlar, mijozlar va sayt tashriflari, oldingi davr bilan solishtirish
-- [x] Rollar: Telegram orqali kirgan foydalanuvchiga beriladi. Admin hamma narsani, Sotuvchi faqat buyurtma va mijozlarni ko'radi
+- [x] Rollar: Telegram orqali kirgan foydalanuvchiga beriladi. Admin hamma narsani, Sotuvchi buyurtma, buyurtma bergan mijozlar va qoldiq belgisini
 
 ## Sprint 5. Telegram
 
@@ -48,6 +48,9 @@ Natija: matn, kontakt, sovg'a va videolar paneldan o'zgaradi.
 - [x] Panelga ham Telegram orqali kirish (raqamni tanlab tasdiqlash), parol faqat zaxira yo'l
 - [x] Foydalanuvchilarni filtrlab bot orqali xabar yuborish: rasm, tugma, sinov, to'xtatish, natija; /stop bilan rad etish
 - [x] Mini app: menyu tugmasi, avtomatik kirish, raqamni bir bosishda qo'yish, ortga tugmasi, buyurtma tasdig'i, panelga o'tish
+- [x] Kirish, akkaunt va savat alohida sahifalarda; joylashuv Yandex Xarita yoki bot orqali
+- [x] Holatlar: qabul qilindi, tayyorlanmoqda, yetkazilmoqda, yetkazildi; mijoz tasdig'i va baholash (bot va saytda)
+- [x] Rollar chegarasi: sotuvchi faqat sotuv, guruhdagi tugmalar ham rol bilan
 - [x] Soxta Telegram serveri bilan sinov
 - [ ] Haqiqiy bot bilan sinov (token kerak)
 

@@ -50,6 +50,14 @@ Bot buyruqlari: `/start` (xush kelibsiz va tugmalar), `/id` (chat raqami), `/buy
 | Qo'shimcha filtrlar | Toifalar |
 | Yetkazish, idishlar, hajmlar, sertifikat summalari | Narx va yetkazish |
 | Bosh sahifa matnlari, bo'limni yashirish, telefon va manzil | Sayt mazmuni |
+| Mijoz manzilni Yandex Xaritadan tanlashi uchun kalit | Narx va yetkazish |
+| Buyurtma holati, mijoz bahosi | Buyurtmalar |
+
+**Buyurtma holatlari:** Qabul qilindi → Tayyorlanmoqda → Yetkazilmoqda → Yetkazildi (olib ketishda: Olib ketishga tayyor → Topshirildi).
+Har o'zgarishda mijozga bot xabar yuboradi. Yetkazilgach mijoz "Qabul qilib oldim" ni bosadi va 1 dan 5 gacha baholaydi, baho guruhga va panelga tushadi.
+
+**Rollar:** Admin hamma narsani boshqaradi, holatni orqaga qaytaradi va buyurtmani o'chira oladi. Sotuvchi faqat buyurtmalar, buyurtma bergan
+mijozlar va "Tugadi" belgisi bilan ishlaydi. Guruhdagi tugmalarni ham faqat roli bor odam bosa oladi.
 | Sovg'a matni va rasmi | Sovg'alar |
 | Mijozlar videolari | Videolar |
 | Rol berish (Admin, Sotuvchi), zaxira parol, zaxira nusxa | Foydalanuvchilar |

@@ -45,6 +45,18 @@ Telefon raqamini savatda "Telegram raqamimni qo'yish" tugmasi bilan yuboradi yok
 - Telegram Web'da sayt iframe ichida ochiladi va cookie bormaydi, shuning uchun `X-Tg-Init` sarlavhasidagi imzolangan ma'lumot ishlatiladi.
 - Ixtiyoriy: @BotFather → Bot Settings → Configure Mini App ga sayt manzilini yozsangiz, bot profilida "Ochish" tugmasi chiqadi.
 
+## Alohida sahifa va yetkazish joyi (2026-12-23)
+
+- Kirish (`/#kirish`) va akkaunt (`/#akkaunt`) alohida sahifa, yon panel emas. Tasdiqlangach akkaunt o'zi ochiladi;
+  savatdan kirilgan bo'lsa, savat ham qayta ochiladi. Kutish paytida sahifa yangilansa ham kirish davom etadi.
+- Yetkazish manzili hech qayerda majburiy emas: akkauntda, buyurtmada yoki keyin botda beriladi.
+- Joylashuvni belgilash yo'llari (Toshkent bo'ylab kuryer uchun):
+  1. Yandex Xarita: panel → Narx va yetkazish bo'limiga API kalit (`YANDEX_MAPS_KEY`) qo'yilgach chiqadi.
+  2. Telegram bot: saytdagi tugma `?start=manzil` ni ochadi, mijoz joylashuv yuboradi, sayt uni o'zi oladi. Faqat akkauntga kirganlar uchun:
+     aks holda birov o'z havolasini yuborib, boshqaning joylashuvini bilib olishi mumkin edi.
+  3. Manzilsiz buyurtmadan keyin (24 soat ichida) botga yuborilgan joylashuv o'sha buyurtmaga qo'shiladi va sotuvchiga xabar boradi.
+- Sotuvchi buyurtmada xarita havolasini ko'radi. Xaritadan faqat nuqta saqlanadi, Yandex bergan manzil matni emas.
+
 ## Akkauntda nima bo'ladi
 
 | Bo'lim | Mazmuni |
@@ -86,7 +98,9 @@ Sayt (brauzer)              Server                     Telegram bot
 | `GET /api/auth/status?code=…` | Sayt har 2 soniyada so'raydi. `pending` / `ok` / `expired` / `denied`. `ok` bo'lganda sessiya cookie'si qo'yiladi |
 | `POST /api/auth/telegram` | Mini App ichida: `initData` ni tekshirib, darhol sessiya ochadi |
 | `GET /api/me` | Kirgan mijozning ma'lumotlari va buyurtmalari |
-| `POST /api/me` | Ism va manzilni yangilash |
+| `POST /api/me` | Ism, manzil va joylashuvni yangilash |
+| `POST /api/buyurtma/oldim` | Mijoz buyurtmani olganini tasdiqlaydi |
+| `POST /api/buyurtma/baho` | 1 dan 5 gacha baho va fikr |
 | `POST /api/auth/logout` | Sessiyani o'chiradi |
 
 ### Bot
@@ -131,7 +145,7 @@ Paneldagi "Mijozlar" bo'limi ham shu bazadan o'qiydi.
   Bu tekshiruv serverda allaqachon bor.
 - **Sessiya cookie'si:** `HttpOnly`, `Secure`, `SameSite=Lax`, 30 kun. Qiymati tasodifiy, serverda saqlanadi.
 - **Cheklov:** bitta IP manzildan daqiqasiga 5 tadan ortiq `start` so'rovi qabul qilinmaydi.
-- **Ma'lumot minimal:** faqat ism, Telegram ID, username, telefon va manzil saqlanadi.
+- **Ma'lumot minimal:** faqat ism, Telegram ID, username, telefon, manzil va mijoz o'zi yuborgan joylashuv saqlanadi.
   Mijoz so'rasa akkaunti o'chiriladi (buyurtmalar hisobot uchun ismsiz qoladi).
 
 ## Ishga tushishi uchun kerak
